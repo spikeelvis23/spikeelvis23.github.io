@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SweepGuard Privacy Policy</title>
+  <style>
+    :root { --bg: #fff; --text: #15171c; --muted: #646b78; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #111317; --text: #e9ebef; --muted: #9aa1ad; color-scheme: dark; } }
+    body { background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1 { font-size: 26px; } h2 { font-size: 18px; margin-top: 28px; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>SweepGuard Privacy Policy</h1>
+  <p class="muted">Last updated: November 27, 2026</p>
+
+  <p>SweepGuard is a speed and security checkup for Chrome and ChromeOS. It is built to run entirely on your device. We don't have servers, accounts, analytics or tracking.</p>
+
+  <h2>What SweepGuard reads on your device</h2>
+  <ul>
+    <li>The list of installed extensions and their permissions, to flag risky ones.</li>
+    <li>Your browser privacy and proxy settings, to show which protections are on.</li>
+    <li>Memory, CPU and tab counts, to show speed. SweepGuard does <b>not</b> request access to tab addresses, page content or browsing history.</li>
+  </ul>
+  <p>This information stays on your device. It is not sent anywhere unless you choose one of the options below.</p>
+
+  <h2>Optional features that contact other services</h2>
+  <ul>
+    <li><b>Connection check</b> (only when you click it, after you grant permission): your browser contacts <b>ipwho.is</b> (falling back to <b>api.ipify.org</b>) to look up your public IP address and internet provider. It also contacts a public STUN server (Google or Cloudflare) for the WebRTC leak test. Those services see your IP address, as with any website you visit.</li>
+    <li><b>Password breach check</b> (only when you click "Check breaches", after you grant permission): SweepGuard turns the password into a SHA-1 fingerprint on your device and sends only the <b>first 5 characters</b> of that fingerprint to <b>api.pwnedpasswords.com</b> (Have I Been Pwned). That service returns hundreds of possible matches, and SweepGuard checks for yours on your device. Your password and its full fingerprint never leave your device, and passwords you type or generate are never saved.</li>
+    <li><b>Identity checklist:</b> which checklist items you've ticked is saved only in this browser.</li>
+    <li><b>Ask Claude with your API key</b> (only when you click it): your checkup report is sent to Anthropic's API using <b>your own</b> API key. It contains extension names and risk notes, which settings are on, memory/CPU/tab counts, and, if you ran the connection check, your provider, country and VPN status. Anthropic's privacy policy applies to that request. Your API key is stored only in this browser's extension storage.</li>
+    <li><b>SweepGuard Pro</b> (only if you upgrade): payments are handled by <b>ExtensionPay</b> and <b>Stripe</b>, which collect your email and payment details under their own privacy policies. We never see your card number. The extension checks your Pro status with ExtensionPay. When you click "Ask Claude (Pro)", your checkup report (the same contents as above) and an anonymous ExtensionPay key are sent to the SweepGuard server. It confirms you've paid, counts your checks for the month, and forwards the report to Anthropic's API. The server doesn't store reports; it keeps only a monthly counter per key, deleted after 40 days.</li>
+    <li><b>Copy report</b> copies the same report to your clipboard. Nothing is sent until you paste it somewhere yourself.</li>
+  </ul>
+
+  <h2>What we never do</h2>
+  <ul>
+    <li>We don't sell or share data, and we don't collect anything beyond what's described above.</li>
+    <li>We don't use your data for advertising, credit or lending decisions.</li>
+    <li>We don't change any setting or extension unless you click a button to do so.</li>
+  </ul>
+
+  <h2>Removing your data</h2>
+  <p>Uninstalling SweepGuard deletes everything it stored (your saved VPN IP, API key and checklist progress). Privacy settings SweepGuard turned on can be undone from its Privacy section before uninstalling, or they return to Chrome's defaults automatically when it's removed.</p>
+
+  <h2>Contact</h2>
+  <p>Questions? Contact the developer through the support link on SweepGuard's Chrome Web Store page.</p>
+</body>
+</html>

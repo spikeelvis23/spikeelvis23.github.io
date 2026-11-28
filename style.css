@@ -179,3 +179,17 @@ section>* {
     background: var(--color-accent);
     color: var(--color-bg);
 }
+
+/* Space between project cards */
+.project-card + .project-card {
+    margin-top: 1.5rem;
+}
+
+/* Project screenshot: fills the card width and keeps its shape */
+.project-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-secondary);
+}
