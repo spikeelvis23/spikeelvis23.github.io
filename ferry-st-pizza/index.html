@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6efdf">
+<meta name="description" content="Ferry St Pizza — neighborhood pies, made with a little extra love.">
+<title>Ferry St Pizza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, playful neighborhood pizza joint.
+IDEA: a sticker-covered paper menu taped to the counter.
+PICTURE: hand-drawn SVG pies (no remote photos — the artifact frame blocks them).
+COLOUR and TYPE: cream paper, tomato red, olive, mustard; Playfair Display + DM Sans.
+LAYOUT: hero, ticker, menu grid, pie builder with live preview, story, visit, footer.
+*/
+:root{color-scheme:light;--cream:#f6efdf;--paper:#fffaf0;--red:#c93624;--red-dark:#9f281c;--ink:#25251f;--olive:#596344;--yellow:#e9b94f;--line:#ded4c1}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:clip}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}[hidden]{display:none!important}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.announcement{background:var(--olive);color:#fff;text-align:center;padding:9px 15px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#f6efdfed;backdrop-filter:blur(12px);z-index:20}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.brand-mark{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:'Playfair Display';font-weight:900;font-size:23px;transform:rotate(-8deg);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}.brand-name{font-family:'Playfair Display';font-size:22px;font-weight:900;line-height:.9;letter-spacing:-.04em}.brand-name small{display:block;font:700 9px 'DM Sans';letter-spacing:.22em;margin-top:6px}.nav-links{display:flex;gap:27px;align-items:center}.nav-links a{font-size:13px;font-weight:700;text-decoration:none;color:var(--ink)}.nav-links a:hover{color:var(--red)}.nav-actions{display:flex;align-items:center;gap:10px}
+.btn{border:0;border-radius:999px;background:var(--red);color:#fff;padding:13px 21px;min-height:44px;font-weight:800;font-size:13px;transition:.2s;box-shadow:3px 3px 0 var(--ink)}.btn:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:5px 5px 0 var(--ink)}.btn.dark{background:var(--ink)}.btn.outline{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}.cart-btn{background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:11px 16px;min-height:44px;border-radius:99px;font-weight:800}.cart-count{display:inline-grid;place-items:center;background:var(--red);color:#fff;border-radius:50%;width:20px;height:20px;font-size:11px;margin-left:5px}.cart-count.bump{animation:bump .35s}@keyframes bump{50%{transform:scale(1.35)}}.menu-toggle{display:none;background:none;border:0;font-size:25px;width:44px;height:44px}
+.hero{padding:65px 0 70px;display:grid;grid-template-columns:1.02fr .98fr;gap:45px;align-items:center}.eyebrow{color:var(--red);font-weight:800;font-size:11px;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-family:'Playfair Display';font-size:clamp(54px,7vw,88px);line-height:.91;letter-spacing:-.055em;margin:18px 0 20px;max-width:590px}.hero h1 em{color:var(--red);font-style:normal}.hero p{font-size:16px;line-height:1.7;color:#626057;max-width:440px}.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.hero-note{display:flex;align-items:center;gap:10px;margin-top:30px;font-size:12px;color:#6b695f;font-weight:700;flex-wrap:wrap}.stars{color:var(--red);letter-spacing:2px}
+.hero-art{position:relative;min-height:460px}.hero-photo{position:absolute;inset:12px 10px 15px 25px;border:2px solid var(--ink);border-radius:48% 48% 42% 42%;overflow:hidden;box-shadow:12px 12px 0 var(--yellow);background:#d9b58a}.hero-photo svg{width:100%;height:100%;display:block;animation:spin 90s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.stamp{position:absolute;right:-5px;top:30px;background:var(--red);color:#fff;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:'Playfair Display';font-size:17px;line-height:1.05;transform:rotate(12deg);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}.scribble{position:absolute;left:-10px;bottom:35px;background:var(--paper);border:2px solid var(--ink);padding:13px 17px;transform:rotate(-7deg);font-family:'Playfair Display';font-size:17px;box-shadow:4px 4px 0 var(--ink)}
+.ticker{background:var(--red);color:#fff;padding:14px 0;overflow:hidden;white-space:nowrap;font-weight:800;letter-spacing:.16em;font-size:12px}.ticker-track{display:inline-block;animation:scroll 28s linear infinite}.ticker span{padding:0 25px}@keyframes scroll{to{transform:translateX(-50%)}}
+.section{padding:86px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:34px}.section h2{font:800 clamp(36px,5vw,54px)/.98 'Playfair Display';letter-spacing:-.04em;margin:10px 0 0}.section-head p{max-width:360px;color:#716e64;line-height:1.6;font-size:14px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.pizza-card{background:var(--paper);border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);transition:.2s}.pizza-card:hover{transform:translateY(-5px);box-shadow:8px 9px 0 var(--ink)}.pizza-img{height:205px;position:relative;overflow:hidden;background:#d7c2a0}.pizza-img svg{width:100%;height:100%;display:block;transition:.5s}.pizza-card:hover .pizza-img svg{transform:scale(1.06) rotate(8deg)}.tag{position:absolute;top:13px;left:13px;background:var(--yellow);border:1px solid var(--ink);border-radius:99px;padding:6px 10px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}.pizza-info{padding:18px}.pizza-title{display:flex;justify-content:space-between;gap:10px;align-items:center}.pizza-title h3{font:800 23px 'Playfair Display';margin:0}.price{font-weight:900;color:var(--red);font-size:16px;white-space:nowrap}.pizza-info p{font-size:13px;line-height:1.55;color:#777166;min-height:40px}.add-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.add-row small{font-size:10px;color:#8a8579;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.add{background:var(--ink);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:22px;line-height:1;transition:.2s}.add:hover{background:var(--red)}
+.builder{background:var(--olive);color:#fff;position:relative;overflow:hidden}.builder:before{content:'✳';position:absolute;font-size:300px;opacity:.07;right:-30px;top:-100px}.builder .section-head p{color:#e0e2d7}.builder .eyebrow{color:var(--yellow)}.builder-panel{position:relative;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;box-shadow:8px 8px 0 var(--yellow)}.field-label{display:block;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 10px}.option-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:24px}.option{border:1.5px solid var(--line);background:#fffaf0;color:var(--ink);border-radius:99px;padding:10px 14px;min-height:44px;font-size:12px;font-weight:800}.option.active{background:var(--yellow);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}.toppings{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-bottom:10px}.topping{font-size:13px;display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}.topping input{accent-color:var(--red);width:18px;height:18px}
+.builder-summary{background:#f1e8d7;border-radius:15px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.build-art{width:min(230px,70%);aspect-ratio:1;margin:0 auto 6px}.build-art svg{width:100%;height:100%;display:block}.builder-summary h3{font:800 28px 'Playfair Display';margin:0 0 8px}.builder-summary p{font-size:13px;color:#777166;line-height:1.6;margin:6px 0}.summary-total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:8px;font-weight:900}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.story-img{height:420px;border-radius:20px;overflow:hidden;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--red);background:#3a2a22}.story-img svg{width:100%;height:100%;display:block}.story-copy p{color:#6f6a60;line-height:1.8;font-size:15px}.story-badge{display:inline-block;background:var(--yellow);border:1px solid var(--ink);padding:8px 12px;border-radius:99px;font-weight:900;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:12px}
+.visit{background:#eee4d1}.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.visit-card{background:var(--paper);border:1.5px solid var(--ink);border-radius:18px;padding:28px;box-shadow:5px 5px 0 var(--ink)}.visit-card h3{font:800 27px 'Playfair Display';margin:0 0 14px}.visit-card p{color:#6f6a60;font-size:14px;line-height:1.8;margin:6px 0}.hours{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:10px 0;font-size:13px}.hours strong{white-space:nowrap}.hours.today{color:var(--red)}.demo-note{font-size:12px!important;color:#8a8579!important}
+.footer{background:var(--ink);color:#fff;padding:45px 0 25px}.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:center;padding-bottom:30px;border-bottom:1px solid #ffffff2b}.footer .brand{color:#fff}.footer p{color:#c5c1b5;font-size:13px}.footer-bottom{display:flex;justify-content:space-between;gap:15px;padding-top:20px;color:#aaa69a;font-size:11px}
+.modal-backdrop{position:fixed;inset:0;background:#161610a8;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{background:var(--paper);border:2px solid var(--ink);border-radius:20px;width:min(500px,100%);padding:26px;box-shadow:9px 9px 0 var(--yellow);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h2{font:800 30px 'Playfair Display';margin:0}.close{border:0;background:none;font-size:28px;width:44px;height:44px}.cart-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-line .muted{color:#81796c}.qty{display:flex;align-items:center;gap:9px;flex:none}.qty button{border:1px solid var(--line);background:#fff;border-radius:50%;width:32px;height:32px}.qty span{min-width:16px;text-align:center;font-weight:800}.cart-total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:18px 0}.checkout-fields{display:grid;gap:10px;margin:15px 0}.checkout-fields input,.checkout-fields select{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:9px;background:#fffaf0}.notice{background:#f4e6c8;padding:12px;border-radius:10px;font-size:12px;line-height:1.5;color:#665b43}.empty{text-align:center;color:#777;padding:25px}.done{text-align:center;padding:10px 0}.done h3{font:800 28px 'Playfair Display';margin:12px 0 6px}.done p{color:#6f6a60;line-height:1.6;font-size:14px}.done .order-id{display:inline-block;background:var(--yellow);border:1.5px solid var(--ink);border-radius:99px;padding:8px 14px;font-weight:900;margin:6px 0 14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:calc(100% - 32px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.nav-links{display:none;position:absolute;top:81px;left:0;right:0;background:var(--cream);padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.menu-toggle{display:block}.nav-actions .btn{display:none}.hero{grid-template-columns:1fr;padding-top:45px;gap:15px}.hero-art{min-height:360px}.hero-photo{inset:10px 30px 15px 20px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story{gap:30px}.builder-panel{grid-template-columns:1fr}.section{padding:65px 0}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.nav{height:72px}.brand-name{font-size:19px}.nav-links{top:71px}.hero h1{font-size:57px}.hero-art{min-height:310px}.stamp{width:88px;height:88px;font-size:14px}.menu-grid{grid-template-columns:1fr}.pizza-img{height:220px}.section-head{display:block}.section-head p{margin-top:15px}.story,.visit-grid{grid-template-columns:1fr}.story-img{height:300px;order:2}.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column}.builder-panel{padding:19px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="announcement">Good pizza. Good people. &nbsp;·&nbsp; Pickup made easy</div>
+<header class="nav wrap">
+  <a class="brand" href="#home"><span class="brand-mark">F</span><span class="brand-name">FERRY ST<small>P I Z Z A</small></span></a>
+  <nav class="nav-links" id="navLinks"><a href="#menu">THE MENU</a><a href="#build">BUILD A PIE</a><a href="#story">OUR STORY</a><a href="#visit">FIND US</a></nav>
+  <div class="nav-actions"><button class="btn" data-go="#menu">ORDER PIZZA</button><button class="cart-btn" id="cartBtn">Cart <span class="cart-count" id="cartCount">0</span></button><button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button></div>
+</header>
+<main id="home">
+<section class="hero wrap">
+ <div><div class="eyebrow">Your neighborhood pizza joint</div><h1>Good pizza.<br><em>Good people.</em></h1><p>Hot pies, crisp edges, generous toppings, and the kind of food that brings everybody to the table. Welcome to Ferry St Pizza.</p><div class="hero-buttons"><button class="btn" data-go="#menu">Explore the menu ↗</button><button class="btn outline" data-go="#visit">Hours &amp; location</button></div><div class="hero-note"><span class="stars">★★★★★</span> MADE FRESH. SERVED HOT. ALWAYS WORTH THE SLICE.</div></div>
+ <div class="hero-art"><div class="hero-photo" id="heroArt" role="img" aria-label="Pepperoni and basil pizza"></div><div class="stamp">FRESH<br>FROM THE<br>OVEN</div><div class="scribble">A little slice of happy.</div></div>
+</section>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>★ FRESH DOUGH</span><span>✳ BIG FLAVOR</span><span>★ GOOD COMPANY</span><span>✳ NO SAD SLICES</span><span>★ FRESH DOUGH</span><span>✳ BIG FLAVOR</span><span>★ GOOD COMPANY</span><span>✳ NO SAD SLICES</span></div></div>
+<section class="section wrap" id="menu">
+ <div class="section-head"><div><div class="eyebrow">The good stuff</div><h2>Meet your new<br>favorite pie.</h2></div><p>From the classics to house favorites, every pie is made for sharing. Or don't share. We won't tell.</p></div>
+ <div class="menu-grid" id="menuGrid"></div>
+</section>
+<section class="section builder" id="build">
+ <div class="wrap"><div class="section-head"><div><div class="eyebrow">Your pie, your rules</div><h2>Build your own.</h2></div><p>Start with the basics, add the good stuff, and make a pizza that is completely yours.</p></div>
+ <div class="builder-panel">
+  <div><span class="field-label">1. Pick your size</span><div class="option-row" id="sizes"><button class="option active" data-size="Small" data-price="12">Small · $12</button><button class="option" data-size="Medium" data-price="16">Medium · $16</button><button class="option" data-size="Large" data-price="20">Large · $20</button></div>
+  <span class="field-label">2. Pick your sauce</span><div class="option-row" id="sauces"><button class="option active" data-sauce="Classic red">Classic red</button><button class="option" data-sauce="Garlic white">Garlic white</button><button class="option" data-sauce="Pesto">Pesto</button></div>
+  <span class="field-label">3. Add toppings · $1.50 each</span><div class="toppings" id="toppings"></div></div>
+  <div class="builder-summary"><div><div class="build-art" id="buildArt" role="img" aria-label="Preview of your pizza"></div><h3>Your masterpiece.</h3><p id="buildDescription"></p><p>Made to order and baked until golden. That's the Ferry St way.</p></div><div><div class="summary-total"><span>Your total</span><span id="buildPrice">$12.00</span></div><button class="btn" id="addCustom" style="width:100%;margin-top:17px">Add your pie to cart +</button></div></div>
+ </div></div>
+</section>
+<section class="section wrap" id="story"><div class="story"><div class="story-img" id="storyArt" role="img" aria-label="Pizza fresh from a glowing oven"></div><div class="story-copy"><div class="eyebrow">A neighborhood kind of place</div><h2>Made with heart.<br>Passed around.</h2><p>Ferry St Pizza is built around a simple idea: good food makes a good day better. We're here for after-school slices, Friday night family dinners, game-day gatherings, and the random Tuesday when you just need a really good pizza.</p><p>We keep the menu familiar, the flavors bold, and the welcome warm. Pull up a chair — there's always room for one more.</p><span class="story-badge">Come hungry. Leave happy.</span></div></div></section>
+<section class="section visit" id="visit"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Come on by</div><h2>Let's make it<br>a pizza night.</h2></div><p>Stop in, grab a pie to go, or give us a call. We can't wait to feed you.</p></div><div class="visit-grid"><div class="visit-card"><h3>Find Ferry St.</h3><p><strong>Ferry St Pizza</strong></p><p>123 Ferry Street<br>Your City, OR 97401</p><p>(541) 555-0147</p><p class="demo-note">Sample address and phone — replace with the real ones before publishing.</p><button class="btn dark" id="directions">Get directions ↗</button></div><div class="visit-card"><h3>When we're slinging pies</h3><div id="hours"></div><p class="demo-note" style="margin-top:18px">Sample hours — update these to match the shop.</p></div></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-top"><a class="brand" href="#home"><span class="brand-mark">F</span><span class="brand-name">FERRY ST<small>P I Z Z A</small></span></a><p>Good pizza. Good people. That's the whole thing.</p><button class="btn" data-go="#menu">Get a pizza</button></div><div class="footer-bottom"><span>© <span id="year"></span> Ferry St Pizza. All doughs reserved.</span><span>Made for the love of pizza.</span></div></div></footer>
+<div class="modal-backdrop" id="cartModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+ <div class="modal-head"><h2 id="cartTitle">Your pizza party.</h2><button class="close" id="closeCart" aria-label="Close cart">×</button></div>
+ <div id="cartView"><div id="cartItems"></div><div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div><div class="notice">This is a working front-end demo. Checkout does not process payment or send orders to a kitchen. Connect a payment provider and ordering backend before accepting real orders.</div><div class="checkout-fields"><input id="customerName" placeholder="Your name" autocomplete="name"><input id="customerPhone" placeholder="Phone number" type="tel" autocomplete="tel"><select id="orderType"><option>Pickup</option><option>Delivery (demo only)</option></select></div><button class="btn" id="checkoutBtn" style="width:100%">Place demo order</button></div>
+ <div id="doneView" class="done" hidden><div class="build-art" id="doneArt"></div><h3 id="doneTitle"></h3><span class="order-id" id="doneId"></span><p>This is a preview only — no order was sent and no payment was taken.</p><button class="btn" id="doneClose">Back to the menu</button></div>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const money = n => '$' + n.toFixed(2);
+
+// ---------- SVG pizza drawing ----------
+const SAUCE = {'Classic red':'#c8452c','Garlic white':'#f1e2c0','Pesto':'#6f8a3a'};
+const TOPPING = {
+  'Pepperoni':(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="#b5301f" stroke="#8f2316" stroke-width="1.5"/><circle cx="${x-3}" cy="${y-2}" r="1.6" fill="#7e1f14"/><circle cx="${x+3}" cy="${y+3}" r="1.4" fill="#7e1f14"/>`,
+  'Mushrooms':(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-8 1a8 7 0 0 1 16 0z" fill="#b89a72"/><rect x="-2.5" y="1" width="5" height="6" rx="2" fill="#e3d2b2"/></g>`,
+  'Sausage':(x,y)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#7a4a2a"/><circle cx="${x+4}" cy="${y-3}" r="3" fill="#8d5833"/>`,
+  'Black olives':(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#222" stroke-width="3"/>`,
+  'Jalapeños':(x,y)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#a9cf68" stroke="#3f7a24" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="1.5" fill="#f3f0c8"/>`,
+  'Roasted peppers':(x,y,r,i)=>`<rect x="${x-7}" y="${y-2.5}" width="14" height="5" rx="2.5" fill="${i%2?'#e6a23a':'#d4442f'}" transform="rotate(${r} ${x} ${y})"/>`,
+  'Red onion':(x,y,r)=>`<path d="M${x-6} ${y}a6 6 0 0 1 12 0" fill="none" stroke="#9b4a86" stroke-width="2.2" stroke-linecap="round" transform="rotate(${r} ${x} ${y})"/>`,
+  'Fresh basil':(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="7.5" ry="4" fill="#3f7d32" transform="rotate(${r} ${x} ${y})"/><path d="M${x-6} ${y}h12" stroke="#2c5a22" stroke-width=".8" transform="rotate(${r} ${x} ${y})"/>`,
+  'Spinach':(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="6.5" ry="5" fill="#2f5e2a" transform="rotate(${r} ${x} ${y})"/>`
+};
+let clipN = 0;
+const pizzaInner = ({sauce='Classic red', toppings=[], seed=1, cuts=false, honey=false}) => {
+  let s = seed * 7919;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const id = 'pz' + (++clipN);
+  let cheese = '';
+  for (let i = 0; i < 16; i++) {
+    const a = rnd() * 6.283, d = Math.sqrt(rnd()) * 62;
+    cheese += `<circle cx="${(100 + Math.cos(a) * d).toFixed(1)}" cy="${(100 + Math.sin(a) * d).toFixed(1)}" r="${(12 + rnd() * 12).toFixed(1)}" fill="#f6dc8e" opacity=".8"/>`;
+  }
+  let tops = '';
+  const per = toppings.length ? Math.max(4, Math.round(18 / toppings.length)) : 0;
+  toppings.forEach(name => {
+    for (let i = 0; i < per; i++) {
+      const a = rnd() * 6.283, d = Math.sqrt(rnd()) * 64;
+      tops += TOPPING[name]((100 + Math.cos(a) * d).toFixed(1), (100 + Math.sin(a) * d).toFixed(1), Math.round(rnd() * 360), i);
+    }
+  });
+  const cutLines = cuts ? [0,45,90,135].map(r => `<line x1="100" y1="14" x2="100" y2="186" stroke="#00000022" stroke-width="1.5" transform="rotate(${r} 100 100)"/>`).join('') : '';
+  const drizzle = honey ? `<path d="M40 70q15 -12 30 0t30 0t30 0t30 0M40 110q15 -12 30 0t30 0t30 0t30 0M48 145q15 -12 30 0t30 0t30 0" fill="none" stroke="#e9b94f" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>` : '';
+  return `<defs><clipPath id="${id}"><circle cx="100" cy="100" r="77"/></clipPath><radialGradient id="${id}g" cx=".45" cy=".4"><stop offset=".8" stop-color="#e2a85e"/><stop offset="1" stop-color="#b8742f"/></radialGradient></defs>
+  <ellipse cx="103" cy="106" rx="90" ry="88" fill="#00000026"/>
+  <circle cx="100" cy="100" r="89" fill="url(#${id}g)"/>
+  <circle cx="100" cy="100" r="78" fill="${SAUCE[sauce]}"/>
+  <g clip-path="url(#${id})">${cheese}${tops}${drizzle}</g>${cutLines}`;
+};
+const pizzaSVG = (opts, bg) => `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg ? `<rect x="-50" y="-50" width="300" height="300" fill="${bg}"/>` : ''}${pizzaInner(opts)}</svg>`;
+
+// ---------- Menu ----------
+const pizzas = [
+  {name:'The Ferry St.', desc:'Pepperoni, mozzarella, house red sauce, and a little oregano.', price:18, tag:'House favorite', art:{toppings:['Pepperoni']}},
+  {name:'Classic Cheese', desc:'Simple, timeless, and loaded with melty mozzarella.', price:15, tag:'The classic', art:{toppings:[]}},
+  {name:'Garden Party', desc:'Mushrooms, peppers, red onion, olives, and fresh basil.', price:18, tag:'Veggie love', art:{toppings:['Mushrooms','Roasted peppers','Red onion','Black olives','Fresh basil']}},
+  {name:'Meat Your Match', desc:'Pepperoni, sausage, and extra cheese. No small talk.', price:20, tag:'Big appetite', art:{toppings:['Pepperoni','Sausage']}},
+  {name:'Hot Honey Heat', desc:'Pepperoni, jalapeños, mozzarella, and a sweet heat finish.', price:20, tag:'A little kick', art:{toppings:['Pepperoni','Jalapeños'], honey:true}},
+  {name:'Whiteout', desc:'Garlic white sauce, mozzarella, mushrooms, and spinach.', price:19, tag:'No red sauce', art:{sauce:'Garlic white', toppings:['Mushrooms','Spinach']}}
+];
+$('#menuGrid').innerHTML = pizzas.map((p, i) => `<article class="pizza-card"><div class="pizza-img">${pizzaSVG({...p.art, seed:i + 3}, '#d7c2a0')}<span class="tag">${p.tag}</span></div><div class="pizza-info"><div class="pizza-title"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><p>${p.desc}</p><div class="add-row"><small>Whole pie · made fresh</small><button class="add" aria-label="Add ${p.name}" data-add="${i}">+</button></div></div></article>`).join('');
+
+$('#heroArt').innerHTML = pizzaSVG({toppings:['Pepperoni','Fresh basil'], seed:11, cuts:true}, '#d9b58a');
+$('#storyArt').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><radialGradient id="glow" cx=".5" cy=".75"><stop offset="0" stop-color="#ffcf6b"/><stop offset=".55" stop-color="#e8692c"/><stop offset="1" stop-color="#5a1d10"/></radialGradient></defs>
+  <rect width="400" height="300" fill="#3a2a22"/>
+  ${Array.from({length:10}, (_, r) => Array.from({length:9}, (_, c) => `<rect x="${c * 48 - (r % 2) * 24}" y="${r * 30}" width="44" height="26" rx="3" fill="#4a3529"/>`).join('')).join('')}
+  <path d="M60 300V170a140 120 0 0 1 280 0v130z" fill="#6b4532"/>
+  <path d="M110 300v-95a90 85 0 0 1 180 0v95z" fill="url(#glow)"/>
+  <rect x="40" y="262" width="320" height="40" fill="#2a1d17"/>
+  <rect x="190" y="230" width="190" height="10" rx="5" fill="#a77a4e"/>
+  <svg x="95" y="168" width="130" height="130" viewBox="0 0 200 200">${pizzaInner({toppings:['Pepperoni','Fresh basil'], seed:21})}</svg>
+</svg>`;
+
+// ---------- Builder ----------
+const TOPPING_LIST = ['Pepperoni','Mushrooms','Sausage','Black olives','Jalapeños','Roasted peppers','Red onion','Fresh basil'];
+$('#toppings').innerHTML = TOPPING_LIST.map(t => `<label class="topping"><input type="checkbox" value="${t}"> ${t}</label>`).join('');
+const build = {size:'Small', price:12, sauce:'Classic red'};
+const chosenToppings = () => [...document.querySelectorAll('#toppings input:checked')].map(x => x.value);
+const buildTotal = () => build.price + chosenToppings().length * 1.5;
+const updateBuild = () => {
+  const t = chosenToppings();
+  $('#buildPrice').textContent = money(buildTotal());
+  $('#buildDescription').textContent = `${build.size} pizza · ${build.sauce} sauce · ${t.length ? t.join(', ') : 'Cheese only — add toppings above'}`;
+  $('#buildArt').innerHTML = pizzaSVG({sauce:build.sauce, toppings:t, seed:5});
+};
+const optionGroup = (sel, apply) => document.querySelectorAll(sel + ' .option').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll(sel + ' .option').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); apply(b.dataset); updateBuild();
+}));
+optionGroup('#sizes', d => { build.size = d.size; build.price = Number(d.price); });
+optionGroup('#sauces', d => { build.sauce = d.sauce; });
+$('#toppings').addEventListener('change', updateBuild);
+
+// ---------- Cart ----------
+let cart = [];
+const addItem = item => {
+  const found = cart.find(x => x.key === item.key);
+  if (found) found.qty++; else cart.push({...item, qty:1});
+  updateCart(true);
+};
+const updateCart = bump => {
+  const count = cart.reduce((a, x) => a + x.qty, 0);
+  const el = $('#cartCount');
+  el.textContent = count;
+  if (bump) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+  renderCart();
+};
+const renderCart = () => {
+  const el = $('#cartItems');
+  if (!cart.length) {
+    el.innerHTML = '<div class="empty">Your cart is taking a little nap.<br>Add a pie and wake it up.</div>';
+    $('#cartTotal').textContent = '$0.00';
+    return;
+  }
+  el.innerHTML = cart.map((x, i) => `<div class="cart-line"><div><strong>${x.name}</strong><br><span class="muted">${x.details}</span><br>${money(x.price)}${x.qty > 1 ? ` × ${x.qty} = ${money(x.price * x.qty)}` : ''}</div><div class="qty"><button data-dec="${i}" aria-label="Remove one">−</button><span>${x.qty}</span><button data-inc="${i}" aria-label="Add one">+</button></div></div>`).join('');
+  $('#cartTotal').textContent = money(cart.reduce((s, x) => s + x.price * x.qty, 0));
+};
+$('#cartItems').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.inc) cart[b.dataset.inc].qty++;
+  if (b.dataset.dec) { const i = Number(b.dataset.dec); cart[i].qty--; if (!cart[i].qty) cart.splice(i, 1); }
+  updateCart();
+});
+$('#menuGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  const p = pizzas[b.dataset.add];
+  addItem({key:p.name, name:p.name, price:p.price, details:'Whole pie'});
+  showToast(`${p.name} added to your cart!`);
+});
+$('#addCustom').addEventListener('click', () => {
+  const t = chosenToppings();
+  const details = build.sauce + (t.length ? ' · ' + t.join(', ') : ' · Cheese');
+  addItem({key:`byo|${build.size}|${details}`, name:`Build Your Own · ${build.size}`, price:buildTotal(), details});
+  showToast('Your custom pie is in the cart!');
+});
+
+// ---------- Modal ----------
+const modal = $('#cartModal');
+const openCart = () => { $('#cartView').hidden = false; $('#doneView').hidden = true; renderCart(); modal.classList.add('open'); $('#closeCart').focus(); };
+const closeCart = () => modal.classList.remove('open');
+$('#cartBtn').addEventListener('click', openCart);
+$('#closeCart').addEventListener('click', closeCart);
+$('#doneClose').addEventListener('click', () => { closeCart(); document.querySelector('#menu').scrollIntoView({behavior:'smooth'}); });
+modal.addEventListener('click', e => { if (e.target === modal) closeCart(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+$('#checkoutBtn').addEventListener('click', () => {
+  if (!cart.length) { showToast('Your cart is empty — add a pizza first.'); return; }
+  const name = $('#customerName').value.trim(), phone = $('#customerPhone').value.trim();
+  if (!name || !phone) { showToast('Add your name and phone number to continue.'); return; }
+  $('#doneTitle').textContent = `Thanks, ${name}!`;
+  $('#doneId').textContent = `Demo order FSP-${Math.floor(10000 + Math.random() * 90000)} · ${$('#orderType').value}`;
+  $('#doneArt').innerHTML = pizzaSVG({toppings:['Pepperoni','Fresh basil'], seed:Date.now() % 97});
+  $('#cartView').hidden = true; $('#doneView').hidden = false;
+  cart = []; updateCart();
+  $('#customerName').value = ''; $('#customerPhone').value = '';
+});
+
+// ---------- Misc ----------
+const toastEl = $('#toast'); let toastTimer;
+const showToast = msg => { toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300); };
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => document.querySelector(b.dataset.go).scrollIntoView({behavior:'smooth'})));
+const navLinks = $('#navLinks'), toggle = $('#menuToggle');
+toggle.addEventListener('click', () => { const open = navLinks.classList.toggle('open'); toggle.setAttribute('aria-expanded', open); });
+navLinks.addEventListener('click', e => { if (e.target.closest('a')) { navLinks.classList.remove('open'); toggle.setAttribute('aria-expanded', false); } });
+$('#directions').addEventListener('click', () => showToast('Add your real map link before publishing.'));
+
+const HOURS = [{days:'Monday – Thursday', time:'11am – 9pm', idx:[1,2,3,4]}, {days:'Friday – Saturday', time:'11am – 10pm', idx:[5,6]}, {days:'Sunday', time:'12pm – 8pm', idx:[0]}];
+const today = new Date().getDay();
+$('#hours').innerHTML = HOURS.map(h => `<div class="hours${h.idx.includes(today) ? ' today' : ''}"><span>${h.days}${h.idx.includes(today) ? ' · today' : ''}</span><strong>${h.time}</strong></div>`).join('');
+$('#year').textContent = new Date().getFullYear();
+updateBuild(); updateCart();
+}
+</script>
+</body>
+</html>
