@@ -3,10 +3,12 @@
 This repo is published by GitHub Pages at https://spikeelvis23.github.io/
 
 ## What's in here
-- `index.html`, `style.css`, `favicon.svg`: Spike's portfolio site (plain HTML/CSS, no JS yet)
+- `index.html` + `work/`: Spike's portfolio "World one" (one self-contained HTML file with its own CSS and JS; images, screenshots and music in `work/`). It is also published as a Claude artifact; keep the two in step.
+- `classic/`: the earlier portfolio (plain HTML/CSS with `style.css`)
+- `noir-and-blade/`, `skinner-scoop/`, `ferry-st-pizza/`: template client sites, photos saved as WebP inside each folder
 - EdgeBook is NOT in this repo. It lives in the private repo `spikeelvis23/Edge-book`.
 
-## Portfolio rules
+## Rules for `classic/`
 - Plain HTML and CSS, mobile first (check at 390px wide)
 - Colors live as variables in `:root` in `style.css`. Use them, don't hardcode new colors
 - Headings use the Syne font (loaded from Google Fonts in `index.html`)
