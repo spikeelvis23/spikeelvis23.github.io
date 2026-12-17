@@ -354,13 +354,13 @@ a{color:inherit}
 .mview{flex:1;overflow:auto;background:#fff}
 .mview img{width:100%;display:block}
 </style>
-<p class="np" id="np" aria-live="polite">Now playing: <b>Stir Up</b> by Spike</p>
+<p class="np" id="np" aria-live="polite">Now playing: <b>Stir Up</b> by Kirumira</p>
 <audio id="song" src="work/stir-up.mp3" loop preload="none"></audio>
 <a href="#top" class="totop" id="totop" aria-label="Back to the start">↑ Back to World one</a>
 <button class="fab" id="fab" aria-haspopup="dialog">Hire me
   <svg class="sheep" viewBox="0 0 80 60" aria-hidden="true"><g fill="#fff" stroke="#14182b" stroke-width="3"><circle cx="20" cy="32" r="14"/><circle cx="40" cy="24" r="16"/><circle cx="60" cy="32" r="14"/></g><ellipse cx="40" cy="38" rx="13" ry="15" fill="#14182b"/><ellipse cx="25" cy="36" rx="7" ry="4" fill="#14182b" transform="rotate(-25 25 36)"/><ellipse cx="55" cy="36" rx="7" ry="4" fill="#14182b" transform="rotate(25 55 36)"/><circle cx="35" cy="36" r="3.5" fill="#fff"/><circle cx="45" cy="36" r="3.5" fill="#fff"/><circle cx="35.6" cy="36.6" r="1.6" fill="#14182b"/><circle cx="45.6" cy="36.6" r="1.6" fill="#14182b"/></svg>
 </button>
-<div class="panel" id="panel" role="dialog" aria-label="Hire Spike">
+<div class="panel" id="panel" role="dialog" aria-label="Hire Kirumira">
   <button class="x" data-close aria-label="Close">×</button>
   <h3>Hey, welcome in.</h3>
   <p>Got a business that needs a site people remember? Tell me about it and I'll send a free mockup.</p>
@@ -477,9 +477,9 @@ function gateOut(o,t,full){const k=Math.min(1,Math.max(0,(t-.5)/.22));o.style.op
  /* world links land on the far side of each door */
  const land={'#games':portal,'#tools':gates[0].el,'#apps':gates[1].el,'#finance':gates[2].el};
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!land[a.getAttribute('href')])return;e.preventDefault();const el=land[a.getAttribute('href')];scrollTo({top:el.offsetTop+el.offsetHeight-innerHeight,behavior:'instant'})});}
-/* narration: captions always, Spike's voice when sound is on and the clip exists */
+/* narration: captions always, Kirumira's voice when sound is on and the clip exists */
 const lines={
- '01-arrival':"Hey. I'm Spike. You just walked into my world. Everything you're about to see, I built.",
+ '01-arrival':"Hey. I'm Kirumira. You just walked into my world. Everything you're about to see, I built.",
  '03-entrance':"I used to stand outside rooms like this, waiting for somebody to open the door. So I learned to build my own doors.",
  '04-websites':"Feel how big this is? How small you are? Every frame in this hall is a real site I built. My job is to make yours the one people stop for.",
  '05-touch':"See one you like? Go on. Touch the frame and step inside.",
@@ -527,7 +527,7 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  document.getElementById('shareOpen').addEventListener('click',()=>sh.classList.add('on'));
  sh.addEventListener('click',ev=>{if(ev.target===sh||ev.target.closest('[data-shclose]'))sh.classList.remove('on')});
  addEventListener('keydown',ev=>{if(ev.key==='Escape')sh.classList.remove('on')});}
-{const socials=[{l:'IG',n:'Instagram (23 Ventures Media)',c:'#e1306c',u:'https://www.instagram.com/23venturesmedia/'},{l:'f',n:'Facebook (23 Ventures Media)',c:'#1877f2',u:'https://www.facebook.com/23venturesmedia'},{l:'GH',n:'GitHub',c:'#24292f',u:'https://github.com/spikeelvis23'},{l:'</>',n:'Developer portfolio',c:'#ffffff',ink:'#2348d1',u:'https://spikeelvis23.github.io'},{l:'BS',n:'BlandSheep store',c:'#111114',ink:'#e8e1d5',u:'https://blandsheepapparel.myshopify.com'},{l:'TT',n:'TikTok',c:'#14182b',u:''},{l:'YT',n:'YouTube',c:'#ff0000',u:''},{l:'in',n:'LinkedIn',c:'#0a66c2',u:''},{l:'@',n:'Email Spike',c:'#ff6a3d',u:'mailto:spikebusinessdev@gmail.com'},{l:'↗',n:'Share this site',c:'#2348d1',share:true}];
+{const socials=[{l:'IG',n:'Instagram (23 Ventures Media)',c:'#e1306c',u:'https://www.instagram.com/23venturesmedia/'},{l:'f',n:'Facebook (23 Ventures Media)',c:'#1877f2',u:'https://www.facebook.com/23venturesmedia'},{l:'GH',n:'GitHub',c:'#24292f',u:'https://github.com/spikeelvis23'},{l:'</>',n:'Developer portfolio',c:'#ffffff',ink:'#2348d1',u:'https://spikeelvis23.github.io'},{l:'BS',n:'BlandSheep store',c:'#111114',ink:'#e8e1d5',u:'https://blandsheepapparel.myshopify.com'},{l:'TT',n:'TikTok',c:'#14182b',u:''},{l:'YT',n:'YouTube',c:'#ff0000',u:''},{l:'in',n:'LinkedIn',c:'#0a66c2',u:''},{l:'@',n:'Email Kirumira',c:'#ff6a3d',u:'mailto:spikebusinessdev@gmail.com'},{l:'↗',n:'Share this site',c:'#2348d1',share:true}];
  const pit=document.getElementById('pit'),cv=document.getElementById('pitc'),x=cv.getContext('2d'),card=document.getElementById('pcard'),cT=document.getElementById('pcardT'),cL=document.getElementById('pcardL');
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,R=40,balls=[],run=false;const P={x:-999,y:-999,vx:0,vy:0,down:false,held:null,sx:0,sy:0,t:0,m:0};
  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=pit.clientWidth;H=pit.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);R=W<520?30:42;balls.forEach(b=>{b.r=R;b.x=Math.min(Math.max(b.x,R),W-R);b.y=Math.min(b.y,H-R)})};
@@ -536,7 +536,7 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  const open=b=>{if(b.share){card.hidden=true;document.getElementById('sh').classList.add('on');return}
   const ic=document.getElementById('pcardI'),sub=document.getElementById('pcardS');ic.textContent=b.l;ic.style.background=b.c==='#ffffff'?'#2348d1':b.c;
   const mail=b.u&&b.u.startsWith('mailto');cT.textContent=b.n;
-  sub.textContent=!b.u?'Coming soon. Catch Spike on Instagram for now.':mail?'spikebusinessdev@gmail.com':'Follow Spike for new builds and drops.';
+  sub.textContent=!b.u?'Coming soon. Catch Kirumira on Instagram for now.':mail?'spikebusinessdev@gmail.com':'Follow Kirumira for new builds and drops.';
   cL.hidden=false;const alt=!b.u;cL.href=b.u||'https://www.instagram.com/23venturesmedia/';cL.textContent=alt?'Follow on Instagram instead':mail?'Send an email':'Follow';if(true){cL.style.background=b.c==='#ffffff'||b.c==='#111114'||b.c==='#24292f'||b.c==='#14182b'?'#2348d1':b.c}
   card.hidden=false;card.style.animation='none';card.offsetHeight;card.style.animation=''};
  document.getElementById('pcardX').addEventListener('click',()=>card.hidden=true);
