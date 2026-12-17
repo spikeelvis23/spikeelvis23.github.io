@@ -596,8 +596,8 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  const show=a=>{sheet.textContent='';const st=mk('span','pill '+a.s,a.wait?'Open':'In development');const b=mk('button','ask',a.wait?'Join the list':'Build mine');b.type='button';b.style.background=a.c==='#14182b'?'#ff4fa3':a.c;b.style.width='100%';b.addEventListener('click',hire);sheet.append(st,mk('h3','',a.n),mk('p','',a.d),b)};
  apps.forEach((a,i)=>{const b=mk('button','app');b.type='button';const ic=mk('i','',a.ic);ic.style.background=a.c;b.append(ic,a.n);b.addEventListener('click',()=>show(a));grid.append(b)});show(apps[0]);
  const pc=document.getElementById('pclock');const tick=()=>{const d=new Date();pc.textContent=d.getHours()%12||12;pc.textContent+=':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,30000);
- const fin=[{n:'Budget app',d:'Tracks money in and out so a small business knows exactly where it stands.',ic:'$'},
-  {n:'TradingAgents',d:'AI research agents that study the markets. In development.',ic:'TA'},
+ const fin=[{n:'Budget app',d:'Tracks money in and out so a small business knows exactly where it stands. Building it right now.',ic:'$'},
+  {n:'ApexEdge',d:'My trading app. AI reads betting markets and crypto and shows where the numbers look off. In development.',ic:'AE'},
   {n:'Business dashboards',d:'Turns a messy spreadsheet into an app-style dashboard with live numbers.',ic:'▦'}];
  const L=document.getElementById('ledger');fin.forEach(f=>{const a=mk('article','led');const b=mk('button','ask','Ask about this');b.type='button';b.addEventListener('click',hire);a.append(mk('i','',f.ic),mk('h3','',f.n),mk('p','',f.d),b);L.append(a)});
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelector('.cap')?.classList.remove('on')}),{threshold:.2}).observe(document.getElementById('tools'));}
