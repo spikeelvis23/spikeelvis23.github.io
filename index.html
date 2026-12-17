@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Kirumira — World one</title>
-<meta name="claude:search" content="A bright, playful web developer portfolio prototype. Visitors scroll through a glowing door into a dreamy sky gallery of ornate frames floating in pastel clouds holding real websites, then click frames to preview real websites that scroll on their own. It has a flowing color background, a floating hire-me button with a peeking sheep, and a skip link straight to the work.">
+<!-- SEO managed by Foundry 23 -->
+<title>Kirumira | Web Design & Small Business Websites in Oregon</title>
+<meta name="description" content="Spike Kirumira builds custom websites, interactive portfolios and business tools for small businesses. Explore the work and request a website or SEO review.">
+<link rel="canonical" href="https://kirumira.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kirumira | Web Design & Small Business Websites in Oregon">
+<meta property="og:description" content="Spike Kirumira builds custom websites, interactive portfolios and business tools for small businesses. Explore the work and request a website or SEO review.">
+<meta property="og:url" content="https://kirumira.com/">
+<meta property="og:image" content="https://kirumira.com/work/noir-and-blade-desktop-half.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="kirumira-sheep-intro" content="on">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kirumira","url":"https://kirumira.com/","email":"23venturesmedia@gmail.com","founder":{"@type":"Person","name":"Spike Kirumira"},"areaServed":"Oregon"}</script>
+<!-- /SEO managed by Foundry 23 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -26,6 +37,24 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--tan);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+.doors{position:relative;perspective:600px}
+.door.on{position:relative;isolation:isolate}
+.door::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(145deg,#ffd3a8,#ff6a3d 55%,#ff2f7d);transform-origin:left center;transition:transform .28s ease;z-index:-1}
+.door.intro-open{animation:none;background:radial-gradient(ellipse,#4d2a86,#181439);box-shadow:0 0 0 3px #fff,0 0 26px #ff6a3d99}
+.door.intro-open::before{transform:rotateY(-70deg)}
+.sheep-controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.sheep-controls button{border:1px solid currentColor;background:var(--card);padding:8px 13px;border-radius:999px;font-size:12px;min-height:44px}
+.door-walker{position:absolute;width:50px;height:56px;left:0;top:0;z-index:4;pointer-events:none;opacity:0;will-change:transform,opacity}
+.door-walker .wool{position:absolute;inset:14px 4px 8px;border-radius:48%;background:white;border:2px solid #14182b;box-shadow:inset -6px -4px #dedbf0}
+.door-walker svg{position:absolute;width:43px;height:36px;left:12px;top:0}
+.door-walker .leg{position:absolute;width:7px;height:15px;bottom:0;background:#14182b;border-radius:4px;transform-origin:top}
+.door-walker .leg:nth-child(2){left:12px}.door-walker .leg:nth-child(3){left:32px}
+.door-walker.walking .leg{animation:sheep-step .22s alternate infinite}.door-walker.walking .leg:nth-child(3){animation-direction:alternate-reverse}
+@keyframes sheep-step{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@media(prefers-reduced-motion:reduce){.sheep-controls{display:none}}
+</style>
+<noscript><style>#loader,.sheep-controls{display:none!important}</style></noscript>
 </head>
 <body>
 <div id="loader" aria-hidden="true" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fff2f8;transition:opacity .7s,visibility .7s"><div style="text-align:center"><div style="font:28px 'Archivo Black',Impact,sans-serif;color:#2348d1;letter-spacing:.02em">KIRUMIRA<span style="color:#ff6a3d">.</span></div><div style="margin:16px auto 0;width:160px;height:4px;border-radius:4px;background:#2348d122;overflow:hidden"><div id="ldbar" style="height:100%;width:15%;background:linear-gradient(90deg,#ff6a3d,#ff4fa3);transition:width .4s"></div></div></div></div>
@@ -60,10 +89,11 @@ a{color:inherit}
 <header class="hero" id="top">
   <div>
     <h1>Kirumira</h1>
-    <p>Web developer. I build sites that pull people in and turn them into customers.</p>
+    <p>Web developer. I build custom websites for small businesses that pull people in and turn them into customers.</p>
     <nav class="doors" aria-label="Worlds">
       <a class="door on" href="#world-web">Websites</a><a class="door on" href="#games">Games</a><a class="door on" href="#tools">Tools</a><a class="door on" href="#apps">Apps</a><a class="door on" href="#finance">Finance</a>
     </nav>
+    <div class="sheep-controls"><button id="sheepReplay" type="button">Replay sheep</button><button id="sheepSkip" type="button">Skip intro</button></div>
     <p class="hint">Scroll to step through the door ↓</p>
   </div>
 </header>
@@ -278,7 +308,7 @@ a{color:inherit}
   <div class="wrap">
     <h2>The work</h2>
     <p class="lede">Hover over a site (or scroll it to the middle on your phone) and it scrolls itself. Tap to look closer.</p>
-    <ul class="grid" id="grid"></ul>
+    <ul class="grid" id="grid"><li><article class="card"><div class="shot"><img src="work/noir-and-blade-desktop-half.webp" alt="Noir &amp; Blade website concept" loading="lazy"></div><div class="cb"><h3>Noir &amp; Blade</h3><p>Barber booking website concept with a service menu and gallery.</p><a href="/noir-and-blade/">Open live concept</a></div></article></li><li><article class="card"><div class="shot"><img src="work/skinner-scoop-desktop-half.webp" alt="Skinner Scoop website concept" loading="lazy"></div><div class="cb"><h3>Skinner Scoop</h3><p>Ice cream menu and pickup ordering website concept.</p><a href="/skinner-scoop/">Open live concept</a></div></article></li><li><article class="card"><div class="shot"><img src="work/ferry-street-pizza-desktop-half.webp" alt="Ferry St Pizza website concept" loading="lazy"></div><div class="cb"><h3>Ferry St Pizza</h3><p>Restaurant menu and pickup order website concept.</p><a href="/ferry-st-pizza/">Open live concept</a></div></article></li></ul>
     <p class="note">I designed and built every site here. The businesses are concepts for now; real client work comes next.</p>
   </div>
 </section>
@@ -290,6 +320,7 @@ a{color:inherit}
 .mail a,.mail button{padding:14px 20px;border-radius:999px;border:0;font-weight:700;text-decoration:none;min-height:44px}
 .mail a{background:var(--cob);color:#fff}.mail button{background:var(--card)}
 </style>
+<section class="band" id="services"><div class="wrap"><h2>Website &amp; SEO services</h2><p>Custom websites for restaurants, barbers, shops and independent businesses.</p><ul class="grid"><li><article class="card"><div class="cb"><h3>Website design</h3><p>Mobile-friendly websites built around menus, booking and customer inquiries.</p><a href="mailto:23venturesmedia@gmail.com?subject=Website%20quote">Request a quote</a></div></article></li><li><article class="card"><div class="cb"><h3>SEO improvements</h3><p>Review page titles, descriptions, structure and search visibility.</p><a href="mailto:23venturesmedia@gmail.com?subject=SEO%20review">Request an SEO review</a></div></article></li></ul></div></section>
 <section class="band hire" id="hire">
   <h2>Let's build yours</h2>
   <p>Tell me about your business. You talk to the person building your site: me.</p>
@@ -390,9 +421,9 @@ a{color:inherit}
 <script>
 {
 const sites=[
- {n:'Noir & Blade',k:'Barber booking',s:'noir-and-blade',u:'https://spikeelvis23.github.io/noir-and-blade/',p:'Barbers lose clients when booking means a phone call.',b:'A luxe grooming-house site with a filterable service menu, barber profiles, a gallery and booking.'},
- {n:'Skinner Scoop',k:'Ice cream ordering',s:'skinner-scoop',u:'https://spikeelvis23.github.io/skinner-scoop/',p:'A menu board can\'t show off 20 flavors.',b:'Build-your-own cones that stack live on screen, with flavor filters and pickup ordering.'},
- {n:'Ferry St Pizza',k:'Restaurant ordering',s:'ferry-street-pizza',u:'https://spikeelvis23.github.io/ferry-st-pizza/',p:'Pizza shops lose money to delivery-app fees.',b:'A tabbed menu, a live pickup order tray and an "open now" badge.'}
+ {n:'Noir & Blade',k:'Barber booking',s:'noir-and-blade',u:'https://kirumira.com/noir-and-blade/',p:'Barbers lose clients when booking means a phone call.',b:'A luxe grooming-house site with a filterable service menu, barber profiles, a gallery and booking.'},
+ {n:'Skinner Scoop',k:'Ice cream ordering',s:'skinner-scoop',u:'https://kirumira.com/skinner-scoop/',p:'A menu board can\'t show off 20 flavors.',b:'Build-your-own cones that stack live on screen, with flavor filters and pickup ordering.'},
+ {n:'Ferry St Pizza',k:'Restaurant ordering',s:'ferry-street-pizza',u:'https://kirumira.com/ferry-st-pizza/',p:'Pizza shops lose money to delivery-app fees.',b:'A tabbed menu, a live pickup order tray and an "open now" badge.'}
 ];
 const phone=()=>innerWidth<700;
 const src=(s)=>`work/${s}-${phone()?'phone':'desktop'}-full.webp`;
@@ -401,7 +432,7 @@ const $=(q)=>document.querySelector(q);
 
 /* work grid */
 const grid=$('#grid');
-grid.innerHTML=sites.map((x,i)=>`<li><article class="card"><div class="shot"><img src="work/${x.s}-desktop-half.webp" alt="${x.n} website, top of the page" loading="lazy"></div><div class="cb"><span class="kind">${x.k}</span><h3>${x.n}</h3><p><b>Problem:</b> ${x.p}</p><p><b>Built:</b> ${x.b}</p><button type="button" data-i="${i}">Look closer →</button></div></article></li>`).join('');
+grid.innerHTML=sites.map((x,i)=>`<li><article class="card"><div class="shot"><img src="work/${x.s}-desktop-half.webp" alt="${x.n} website, top of the page" loading="lazy"></div><div class="cb"><span class="kind">${x.k}</span><h3>${x.n}</h3><p><b>Problem:</b> ${x.p}</p><p><b>Built:</b> ${x.b}</p><button type="button" data-i="${i}">Look closer →</button><a href="${x.u}">Open live concept</a></div></article></li>`).join('');
 const setDist=(card)=>{const box=card.querySelector('.shot'),img=box.querySelector('img');const d=Math.max(0,img.offsetHeight-box.offsetHeight);card.style.setProperty('--d',d);card.style.setProperty('--t',(d/140).toFixed(1)+'s')};
 grid.querySelectorAll('.card').forEach(c=>{const img=c.querySelector('img');img.complete?setDist(c):img.addEventListener('load',()=>setDist(c));c.addEventListener('mouseenter',()=>setDist(c))});
 addEventListener('resize',()=>grid.querySelectorAll('.card').forEach(setDist));
@@ -519,7 +550,7 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  const im=new Image();im.onload=im.onerror=hide;im.src=innerHeight>innerWidth?'work/sky-vertical.webp':'work/sky.webp';
  let w=15;const t=setInterval(()=>{if(done)return clearInterval(t);w=Math.min(90,w+12);bar.style.width=w+'%'},250);setTimeout(hide,4000)}
 
-{const PAGE='https://spikeelvis23.github.io/',T='Step inside Kirumira\'s world: websites that pull people in.';const e=encodeURIComponent,u=e(PAGE),t=e(T);
+{const PAGE='https://kirumira.com/',T='Step inside Kirumira\'s world: websites that pull people in.';const e=encodeURIComponent,u=e(PAGE),t=e(T);
  const opts=[['X','#14182b',`https://x.com/intent/post?url=${u}&text=${t}`],['Facebook','#1877f2',`https://www.facebook.com/sharer/sharer.php?u=${u}`],['LinkedIn','#0a66c2',`https://www.linkedin.com/sharing/share-offsite/?url=${u}`],['WhatsApp','#25d366',`https://wa.me/?text=${t}%20${u}`],['Threads','#000000',`https://www.threads.net/intent/post?text=${t}%20${u}`],['Reddit','#ff4500',`https://www.reddit.com/submit?url=${u}&title=${t}`],['Telegram','#229ed9',`https://t.me/share/url?url=${u}&text=${t}`],['Email','#ff6a3d',`mailto:?subject=${t}&body=${u}`]];
  const g=document.getElementById('shgrid'),sh=document.getElementById('sh');
  opts.forEach(([n,c,h])=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';const i=document.createElement('i');i.style.background=c;i.textContent=n[0];a.append(i,n);g.append(a)});
@@ -528,7 +559,7 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  document.getElementById('shareOpen').addEventListener('click',()=>sh.classList.add('on'));
  sh.addEventListener('click',ev=>{if(ev.target===sh||ev.target.closest('[data-shclose]'))sh.classList.remove('on')});
  addEventListener('keydown',ev=>{if(ev.key==='Escape')sh.classList.remove('on')});}
-{const socials=[{l:'IG',n:'Instagram (23 Ventures Media)',c:'#e1306c',u:'https://www.instagram.com/23venturesmedia/'},{l:'f',n:'Facebook (23 Ventures Media)',c:'#1877f2',u:'https://www.facebook.com/23venturesmedia'},{l:'GH',n:'GitHub',c:'#24292f',u:'https://github.com/spikeelvis23'},{l:'</>',n:'Developer portfolio',c:'#ffffff',ink:'#2348d1',u:'https://spikeelvis23.github.io'},{l:'BS',n:'BlandSheep store',c:'#111114',ink:'#e8e1d5',u:'https://blandsheepapparel.myshopify.com'},{l:'TT',n:'TikTok',c:'#14182b',u:''},{l:'YT',n:'YouTube',c:'#ff0000',u:''},{l:'in',n:'LinkedIn',c:'#0a66c2',u:''},{l:'@',n:'Email Kirumira',c:'#ff6a3d',u:'mailto:23venturesmedia@gmail.com'},{l:'↗',n:'Share this site',c:'#2348d1',share:true}];
+{const socials=[{l:'IG',n:'Instagram (23 Ventures Media)',c:'#e1306c',u:'https://www.instagram.com/23venturesmedia/'},{l:'f',n:'Facebook (23 Ventures Media)',c:'#1877f2',u:'https://www.facebook.com/23venturesmedia'},{l:'GH',n:'GitHub',c:'#24292f',u:'https://github.com/spikeelvis23'},{l:'</>',n:'Developer portfolio',c:'#ffffff',ink:'#2348d1',u:'https://kirumira.com/'},{l:'BS',n:'BlandSheep store',c:'#111114',ink:'#e8e1d5',u:'https://blandsheepapparel.myshopify.com'},{l:'TT',n:'TikTok',c:'#14182b',u:''},{l:'YT',n:'YouTube',c:'#ff0000',u:''},{l:'in',n:'LinkedIn',c:'#0a66c2',u:''},{l:'@',n:'Email Kirumira',c:'#ff6a3d',u:'mailto:23venturesmedia@gmail.com'},{l:'↗',n:'Share this site',c:'#2348d1',share:true}];
  const pit=document.getElementById('pit'),cv=document.getElementById('pitc'),x=cv.getContext('2d'),card=document.getElementById('pcard'),cT=document.getElementById('pcardT'),cL=document.getElementById('pcardL');
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,R=40,balls=[],run=false;const P={x:-999,y:-999,vx:0,vy:0,down:false,held:null,sx:0,sy:0,t:0,m:0};
  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=pit.clientWidth;H=pit.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);R=W<520?30:42;balls.forEach(b=>{b.r=R;b.x=Math.min(Math.max(b.x,R),W-R);b.y=Math.min(b.y,H-R)})};
@@ -562,8 +593,8 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
 
 {const games=[
  {lvl:'LEVEL 1',name:"Where's Sammie?",img:'work/game-sammie.webp',desc:'A Christmas seek-and-find for my family. Spot Sammie in the crowd before time runs out.',url:'https://moonlit-cactus-08e5af.netlify.app/',c:'#ff4fa3',grass:'#7ed957',sc:'sammie',cta:'Play now'},
- {lvl:'LEVEL 2',name:'My AI Village',desc:'An isometric cyberpunk town where AI agents live, work and run their own shops.',url:'https://spikeelvis23.github.io/village/',img:'work/prev-village.webp',c:'#2348d1',grass:'#58d3a3',sc:'village',cta:'Explore the town'},
- {lvl:'LEVEL 3',name:'Nyota Falls',desc:'A 3D night city you can drive through: neon towers, rain and traffic in Nyota Sprawl.',url:'https://spikeelvis23.github.io/village/city.html',img:'work/prev-nyota.webp',c:'#ff6a3d',grass:'#b6e36a',sc:'falls',cta:'Take a drive'}];
+ {lvl:'LEVEL 2',name:'My AI Village',desc:'An isometric cyberpunk town where AI agents live, work and run their own shops.',url:'https://kirumira.com/village/',img:'work/prev-village.webp',c:'#2348d1',grass:'#58d3a3',sc:'village',cta:'Explore the town'},
+ {lvl:'LEVEL 3',name:'Nyota Falls',desc:'A 3D night city you can drive through: neon towers, rain and traffic in Nyota Sprawl.',url:'https://kirumira.com/village/city.html',img:'work/prev-nyota.webp',c:'#ff6a3d',grass:'#b6e36a',sc:'falls',cta:'Take a drive'}];
  const scr={sammie:`<img src="work/game-sammie.webp" alt="Where's Sammie gameplay: a snowy town square crowded with BlandSheep characters around a Christmas tree" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`,
  village:`<img src="work/prev-village.webp" alt="My AI Village: an isometric neon town" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`,
  falls:`<img src="work/prev-nyota.webp" alt="Nyota Sprawl: a 3D neon night city" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`};
@@ -582,18 +613,18 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
 
 {const hire=()=>document.getElementById('fab').click();
  const mk=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
- const tools=[{n:'23VM Command Center',d:'One screen for every business: sprints, agents, ideas and a linked-notes brain.',u:'https://spikeelvis23.github.io/command-center/',img:'work/prev-command-center.webp',s:'wip',ic:'23',c:'linear-gradient(135deg,#ff6a3d,#ff4fa3)'},
-  {n:'Jarvis',d:'My personal AI agent dashboard: each Village Crew agent takes the stage for its job.',u:'https://spikeelvis23.github.io/jarvis/',img:'work/prev-jarvis.webp',s:'wip',ic:'J',c:'linear-gradient(135deg,#2348d1,#8b5cff)'},
-  {n:'23VM Media Mixer',d:'A shorts studio in the browser: drop in clips, sync cuts to the beat, export for Reels and TikTok.',u:'https://spikeelvis23.github.io/media-mixer/',img:'work/prev-media-mixer.webp',s:'ok',ic:'MX',c:'linear-gradient(135deg,#e5a21a,#ff6a3d)'},
-   {n:'23 Social Hub',d:'Every social account in one place: one handle, one bio, and a launch checklist per platform.',u:'https://spikeelvis23.github.io/social-hub/',img:'work/prev-social-hub.webp',s:'ok',ic:'SH',c:'linear-gradient(135deg,#e5a21a,#14182b)'},
-   {n:'SweepGuard',d:'A Chrome extension that finds spying extensions, checks leaked passwords, stops IP leaks and speeds up your laptop.',u:'https://spikeelvis23.github.io/sweepguard/',img:'work/prev-sweepguard.webp',s:'ok',ic:'SG',c:'linear-gradient(135deg,#0a6b85,#36d6ff)'},
+ const tools=[{n:'23VM Command Center',d:'One screen for every business: sprints, agents, ideas and a linked-notes brain.',u:'https://kirumira.com/command-center/',img:'work/prev-command-center.webp',s:'wip',ic:'23',c:'linear-gradient(135deg,#ff6a3d,#ff4fa3)'},
+  {n:'Jarvis',d:'My personal AI agent dashboard: each Village Crew agent takes the stage for its job.',u:'https://kirumira.com/jarvis/',img:'work/prev-jarvis.webp',s:'wip',ic:'J',c:'linear-gradient(135deg,#2348d1,#8b5cff)'},
+  {n:'23VM Media Mixer',d:'A shorts studio in the browser: drop in clips, sync cuts to the beat, export for Reels and TikTok.',u:'https://kirumira.com/media-mixer/',img:'work/prev-media-mixer.webp',s:'ok',ic:'MX',c:'linear-gradient(135deg,#e5a21a,#ff6a3d)'},
+   {n:'23 Social Hub',d:'Every social account in one place: one handle, one bio, and a launch checklist per platform.',u:'https://kirumira.com/social-hub/',img:'work/prev-social-hub.webp',s:'ok',ic:'SH',c:'linear-gradient(135deg,#e5a21a,#14182b)'},
+   {n:'SweepGuard',d:'A Chrome extension that finds spying extensions, checks leaked passwords, stops IP leaks and speeds up your laptop.',u:'https://kirumira.com/sweepguard/',img:'work/prev-sweepguard.webp',s:'ok',ic:'SG',c:'linear-gradient(135deg,#0a6b85,#36d6ff)'},
   {n:'Personal Breach Checker',d:'Checks your own emails and passwords against Have I Been Pwned so you know what leaked.',s:'ok',ic:'PB',c:'linear-gradient(135deg,#14182b,#4a4f66)'}];
  const bench=document.getElementById('bench');
  tools.forEach(t=>{const a=mk('article','tool');const g=mk('div','gad',t.ic);g.style.background=t.c;const st=mk('span','pill '+t.s,t.s==='ok'?'Built':'In progress');const b=mk('button','ask',t.u?'See it work':'Ask for a demo');b.type='button';b.style.background='#2348d1';b.addEventListener('click',t.u?()=>openPreview(t.n,t.img,t.u):hire);a.append(g,st,mk('h3','',t.n),mk('p','',t.d),b);bench.append(a)});
  const by=d=>bench.scrollBy({left:d*(bench.querySelector('.tool').offsetWidth+18),behavior:'smooth'});
  document.getElementById('bPrev').addEventListener('click',()=>by(-1));document.getElementById('bNext').addEventListener('click',()=>by(1));
- const apps=[{n:'SharpLine',d:'An AI analyzer for betting markets and crypto. It reads the odds and price moves and shows you where the numbers look off.',ic:'SL',c:'#14182b',s:'wip',u:'https://spikeelvis23.github.io/sharpline/',img:'work/prev-sharpline.webp'},
-  {n:'DirectPlate',d:'A Eugene food-discovery app: a dish feed, filters, offers to claim and spots to post. Clickable prototype.',ic:'DP',c:'#18a56b',s:'wip',u:'https://spikeelvis23.github.io/directplate/',img:'work/prev-directplate.webp'},
+ const apps=[{n:'SharpLine',d:'An AI analyzer for betting markets and crypto. It reads the odds and price moves and shows you where the numbers look off.',ic:'SL',c:'#14182b',s:'wip',u:'https://kirumira.com/sharpline/',img:'work/prev-sharpline.webp'},
+  {n:'DirectPlate',d:'A Eugene food-discovery app: a dish feed, filters, offers to claim and spots to post. Clickable prototype.',ic:'DP',c:'#18a56b',s:'wip',u:'https://kirumira.com/directplate/',img:'work/prev-directplate.webp'},
   {n:'Next app',d:'Coming from the one-star reviews of an app you already use. Want yours to be next?',ic:'444',c:'#ff6a3d',s:'wip'},
   {n:'Waitlist',d:'Get first access when a new app drops.',ic:'+',c:'#2348d1',s:'ok',wait:true}];
  const grid=document.getElementById('appgrid'),sheet=document.getElementById('sheet');
@@ -601,11 +632,30 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  apps.forEach((a,i)=>{const b=mk('button','app');b.type='button';const ic=mk('i','',a.ic);ic.style.background=a.c;b.append(ic,a.n);b.addEventListener('click',()=>show(a));grid.append(b)});show(apps[0]);
  const pc=document.getElementById('pclock');const tick=()=>{const d=new Date();pc.textContent=d.getHours()%12||12;pc.textContent+=':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,30000);
  const fin=[{n:'Budget app',d:'Tracks money in and out so a small business knows exactly where it stands. Building it right now.',ic:'$'},
-  {n:'SharpLine',d:'My trading app. AI reads betting markets and crypto and shows where the numbers look off. In development.',ic:'SL',u:'https://spikeelvis23.github.io/sharpline/',img:'work/prev-sharpline.webp'},
-  {n:'BTC Paper Trader',d:'Practice 15-minute Bitcoin up/down calls with fake money: a strategy bot, risk limits and a kill switch.',ic:'₿',u:'https://spikeelvis23.github.io/btc-trader/',img:'work/prev-btc-trader.webp'},
+  {n:'SharpLine',d:'My trading app. AI reads betting markets and crypto and shows where the numbers look off. In development.',ic:'SL',u:'https://kirumira.com/sharpline/',img:'work/prev-sharpline.webp'},
+  {n:'BTC Paper Trader',d:'Practice 15-minute Bitcoin up/down calls with fake money: a strategy bot, risk limits and a kill switch.',ic:'₿',u:'https://kirumira.com/btc-trader/',img:'work/prev-btc-trader.webp'},
   {n:'Business dashboards',d:'Turns a messy spreadsheet into an app-style dashboard with live numbers.',ic:'▦'}];
  const L=document.getElementById('ledger');fin.forEach(f=>{const a=mk('article','led');const b=mk('button','ask',f.u?'Try the demo':'Ask about this');b.type='button';b.addEventListener('click',f.u?()=>openPreview(f.n,f.img,f.u):hire);a.append(mk('i','',f.ic),mk('h3','',f.n),mk('p','',f.d),b);L.append(a)});
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelector('.cap')?.classList.remove('on')}),{threshold:.2}).observe(document.getElementById('tools'));}
 </script>
+<script>
+(()=>{
+const rail=document.querySelector('.doors'),doors=[...rail.querySelectorAll('.door')],replay=document.getElementById('sheepReplay'),skip=document.getElementById('sheepSkip'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+const sheep=document.createElement('div');sheep.className='door-walker';sheep.setAttribute('aria-hidden','true');
+sheep.innerHTML='<span class="wool"></span><span class="leg"></span><span class="leg"></span>';
+const face=document.querySelector('svg.sheep').cloneNode(true);face.removeAttribute('class');sheep.append(face);rail.append(sheep);
+let generation=0,anim=null,timers=[];
+function stop(){generation++;if(anim)anim.cancel();timers.forEach(clearTimeout);timers=[];sheep.classList.remove('walking');sheep.style.opacity='0';doors.forEach(d=>d.classList.remove('intro-open'));}
+function point(d){return {x:d.offsetLeft+d.offsetWidth/2-25,y:d.offsetTop+d.offsetHeight-54};}
+function transform(p,scale=1,dy=0){return 'translate('+p.x+'px,'+(p.y+dy)+'px) scale('+scale+')';}
+async function play(){stop();if(motion.matches)return;const run=generation;for(const [a,b] of [[0,2],[3,1],[4,0]]){if(run!==generation)return;const from=doors[a],to=doors[b],p=point(from),q=point(to);from.classList.add('intro-open');sheep.classList.add('walking');anim=sheep.animate([{transform:transform(p,.4,-10),opacity:0},{transform:transform(p,1,9),opacity:1,offset:.22},{transform:transform(p,1.1,9),opacity:1,offset:.38},{transform:transform(q,1,9),opacity:1,offset:.79},{transform:transform(q,.4,-10),opacity:0}],{duration:1900,easing:'ease-in-out'});timers.push(setTimeout(()=>{from.classList.remove('intro-open');to.classList.add('intro-open')},1200));try{await anim.finished}catch{return}to.classList.remove('intro-open');}if(run===generation)stop();}
+replay.addEventListener('click',()=>{try{localStorage.removeItem('kirumira-intro-off')}catch{}play()});
+skip.addEventListener('click',()=>{stop();try{localStorage.setItem('kirumira-intro-off','1')}catch{}});
+doors.forEach(d=>d.addEventListener('click',stop));window.addEventListener('resize',stop);motion.addEventListener('change',stop);
+window.addEventListener('scroll',()=>{if(window.scrollY>100)stop()},{passive:true});
+try{if(!motion.matches&&document.querySelector('meta[name="kirumira-sheep-intro"]').content==='on'&&!sessionStorage.getItem('kirumira-intro-seen')&&!localStorage.getItem('kirumira-intro-off')){sessionStorage.setItem('kirumira-intro-seen','1');const wait=()=>{if(document.getElementById('loader').style.visibility==='hidden'){if(window.scrollY<100)play()}else if(!sessionStorage.getItem('kirumira-intro-cancelled')){timers.push(setTimeout(wait,200))}};timers.push(setTimeout(wait,200));}}catch{}
+})();
+</script>
 </body>
 </html>
+
