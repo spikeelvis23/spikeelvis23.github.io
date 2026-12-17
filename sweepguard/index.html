@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="chrome-demo.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SweepGuard</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/48.png" alt="" width="40" height="40">
+      <div>
+        <h1>SweepGuard</h1>
+        <p class="sub">Speed &amp; security checkup. Everything runs on your device.</p>
+      </div>
+    </div>
+    <button id="runBtn" class="btn primary big">Re-scan</button>
+  </header>
+
+  <nav class="tabs" id="nav" aria-label="Sections">
+    <a href="#overview">Command center</a>
+    <a href="#watchdog">Watchdog</a>
+    <a href="#extensions">Extensions</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#identity">Passwords &amp; ID</a>
+    <a href="#xray">X-ray</a>
+    <a href="#connection">Connection &amp; VPN</a>
+    <a href="#speed">Speed</a>
+    <a href="#claude">Ask Claude</a>
+  </nav>
+
+  <main>
+    <section id="overview">
+      <div class="cc">
+        <div class="cc-hero">
+          <div id="ccRing" class="ring big" style="--p:0"><span>…</span></div>
+          <div class="cc-head">
+            <div class="cc-kicker">Safety score</div>
+            <h2 id="ccHeadline">Checking your Chromebook…</h2>
+            <p id="ccSub" class="cc-sub">Everything runs on this device.</p>
+          </div>
+          <div class="cc-live" id="ccLiveWrap"><span class="pulse" aria-hidden="true"></span><span id="ccLive">Watchdog starting</span></div>
+        </div>
+        <div id="ccTiles" class="cc-tiles" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Live timeline</h2>
+          <a href="#watchdog" class="btn small ghost">See everything</a>
+        </div>
+        <div id="ccFeed" class="feed"></div>
+      </div>
+    </section>
+
+    <section id="watchdog" class="card">
+      <div class="card-head">
+        <h2>Live watchdog</h2>
+        <div class="row">
+          <label class="switch"><input id="wdEnabled" type="checkbox" checked> Watching</label>
+          <label class="switch"><input id="wdNotify" type="checkbox" checked> Pop-up alerts</label>
+        </div>
+      </div>
+      <p class="muted">Runs quietly in the background, even when this tab is closed. It alerts you the moment an extension is installed, an update asks for new powers (how trusted extensions get turned into spyware after they're sold), or something hijacks your traffic. Every change is logged here.</p>
+      <div id="timeline" class="feed full"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="wdCheckBtn" class="btn">Check now</button>
+        <button id="wdClearBtn" class="btn ghost">Clear timeline</button>
+      </div>
+    </section>
+
+    <section id="extensions" class="card hidden">
+      <div class="card-head">
+        <h2>Extensions</h2>
+        <button class="btn ghost small" data-open="chrome://extensions">Open extensions page</button>
+      </div>
+      <p class="muted">Extensions can see a lot. Well-known tools like password managers and ad blockers need broad access to work; question anything you don't recognize.</p>
+      <div id="extList" class="list"></div>
+    </section>
+
+    <section id="privacy" class="card hidden">
+      <div class="card-head">
+        <h2>Privacy protections</h2>
+        <button id="protectAllBtn" class="btn primary">Turn on all recommended</button>
+      </div>
+      <p class="muted">Only your browser's settings change. "Optional" ones are off by default because they can break a few sites.</p>
+      <div id="settingsList" class="list"></div>
+      <div id="proxyNote"></div>
+      <div class="tip">
+        <b>Also turn on secure DNS.</b> It hides which websites you look up from whoever runs the Wi-Fi. Chrome doesn't let extensions change it:
+        <button class="btn small ghost" data-open="chrome://settings/security">Open Security settings</button>
+        and turn on <i>Use secure DNS</i> (pick Cloudflare or Google).
+      </div>
+    </section>
+
+    <section id="identity" class="card">
+      <div class="card-head">
+        <h2>Passwords &amp; identity</h2>
+        <span id="idProgressLabel" class="badge"></span>
+      </div>
+      <p class="muted">After a data breach, these are the things that actually protect you. Passwords you type here are never saved or sent.</p>
+
+      <div class="id-grid">
+        <div class="option">
+          <h3>Has this password been leaked?</h3>
+          <div class="row">
+            <input id="pwInput" type="password" autocomplete="off" spellcheck="false" placeholder="Type a password to check" aria-label="Password to check">
+            <button id="pwShow" class="btn ghost small" type="button" aria-label="Show password">Show</button>
+          </div>
+          <div id="pwMeter" class="meter" aria-hidden="true"><span></span></div>
+          <div id="pwStrength" class="meta">Strength appears as you type.</div>
+          <div class="row">
+            <button id="pwCheckBtn" class="btn primary" disabled>Check breaches</button>
+            <button id="pwClearBtn" class="btn ghost">Clear</button>
+          </div>
+          <div id="pwResult"></div>
+          <p class="fine">How it stays private: SweepGuard scrambles the password into a fingerprint on your device and sends only its first 5 characters to Have I Been Pwned. The match happens here, so the password never leaves your device.</p>
+          <button id="pwSelfTest" class="linkish">Not sure it works? Test the checker</button>
+          <div id="pwSelfTestResult"></div>
+        </div>
+
+        <div class="option">
+          <h3>Make a strong password</h3>
+          <div class="seg" role="tablist">
+            <button id="genModePhrase" class="seg-btn active" role="tab" aria-selected="true">Passphrase</button>
+            <button id="genModeRandom" class="seg-btn" role="tab" aria-selected="false">Random</button>
+          </div>
+          <div class="gen-out">
+            <textarea id="genOut" rows="2" readonly spellcheck="false" aria-label="Generated password"></textarea>
+          </div>
+          <label class="slider"><span id="genLenLabel">6 words</span><input id="genLen" type="range" min="4" max="10" value="6"></label>
+          <div id="genInfo" class="meta"></div>
+          <div class="row">
+            <button id="genCopy" class="btn primary">Copy</button>
+            <button id="genNew" class="btn ghost">New one</button>
+          </div>
+          <p class="fine">Passphrases are random words from the EFF's 7,776-word list. They're easy to type and hard to crack. Save it in your password manager; SweepGuard doesn't keep it.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-h">Identity protection checklist</h3>
+      <div id="idProgress" class="progress" aria-hidden="true"><span></span></div>
+      <div id="checklist" class="list"></div>
+    </section>
+
+    <section id="xray" class="card">
+      <div class="card-head">
+        <h2>Fingerprint X-ray</h2>
+        <button id="xrayBtn" class="btn">Scan again</button>
+      </div>
+      <p class="muted">What every website can read about this device <b>without asking</b>. Trackers combine these to recognize you even with cookies blocked and a VPN on. Measured right here; nothing is sent anywhere.</p>
+      <div id="xraySummary" class="xray-summary"></div>
+      <div id="xrayList" class="list"></div>
+      <div class="tip">
+        <b>What actually helps on a Chromebook:</b> keep Chrome updated (so you look like millions of others), block trackers (uBlock Origin Lite does this), keep third-party cookies blocked (Privacy section), and use your VPN on public Wi-Fi. Chrome itself has little fingerprint protection. For your most private browsing on other devices, Firefox's strict mode, Brave or the Tor Browser resist fingerprinting much better.
+      </div>
+    </section>
+
+    <section id="connection" class="card hidden">
+      <div class="card-head">
+        <h2>Connection &amp; VPN</h2>
+        <button id="netBtn" class="btn primary">Check my connection</button>
+      </div>
+      <p class="muted">This asks <b>ipwho.is</b> what your public address looks like to websites, and runs a WebRTC leak test. Chrome will ask your permission first.</p>
+      <div id="netResult" class="net hidden"></div>
+      <div class="vpn">
+        <h3>Your own VPN</h3>
+        <p class="muted">Running your own VPN server? Enter its IP and SweepGuard will confirm your traffic actually goes through it.</p>
+        <div class="row">
+          <input id="vpnIp" type="text" inputmode="decimal" placeholder="VPN server IP, e.g. 203.0.113.10" aria-label="VPN server IP">
+          <button id="saveVpnBtn" class="btn">Save</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="speed" class="card hidden">
+      <div class="card-head">
+        <h2>Speed</h2>
+        <div class="row">
+          <button id="cacheBtn" class="btn ghost">Clear cache</button>
+          <button id="sleepBtn" class="btn primary">Put background tabs to sleep</button>
+        </div>
+      </div>
+      <div id="speedList" class="mini-stats"></div>
+      <div class="tip">
+        <b>Other big speed wins on a Chromebook:</b> remove Android apps you don't use (Settings &gt; Apps), turn on <i>Memory Saver</i>
+        (<button class="btn small ghost" data-open="chrome://settings/performance">Performance settings</button>), and restart once a week.
+      </div>
+    </section>
+
+    <section id="claude" class="card hidden">
+      <div class="card-head">
+        <h2>Ask Claude what to fix</h2>
+        <span id="keyBadge" class="badge"></span>
+      </div>
+      <div class="claude-grid">
+        <div class="option">
+          <h3>Free: copy &amp; paste</h3>
+          <p>Copy your checkup report, paste it into a chat at claude.ai, and follow the steps.</p>
+          <div class="row">
+            <button id="copyBtn" class="btn">Copy report</button>
+            <a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Open claude.ai ↗</a>
+          </div>
+        </div>
+        <div id="proOption" class="option pro hidden">
+          <div class="row"><h3>SweepGuard Pro</h3><span id="proBadge" class="badge"></span></div>
+          <p>Claude reviews everything here and you fix each item with one click. No API key needed.</p>
+          <button id="proBtn" class="btn primary">Upgrade to Pro</button>
+          <button id="proLoginBtn" class="linkish">Already paid on another device? Log in</button>
+        </div>
+      </div>
+      <details class="advanced">
+        <summary>Advanced: use your own Anthropic API key</summary>
+        <p class="muted">Billed to you by Anthropic, a few cents per check. The key is stored only in this browser.</p>
+        <div class="row">
+          <input id="keyInput" type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="Anthropic API key">
+          <button id="saveKeyBtn" class="btn">Save</button>
+          <button id="analyzeBtn" class="btn primary" disabled>Ask Claude</button>
+        </div>
+      </details>
+      <div id="analysis" class="analysis hidden"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    SweepGuard is a checkup tool, not antivirus. ChromeOS already isolates apps and verifies the system at every boot.
+    <a href="privacy.html" target="_blank">Privacy policy</a>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
