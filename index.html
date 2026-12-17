@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Spike Kirumira — World one</title>
+<title>Kirumira — World one</title>
 <meta name="claude:search" content="A bright, playful web developer portfolio prototype. Visitors scroll through a glowing door into a dreamy sky gallery of ornate frames floating in pastel clouds holding real websites, then click frames to preview real websites that scroll on their own. It has a flowing color background, a floating hire-me button with a peeking sheep, and a skip link straight to the work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<div id="loader" aria-hidden="true" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fff2f8;transition:opacity .7s,visibility .7s"><div style="text-align:center"><div style="font:28px 'Archivo Black',Impact,sans-serif;color:#2348d1;letter-spacing:.02em">SPIKE KIRUMIRA<span style="color:#ff6a3d">.</span></div><div style="margin:16px auto 0;width:160px;height:4px;border-radius:4px;background:#2348d122;overflow:hidden"><div id="ldbar" style="height:100%;width:15%;background:linear-gradient(90deg,#ff6a3d,#ff4fa3);transition:width .4s"></div></div></div></div>
+<div id="loader" aria-hidden="true" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fff2f8;transition:opacity .7s,visibility .7s"><div style="text-align:center"><div style="font:28px 'Archivo Black',Impact,sans-serif;color:#2348d1;letter-spacing:.02em">KIRUMIRA<span style="color:#ff6a3d">.</span></div><div style="margin:16px auto 0;width:160px;height:4px;border-radius:4px;background:#2348d122;overflow:hidden"><div id="ldbar" style="height:100%;width:15%;background:linear-gradient(90deg,#ff6a3d,#ff4fa3);transition:width .4s"></div></div></div></div>
 <canvas id="bg" aria-hidden="true"></canvas>
 
 <style>
@@ -39,7 +39,7 @@ a{color:inherit}
 .top .skip{background:var(--cob);color:#fff}
 </style>
 <nav class="top" aria-label="Main">
-  <span class="logo">SPIKE KIRUMIRA<b>.</b></span>
+  <span class="logo">KIRUMIRA<b>.</b></span>
   <button id="snd" aria-pressed="false" aria-label="Turn sound on">🔈 Sound</button>
   <a class="skip" href="#work">Skip the journey</a>
 </nav>
@@ -59,7 +59,7 @@ a{color:inherit}
 </style>
 <header class="hero" id="top">
   <div>
-    <h1>Spike<br>Kirumira</h1>
+    <h1>Kirumira</h1>
     <p>Web developer. I build sites that pull people in and turn them into customers.</p>
     <nav class="doors" aria-label="Worlds">
       <a class="door on" href="#world-web">Websites</a><a class="door on" href="#games">Games</a><a class="door on" href="#tools">Tools</a><a class="door on" href="#apps">Apps</a><a class="door on" href="#finance">Finance</a>
@@ -518,7 +518,7 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  const im=new Image();im.onload=im.onerror=hide;im.src=innerHeight>innerWidth?'work/sky-vertical.webp':'work/sky.webp';
  let w=15;const t=setInterval(()=>{if(done)return clearInterval(t);w=Math.min(90,w+12);bar.style.width=w+'%'},250);setTimeout(hide,4000)}
 
-{const PAGE='https://spikeelvis23.github.io/',T='Step inside Spike Kirumira\'s world: websites that pull people in.';const e=encodeURIComponent,u=e(PAGE),t=e(T);
+{const PAGE='https://spikeelvis23.github.io/',T='Step inside Kirumira\'s world: websites that pull people in.';const e=encodeURIComponent,u=e(PAGE),t=e(T);
  const opts=[['X','#14182b',`https://x.com/intent/post?url=${u}&text=${t}`],['Facebook','#1877f2',`https://www.facebook.com/sharer/sharer.php?u=${u}`],['LinkedIn','#0a66c2',`https://www.linkedin.com/sharing/share-offsite/?url=${u}`],['WhatsApp','#25d366',`https://wa.me/?text=${t}%20${u}`],['Threads','#000000',`https://www.threads.net/intent/post?text=${t}%20${u}`],['Reddit','#ff4500',`https://www.reddit.com/submit?url=${u}&title=${t}`],['Telegram','#229ed9',`https://t.me/share/url?url=${u}&text=${t}`],['Email','#ff6a3d',`mailto:?subject=${t}&body=${u}`]];
  const g=document.getElementById('shgrid'),sh=document.getElementById('sh');
  opts.forEach(([n,c,h])=>{const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';const i=document.createElement('i');i.style.background=c;i.textContent=n[0];a.append(i,n);g.append(a)});
