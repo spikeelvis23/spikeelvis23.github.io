@@ -66,6 +66,26 @@ LAYOUT: hero, ticker, menu grid, pie builder with live preview, story, visit, fo
  </div></div>
 </section>
 <section class="section wrap" id="story"><div class="story"><div class="story-img"><img src="fs-oven.webp" alt="A pizza on a peel coming out of a glowing brick oven" loading="lazy" width="1152" height="864"></div><div class="story-copy"><div class="eyebrow">A neighborhood kind of place</div><h2>Made with heart.<br>Passed around.</h2><p>Ferry St Pizza is built around a simple idea: good food makes a good day better. We're here for after-school slices, Friday night family dinners, game-day gatherings, and the random Tuesday when you just need a really good pizza.</p><p>We keep the menu familiar, the flavors bold, and the welcome warm. Pull up a chair — there's always room for one more.</p><span class="story-badge">Come hungry. Leave happy.</span></div></div></section>
+<style>
+.crew-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.crew-card{margin:0;background:var(--paper);border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:8px 8px 0 var(--olive)}
+.crew-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border-bottom:2px solid var(--ink)}
+.crew-card figcaption{padding:16px 18px 18px}
+.crew-card b{display:block;font-family:'Playfair Display',serif;font-size:22px;font-weight:800}
+.crew-card span{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-top:4px}
+.crew-card p{margin:8px 0 0;font-size:14px;line-height:1.5}
+.crew-note{font-size:12px;opacity:.65;margin-top:18px}
+@media (max-width:820px){.crew-grid{grid-template-columns:1fr;gap:22px}.crew-card img{aspect-ratio:4/4}}
+</style>
+<section class="section wrap" id="crew">
+ <div class="section-head"><div><div class="eyebrow">The hands behind the pie</div><h2>Meet the crew.</h2></div><p>Three people, one oven, and a lot of flour. These are the folks who make every pie happen.</p></div>
+ <div class="crew-grid">
+  <figure class="crew-card"><img src="fs-pizzaiolo-1.webp" alt="Pizza maker hand-stretching dough on a marble counter" loading="lazy" width="864" height="1152"><figcaption><b>Darnell Price</b><span>Dough boss</span><p>Starts every morning before sunrise so the dough has time to rise right.</p></figcaption></figure>
+  <figure class="crew-card"><img src="fs-pizzaiolo-2.webp" alt="Pizza maker adding fresh basil and toppings to a pie" loading="lazy" width="864" height="1152"><figcaption><b>Mateo Rivera</b><span>Topping artist</span><p>Never met a pie he couldn't make better with a little more basil.</p></figcaption></figure>
+  <figure class="crew-card"><img src="fs-pizzaiolo-3.webp" alt="Pizza maker pulling a blistered pizza out of the oven" loading="lazy" width="864" height="1152"><figcaption><b>Frank Russo</b><span>Keeper of the oven</span><p>Thirty years at the fire. Knows a pie is done by the sound of the crust.</p></figcaption></figure>
+ </div>
+ <p class="crew-note">Sample crew for this concept site. Swap in the real team before publishing.</p>
+</section>
 <section class="section visit" id="visit"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Come on by</div><h2>Let's make it<br>a pizza night.</h2></div><p>Stop in, grab a pie to go, or give us a call. We can't wait to feed you.</p></div><div class="visit-grid"><div class="visit-card"><h3>Find Ferry St.</h3><p><strong>Ferry St Pizza</strong></p><p>123 Ferry Street<br>Your City, OR 97401</p><p>(541) 555-0147</p><p class="demo-note">Sample address and phone — replace with the real ones before publishing.</p><button class="btn dark" id="directions">Get directions ↗</button></div><div class="visit-card"><h3>When we're slinging pies</h3><div id="hours"></div><p class="demo-note" style="margin-top:18px">Sample hours — update these to match the shop.</p></div></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footer-top"><a class="brand" href="#home"><span class="brand-mark">F</span><span class="brand-name">FERRY ST<small>P I Z Z A</small></span></a><p>Good pizza. Good people. That's the whole thing.</p><button class="btn" data-go="#menu">Get a pizza</button></div><div class="footer-bottom"><span>© <span id="year"></span> Ferry St Pizza. All doughs reserved.</span><span>Made for the love of pizza.</span></div></div></footer>
