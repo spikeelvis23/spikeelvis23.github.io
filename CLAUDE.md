@@ -4,6 +4,7 @@ This repo is published by GitHub Pages at https://spikeelvis23.github.io/
 
 ## What's in here
 - `index.html` + `work/`: Spike's portfolio "World one" (one self-contained HTML file with its own CSS and JS; images, screenshots and music in `work/`). It is also published as a Claude artifact; keep the two in step.
+- `sharpline/`: browser demo of SharpLine (formerly ApexEdge) — real app pages plus `demo-api.js`, which answers /api calls with sample data. `apex-edge/` just redirects here.
 - `classic/`: the earlier portfolio (plain HTML/CSS with `style.css`)
 - `noir-and-blade/`, `skinner-scoop/`, `ferry-st-pizza/`: template client sites, photos saved as WebP inside each folder
 - EdgeBook is NOT in this repo. It lives in the private repo `spikeelvis23/Edge-book`.

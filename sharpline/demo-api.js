@@ -1,4 +1,4 @@
-/* ApexEdge demo: answers the app's /api calls in the browser with sample data,
+/* SharpLine demo: answers the app's /api calls in the browser with sample data,
    so the real pages can be clicked through on a static site (no server needed). */
 (() => {
   const KEY = 'apex_demo_state';
@@ -43,7 +43,7 @@
     { ticker: 'COIN', date: '2026-12-14', rating: 'Buy', summary: 'Trading volume tracks crypto prices; strong quarter if the rally holds.' }
   ];
   const full = (t) => { const r = reports.find((x) => x.ticker === t); if (!r) return null; return { ...r, models: { analyst: 'sample', reviewer: 'sample' }, sections: [
-    { title: 'Bull case', body: `Sample report for the ApexEdge demo. The bull case for ${t} rests on growth outpacing what the price already assumes.` },
+    { title: 'Bull case', body: `Sample report for the SharpLine demo. The bull case for ${t} rests on growth outpacing what the price already assumes.` },
     { title: 'Bear case', body: 'Sample text. Valuation, competition and a slower economy are the main things that could go wrong.' },
     { title: 'Verdict', body: `${r.rating}. ${r.summary}` } ] }; };
 
@@ -57,7 +57,7 @@
   };
 
   const routes = {
-    'GET /api/public-config': () => ({ settings: { brand: 'APEX EDGE', sub_price: 49.99, banner_note: 'Live Market Edge & Kelly Terminal', mascot_name: 'Volt', mascot_tip: 'Demo mode: sample markets, real math.', accent: '#00e676', stripe_url: '', cashtag: '' }, ads: [], affiliates: [
+    'GET /api/public-config': () => ({ settings: { brand: 'SHARPLINE', sub_price: 49.99, banner_note: 'Live Market Edge & Kelly Terminal', mascot_name: 'Volt', mascot_tip: 'Demo mode: sample markets, real math.', accent: '#00e676', stripe_url: '', cashtag: '' }, ads: [], affiliates: [
       { id: 'polymarket', name: 'Polymarket', base_url: 'https://polymarket.com', ref_param: 'via', ref_code: '', promo: 'Trade live event odds directly', active: true },
       { id: 'kalshi', name: 'Kalshi', base_url: 'https://kalshi.com', ref_param: 'r', ref_code: '', promo: 'US CFTC-regulated event contracts', active: true },
       { id: 'coinbase', name: 'Coinbase', base_url: 'https://www.coinbase.com/join', ref_param: 'ref', ref_code: '', promo: 'Buy/stake crypto + USDC rewards', active: true } ], demo_pay: true, stripe_url: '' }),
@@ -66,7 +66,7 @@
     'GET /api/bot/state': () => ({ ...S.bot, locked_preview: false, pick_count: S.bot.picks.length }),
     'GET /api/crypto/coins': () => ({ coins }),
     'GET /api/research': () => ({ updated: '2026-12-15', reports }),
-    'GET /api/health': () => ({ ok: true, service: 'apex-edge-demo' }),
+    'GET /api/health': () => ({ ok: true, service: 'sharpline-demo' }),
     'POST /api/register': () => ({ ok: true, token: 'demo-token', user: S.user }),
     'POST /api/login': () => ({ ok: true, token: 'demo-token', user: S.user }),
     'POST /api/upgrade': () => ({ ok: true, user: S.user }),
@@ -102,7 +102,7 @@
     const b = document.createElement('div');
     b.setAttribute('role', 'note');
     b.style.cssText = 'position:sticky;top:0;z-index:9999;background:#00e676;color:#06140b;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px';
-    b.textContent = 'Demo mode: sample markets and prices, real ApexEdge math. Nothing here is live data or financial advice. ';
+    b.textContent = 'Demo mode: sample markets and prices, real SharpLine math. Nothing here is live data or financial advice. ';
     const r = document.createElement('button');
     r.type = 'button'; r.textContent = 'Reset demo';
     r.style.cssText = 'margin-left:8px;border:1px solid #06140b;background:transparent;color:inherit;border-radius:6px;padding:2px 8px;cursor:pointer;font:inherit';

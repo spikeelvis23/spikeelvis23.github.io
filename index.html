@@ -589,7 +589,7 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  tools.forEach(t=>{const a=mk('article','tool');const g=mk('div','gad',t.ic);g.style.background=t.c;const st=mk('span','pill '+t.s,t.s==='ok'?'Built':'In progress');const b=mk('button','ask','Ask for a demo');b.type='button';b.style.background='#2348d1';b.addEventListener('click',hire);a.append(g,st,mk('h3','',t.n),mk('p','',t.d),b);bench.append(a)});
  const by=d=>bench.scrollBy({left:d*(bench.querySelector('.tool').offsetWidth+18),behavior:'smooth'});
  document.getElementById('bPrev').addEventListener('click',()=>by(-1));document.getElementById('bNext').addEventListener('click',()=>by(1));
- const apps=[{n:'ApexEdge',d:'An AI analyzer for betting markets and crypto. It reads the odds and price moves and shows you where the numbers look off.',ic:'AE',c:'#14182b',s:'wip',u:'https://spikeelvis23.github.io/apex-edge/'},
+ const apps=[{n:'SharpLine',d:'An AI analyzer for betting markets and crypto. It reads the odds and price moves and shows you where the numbers look off.',ic:'SL',c:'#14182b',s:'wip',u:'https://spikeelvis23.github.io/sharpline/'},
   {n:'Next app',d:'Coming from the one-star reviews of an app you already use. Want yours to be next?',ic:'444',c:'#ff6a3d',s:'wip'},
   {n:'Waitlist',d:'Get first access when a new app drops.',ic:'+',c:'#2348d1',s:'ok',wait:true}];
  const grid=document.getElementById('appgrid'),sheet=document.getElementById('sheet');
@@ -597,7 +597,7 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  apps.forEach((a,i)=>{const b=mk('button','app');b.type='button';const ic=mk('i','',a.ic);ic.style.background=a.c;b.append(ic,a.n);b.addEventListener('click',()=>show(a));grid.append(b)});show(apps[0]);
  const pc=document.getElementById('pclock');const tick=()=>{const d=new Date();pc.textContent=d.getHours()%12||12;pc.textContent+=':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,30000);
  const fin=[{n:'Budget app',d:'Tracks money in and out so a small business knows exactly where it stands. Building it right now.',ic:'$'},
-  {n:'ApexEdge',d:'My trading app. AI reads betting markets and crypto and shows where the numbers look off. In development.',ic:'AE',u:'https://spikeelvis23.github.io/apex-edge/'},
+  {n:'SharpLine',d:'My trading app. AI reads betting markets and crypto and shows where the numbers look off. In development.',ic:'SL',u:'https://spikeelvis23.github.io/sharpline/'},
   {n:'Business dashboards',d:'Turns a messy spreadsheet into an app-style dashboard with live numbers.',ic:'▦'}];
  const L=document.getElementById('ledger');fin.forEach(f=>{const a=mk('article','led');const b=mk('button','ask',f.u?'Try the demo':'Ask about this');b.type='button';b.addEventListener('click',f.u?()=>window.open(f.u,'_blank','noopener'):hire);a.append(mk('i','',f.ic),mk('h3','',f.n),mk('p','',f.d),b);L.append(a)});
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelector('.cap')?.classList.remove('on')}),{threshold:.2}).observe(document.getElementById('tools'));}

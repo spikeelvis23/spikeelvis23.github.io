@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head>
 <script src="demo-api.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apex Edge · Crypto hub</title>
-<meta name="description" content="Live crypto movers, a read only wallet check, a DCA simulator and crypto referral deals from Apex Edge.">
-<meta property="og:title" content="Apex Edge · Crypto hub"><meta property="og:description" content="Live crypto movers, a read only wallet check and a DCA simulator."><meta property="og:type" content="website">
+<title>SharpLine · Crypto hub</title>
+<meta name="description" content="Live crypto movers, a read only wallet check, a DCA simulator and crypto referral deals from SharpLine.">
+<meta property="og:title" content="SharpLine · Crypto hub"><meta property="og:description" content="Live crypto movers, a read only wallet check and a DCA simulator."><meta property="og:type" content="website">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000'/%3E%3Cpath d='M12 3L4 19h4.4l3.6-7.6 3.6 7.6H20L12 3z' fill='%2300c853'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
-  <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3 20h5l4-8.5L16 20h5L12 2z" fill="var(--dk)"/></svg><span>Apex Edge</span>
+  <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3 20h5l4-8.5L16 20h5L12 2z" fill="var(--dk)"/></svg><span>SharpLine</span>
     <nav class="nav-links" aria-label="Main"><a class="nlink" href="index.html">Markets</a><a class="nlink" aria-current="page" href="crypto.html">Crypto hub</a><a class="nlink" href="research.html">Research</a></nav></div>
   <div class="nav-right"><span id="u-lbl" class="mut"></span></div>
 </header>
@@ -37,10 +37,10 @@
   </div>
 </main>
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<footer class="foot"><span>Apex Edge · Educational analytics only. Not financial advice.</span><nav aria-label="Footer"><a href="index.html">Markets</a><a href="privacy.html">Privacy</a><a href="mailto:apexedgeapp@gmail.com">Support</a></nav></footer>
+<footer class="foot"><span>SharpLine · Educational analytics only. Not financial advice.</span><nav aria-label="Footer"><a href="index.html">Markets</a><a href="privacy.html">Privacy</a><a href="mailto:apexedgeapp@gmail.com">Support</a></nav></footer>
 <script>
 const tok=localStorage.getItem('apex_tok')||'', $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const api=(u,b)=>fetch(u,{method:b?'POST':'GET',headers:{'Content-Type':'application/json','X-Token':tok},body:b?JSON.stringify(b):undefined}).then(r=>r.json()).catch(()=>({ok:false,error:"Couldn't reach Apex Edge. Check your connection and try again."}));
+const api=(u,b)=>fetch(u,{method:b?'POST':'GET',headers:{'Content-Type':'application/json','X-Token':tok},body:b?JSON.stringify(b):undefined}).then(r=>r.json()).catch(()=>({ok:false,error:"Couldn't reach SharpLine. Check your connection and try again."}));
 function toast(msg,kind=''){const t=document.createElement('div');t.className='toast '+kind;t.textContent=msg;$('toasts').appendChild(t);setTimeout(()=>t.remove(),5000);}
 let wt='',coins=[],refs=[];
 const dca=()=>{const inv=(+$('dw').value||0)*(+$('dm').value||0)*4.33;$('do').textContent=`Invested: $${inv.toFixed(0)} → Est. value: $${(inv*(1+(+$('dg').value||0)/180)).toFixed(0)}`;};
