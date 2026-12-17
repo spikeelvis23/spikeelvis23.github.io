@@ -1,0 +1,487 @@
+/* style.css — page layout and the pixel-sharp look. Colors come from the style guide. */
+
+:root {
+  --obsidian: #111114;
+  --charcoal: #25252b;
+  --gold: #b89a63;
+  --gold-light: #e2c27f;
+  --rust: #a95032;
+  --brick: #873e35;
+  --bone: #e8e1d5;
+  --cyan: #00d9f5;
+  --magenta: #e83fa8;
+  --purple: #542c75;
+  --font: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--obsidian);
+  color: var(--bone);
+  font-family: var(--font);
+}
+
+#world {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  image-rendering: pixelated;
+  touch-action: none;
+  cursor: grab;
+}
+
+/* Hard pixel border used on every panel. */
+.pixel-box,
+.topbar,
+.panel,
+.interior-bar,
+.hint {
+  background: var(--charcoal);
+  border: 2px solid var(--obsidian);
+  box-shadow:
+    inset 2px 2px 0 #3a3a42,
+    inset -2px -2px 0 #18181c,
+    4px 4px 0 rgba(17, 17, 20, 0.7);
+}
+
+.topbar {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  color: var(--gold-light);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 var(--obsidian);
+}
+
+.tag {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.sep {
+  width: 2px;
+  height: 22px;
+  background: var(--obsidian);
+  margin: 0 2px;
+}
+
+select,
+textarea,
+input[type="file"] {
+  font-family: var(--font);
+  font-size: 12px;
+  color: var(--bone);
+  background: #1b1b20;
+  border: 2px solid var(--obsidian);
+  box-shadow: inset 2px 2px 0 #121216;
+  padding: 5px 6px;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.help-link {
+  display: inline-grid;
+  place-items: center;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.icon-btn.on {
+  color: var(--obsidian);
+  background: var(--magenta);
+}
+
+#zoom-level {
+  min-width: 44px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--bone);
+}
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--bone);
+  background: #2f2f37;
+  border: 2px solid var(--obsidian);
+  box-shadow: inset 2px 2px 0 #44444e, inset -2px -2px 0 #1b1b20;
+}
+
+.icon-btn:hover,
+.btn:hover {
+  color: var(--obsidian);
+  background: var(--cyan);
+}
+
+.icon-btn:active,
+.btn:active {
+  box-shadow: inset -2px -2px 0 #44444e, inset 2px 2px 0 #1b1b20;
+}
+
+.btn {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--bone);
+  background: #2f2f37;
+  border: 2px solid var(--obsidian);
+  box-shadow: inset 2px 2px 0 #44444e, inset -2px -2px 0 #1b1b20;
+}
+
+.btn.primary {
+  color: var(--obsidian);
+  background: var(--gold);
+  box-shadow: inset 2px 2px 0 var(--gold-light), inset -2px -2px 0 #7a6640;
+}
+
+.btn.primary:hover {
+  background: var(--gold-light);
+}
+
+/* Info panel on the right (bottom sheet on phones). */
+.panel {
+  position: fixed;
+  top: 70px;
+  right: 10px;
+  width: min(340px, calc(100vw - 20px));
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  padding: 12px 14px 14px;
+  z-index: 10;
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--obsidian);
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.panel h3 {
+  margin: 14px 0 6px;
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 12px;
+  border-bottom: 1px dashed #3a3a42;
+}
+
+.label {
+  color: #9a93a6;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.value {
+  color: var(--bone);
+}
+
+.directory {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.dir-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  padding: 7px 9px;
+  text-align: left;
+  color: var(--bone);
+  background: #2f2f37;
+  border: 2px solid var(--obsidian);
+  box-shadow: inset 2px 2px 0 #44444e, inset -2px -2px 0 #1b1b20;
+}
+
+.dir-btn:hover {
+  background: #3a3344;
+}
+
+.dir-name {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--gold-light);
+}
+
+.dir-role {
+  grid-column: 1;
+  font-size: 11px;
+  color: #b3acbf;
+}
+
+.dir-status {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--magenta);
+}
+
+.actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.interior-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 54px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px 8px 14px;
+  font-size: 13px;
+  color: var(--gold-light);
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 20px);
+  padding: 6px 12px;
+  font-size: 11px;
+  color: #b3acbf;
+  text-align: center;
+  z-index: 10;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Sign editor and speaker panel. */
+.field {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 12px;
+  border-bottom: 1px dashed #3a3a42;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 2px solid var(--obsidian);
+}
+
+.swatch.on {
+  outline: 2px solid var(--bone);
+}
+
+.swatches input[type="color"] {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid var(--obsidian);
+  background: none;
+}
+
+.pic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.pic input[type="file"] {
+  max-width: 100%;
+}
+
+.pic-status {
+  font-size: 11px;
+  color: var(--cyan);
+}
+
+.btn.small {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.note {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #9a93a6;
+}
+
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.recent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.recent li {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  background: #2f2f37;
+  border: 2px solid var(--obsidian);
+}
+
+/* Broadcast bubble over the speaker and the scrolling ticker. */
+.bubble {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  max-width: 260px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--obsidian);
+  background: var(--cyan);
+  border: 2px solid var(--obsidian);
+  box-shadow: 4px 4px 0 rgba(17, 17, 20, 0.7);
+  z-index: 9;
+  pointer-events: none;
+}
+
+.ticker {
+  position: fixed;
+  top: 66px;
+  left: 10px;
+  right: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 5px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cyan);
+  background: #0e1418;
+  border: 2px solid var(--obsidian);
+  z-index: 9;
+}
+
+.ticker span {
+  display: inline-block;
+  padding-left: 30%;
+  animation: scroll 14s linear infinite;
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 640px) {
+  .tag {
+    display: none;
+  }
+
+  .hint {
+    font-size: 10px;
+  }
+
+  .panel {
+    top: auto;
+    bottom: 96px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 55vh;
+  }
+}
+
+/* View menu and room switcher */
+#view-menu { max-width: 150px; }
+.interior-bar #room-prev, .interior-bar #room-next { padding: 6px 10px; }

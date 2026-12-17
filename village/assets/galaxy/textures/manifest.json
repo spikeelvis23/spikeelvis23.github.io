@@ -1,0 +1,9 @@
+{
+  "home": "earth-day.jpg",
+  "homeNight": "earth-night.jpg",
+  "homeClouds": "earth-clouds.jpg",
+  "planet": ["mars.jpg", "venus.jpg", "mercury.jpg", "ceres.jpg", "haumea.jpg", "makemake.jpg", "eris.jpg"],
+  "giant": ["jupiter.jpg", "saturn.jpg", "uranus.jpg", "neptune.jpg"],
+  "asteroid": ["moon.jpg", "mercury.jpg", "ceres.jpg"],
+  "star": "sun.jpg"
+}

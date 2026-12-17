@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI Village — Character Sheet</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #08080c; color: #ebe6da; font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  .label { position: fixed; top: 3.5vh; width: 50vw; text-align: center; letter-spacing: 0.12em; }
+  .label h1 { margin: 0; font-size: 3.2vh; } .label p { margin: 0.4vh 0 0; font-size: 1.7vh; opacity: 0.75; text-transform: uppercase; }
+  #l1 { left: 0; } #l1 h1 { color: #b98cf0; } #l2 { left: 50vw; } #l2 h1 { color: #d4af61; }
+  .views { position: fixed; bottom: 2.2vh; width: 50vw; display: flex; justify-content: space-around; font-size: 1.4vh; letter-spacing: 0.14em; opacity: 0.6; text-transform: uppercase; box-sizing: border-box; padding: 0 2.2vw 0 13vw; }
+  #v1 { left: 0; } #v2 { left: 50vw; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="l1" class="label"><h1>SAMMIE J</h1><p>Chief of Staff</p></div>
+<div id="l2" class="label"><h1>SPIKEDADON</h1><p>Creative Director</p></div>
+<div id="v1" class="views"><span>Front</span><span>Back</span><span>Side</span><span>3/4</span></div>
+<div id="v2" class="views"><span>Front</span><span>Back</span><span>Side</span><span>3/4</span></div>
+<script src="lib/three.bundle.js"></script>
+<script src="js/characters3d.js"></script>
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#08080c');
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  scene.add(new THREE.HemisphereLight('#e8ecff', '#2a1030', 0.9));
+  const key = new THREE.DirectionalLight('#fff1dd', 2.2); key.position.set(-4, 9, 8); key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+  Object.assign(key.shadow.camera, { left: -12, right: 12, top: 9, bottom: -3, near: 1, far: 40 }); key.shadow.normalBias = 0.02; scene.add(key);
+  const rimA = new THREE.DirectionalLight('#9a6cff', 1.3); rimA.position.set(-8, 4, -6); scene.add(rimA);
+  const rimB = new THREE.DirectionalLight('#d4af61', 1.3); rimB.position.set(8, 4, -6); scene.add(rimB);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.MeshStandardMaterial({ color: '#101016', roughness: 0.35, metalness: 0.3 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const put = (who, x0, color) => {
+    const disc = (x, r) => { const d = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 8, 80), new THREE.MeshStandardMaterial({ color: '#000', emissive: color, emissiveIntensity: 1.6 })); d.rotation.x = Math.PI / 2; d.position.set(x, 0.01, 0); scene.add(d); };
+    const hero = Village.makeCharacter(who); hero.scale.setScalar(2.5); hero.position.set(x0, 0, 0.4); hero.rotation.y = who === 'sammie' ? 0.28 : -0.28; scene.add(hero); disc(x0, 1.2);
+    [0, Math.PI, Math.PI / 2, Math.PI / 4].forEach((a, i) => { const c = Village.makeCharacter(who); c.scale.setScalar(1.5); c.position.set(x0 + 2.1 + i * 1.42, 0, 0); c.rotation.y = a; scene.add(c); disc(x0 + 2.1 + i * 1.42, 0.62); });
+  };
+  put('sammie', -7.1, '#9a6cff'); put('spike', 1.2, '#d4af61');
+  const cam = new THREE.OrthographicCamera(-8, 8, 4.5, -4.5, 0.1, 100);
+  const draw = () => { const w = window.innerWidth, h = window.innerHeight; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); const half = 8.3, vh = half * (h / w); cam.left = -half; cam.right = half; cam.top = vh; cam.bottom = -vh; cam.updateProjectionMatrix(); cam.position.set(0, 3.6, 20); cam.lookAt(0, 2.25, 0); renderer.render(scene, cam); };
+  window.addEventListener('resize', draw); draw(); window.sheetReady = true;
+})();
+</script>
+</body>
+</html>

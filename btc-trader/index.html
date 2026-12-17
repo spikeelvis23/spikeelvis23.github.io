@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC Up/Down Paper Trader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e13;
+    --panel: #11171f;
+    --panel-2: #161e28;
+    --line: #222d3a;
+    --text: #e7edf4;
+    --muted: #8a98a9;
+    --up: #22c55e;
+    --down: #ef4444;
+    --btc: #f7931a;
+    --warn: #f59e0b;
+    --radius: 14px;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.45 Inter, system-ui, sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+  h1 span { color: var(--btc); }
+  .tag { font-size: 11px; color: var(--warn); border: 1px solid #5a4210; background: #2a1f08; padding: 3px 8px; border-radius: 999px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, select, input {
+    font: inherit; color: var(--text); background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
+  }
+  button { cursor: pointer; font-weight: 600; }
+  button:hover { border-color: #3a4a5d; }
+  button.primary { background: var(--btc); color: #1a1000; border-color: var(--btc); }
+  button.danger { background: #3a1214; border-color: #6b1d22; color: #ffb4b4; }
+  button.danger.on { background: var(--down); color: #fff; }
+  .grid { display: grid; gap: 12px; }
+  .kpis { grid-template-columns: repeat(6, 1fr); margin-bottom: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+  .kpi .label { color: var(--muted); font-size: 12px; }
+  .kpi .value { font: 600 20px var(--mono); margin-top: 4px; }
+  .pos { color: var(--up); } .neg { color: var(--down); }
+  .main { grid-template-columns: 1.6fr 1fr; margin-bottom: 12px; }
+  .card h2 { font-size: 13px; margin: 0 0 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .round-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .btc-price { font: 700 26px var(--mono); }
+  .ptb { color: var(--muted); font-size: 12px; }
+  .ptb b { font-family: var(--mono); color: var(--text); }
+  .timer { font: 600 18px var(--mono); color: var(--btc); }
+  canvas { width: 100%; display: block; }
+  #priceChart { height: 220px; margin-top: 8px; }
+  #equityChart { height: 140px; }
+  .book { grid-template-columns: 1fr 1fr; margin-top: 10px; }
+  .side { border-radius: 12px; padding: 10px 12px; border: 1px solid var(--line); }
+  .side.up { background: #0d2216; border-color: #174a2c; }
+  .side.down { background: #26100f; border-color: #4f1d1b; }
+  .side .name { font-weight: 700; font-size: 12px; letter-spacing: .05em; }
+  .side.up .name { color: var(--up); } .side.down .name { color: var(--down); }
+  .side .px { font: 600 18px var(--mono); margin-top: 2px; }
+  .side .sub { color: var(--muted); font-size: 12px; font-family: var(--mono); }
+  .fair { margin-top: 10px; color: var(--muted); font-size: 12px; }
+  .fair b { color: var(--text); font-family: var(--mono); }
+  .status { margin-top: 10px; font-size: 12px; padding: 8px 10px; border-radius: 10px; background: var(--panel-2); color: var(--muted); }
+  .status.stopped { background: #3a1214; color: #ffb4b4; }
+  .settings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+  .field input, .field select { width: 100%; }
+  .field.full { grid-column: 1 / -1; }
+  .hint { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+  .section-label { grid-column: 1 / -1; color: var(--btc); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
+  .rounds { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+  .dot { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font-size: 10px; font-weight: 700; }
+  .dot.UP { background: #14532d; color: #86efac; } .dot.DOWN { background: #5b1414; color: #fca5a5; }
+  .dot.traded { outline: 2px solid var(--btc); outline-offset: 1px; }
+  .bottom { grid-template-columns: 1fr 1.6fr; }
+  .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+  th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--panel); }
+  .pill { padding: 1px 6px; border-radius: 6px; font-weight: 600; }
+  .pill.UP { background: #14532d; color: #86efac; } .pill.DOWN { background: #5b1414; color: #fca5a5; }
+  .log-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .log-head h2 { margin: 0; }
+  #csvOut { width: 100%; height: 120px; margin-top: 8px; font: 11px var(--mono); display: none; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; }
+  .note { color: var(--muted); font-size: 13px; }
+  .note p { margin: 0 0 8px; }
+  .note b { color: var(--text); }
+  .empty { color: var(--muted); text-align: center; padding: 18px; font-family: Inter, sans-serif; }
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .main, .bottom { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 12px; }
+    .kpi .value { font-size: 16px; }
+    .settings { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span>₿</span> BTC Up/Down Paper Trader</h1>
+      <span class="tag">Simulated market · fake money</span>
+    </div>
+    <div class="controls">
+      <button id="runBtn" class="primary">▶ Start</button>
+      <select id="speedSel" aria-label="Speed">
+        <option value="1">1× real time</option>
+        <option value="10">10×</option>
+        <option value="60" selected>60× (1 min/sec)</option>
+        <option value="300">300×</option>
+      </select>
+      <button id="dayBtn">⏩ Run 24h</button>
+      <button id="killBtn" class="danger">Kill switch</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+  </header>
+
+  <div class="grid kpis">
+    <div class="card kpi"><div class="label">Balance</div><div class="value" id="kBal">$0</div></div>
+    <div class="card kpi"><div class="label">Profit / loss</div><div class="value" id="kPnl">$0</div></div>
+    <div class="card kpi"><div class="label">Win rate</div><div class="value" id="kWin">–</div></div>
+    <div class="card kpi"><div class="label">Trades</div><div class="value" id="kTrades">0</div></div>
+    <div class="card kpi"><div class="label">Avg edge at entry</div><div class="value" id="kEdge">–</div></div>
+    <div class="card kpi"><div class="label">Max drawdown</div><div class="value" id="kDD">$0</div></div>
+  </div>
+
+  <div class="grid main">
+    <div class="card">
+      <div class="round-head">
+        <div>
+          <h2 id="roundTitle">Round #1 · 15 min</h2>
+          <div class="btc-price" id="btcPrice">$0</div>
+          <div class="ptb">Price to beat <b id="ptb">$0</b> · <span id="moveTxt"></span></div>
+        </div>
+        <div style="text-align:right">
+          <div class="ptb">Time left</div>
+          <div class="timer" id="timer">15:00</div>
+          <div class="ptb" id="clock">Day 1 · 00:00:00</div>
+        </div>
+      </div>
+      <canvas id="priceChart"></canvas>
+      <div class="grid book">
+        <div class="side up">
+          <div class="name">▲ UP</div>
+          <div class="px" id="upAsk">50¢</div>
+          <div class="sub" id="upSub">bid 49¢</div>
+        </div>
+        <div class="side down">
+          <div class="name">▼ DOWN</div>
+          <div class="px" id="downAsk">50¢</div>
+          <div class="sub" id="downSub">bid 49¢</div>
+        </div>
+      </div>
+      <div class="fair">Bot's fair value for UP: <b id="fairTxt">50.0%</b> · Open position: <b id="openTxt">none</b></div>
+      <div class="status" id="status">Press Start to run the bot.</div>
+      <div class="rounds" id="roundsStrip" aria-label="Recent round results"></div>
+    </div>
+
+    <div class="card">
+      <h2>Bot settings</h2>
+      <div class="settings" id="settings"></div>
+    </div>
+  </div>
+
+  <div class="grid bottom">
+    <div class="card">
+      <h2>Equity curve</h2>
+      <canvas id="equityChart"></canvas>
+      <div class="note" style="margin-top:12px">
+        <p><b>How the fake market works:</b> the Up/Down prices follow BTC a few seconds late (<b>market lag</b>) and drift away from the true odds for a while (<b>crowd mispricing</b>). <b>Other fast bots</b> grab most of that before you do, and whatever's left is your possible edge.</p>
+        <p><b>Try this:</b> push other fast bots to 100%, or set lag and mispricing to 0. The edge bot stops finding trades, and every other strategy slowly loses to the spread and fees. That's what a real, efficient market does to a bot with no edge.</p>
+        <p>Run 24h several times. Treat a strategy as real only if it makes money in most runs.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="log-head">
+        <h2>Trade log</h2>
+        <button id="copyBtn">Copy CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Rnd</th><th>Side</th><th>Price</th><th>Cost</th><th>Edge</th><th>Result</th><th>P&amp;L</th></tr></thead>
+          <tbody id="tradeBody"></tbody>
+        </table>
+      </div>
+      <textarea id="csvOut" readonly></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  BTC Up/Down paper trader
+//  Everything here is simulated: BTC price, market odds, money.
+// ============================================================
+
+const $ = (id) => document.getElementById(id);
+const SECONDS_PER_YEAR = 365 * 24 * 3600;
+
+// ---------- Settings (saved in this browser) ----------
+const defaults = {
+  strategy: 'edge', roundMin: 15, stake: 5, minEdge: 0.05, maxTrades: 2,
+  cooldown: 30, lossLimit: 25, feePct: 1, startBal: 100,
+  vol: 50, lag: 3, noise: 0.04, spread: 0.02, comp: 80,
+};
+
+const loadCfg = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('btcPaperCfg') || '{}');
+    return { ...defaults, ...saved };
+  } catch {
+    return { ...defaults };
+  }
+};
+const saveCfg = () => {
+  try { localStorage.setItem('btcPaperCfg', JSON.stringify(cfg)); } catch { /* storage unavailable */ }
+};
+let cfg = loadCfg();
+
+// ---------- Math helpers ----------
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+const cents = (x) => Math.round(x * 100) / 100;
+const randn = () => { // standard normal (Box-Muller)
+  let u = 0, v = 0;
+  while (!u) u = Math.random();
+  while (!v) v = Math.random();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+};
+const normCdf = (x) => { // Abramowitz-Stegun approximation
+  const t = 1 / (1 + 0.2316419 * Math.abs(x));
+  const d = 0.3989423 * Math.exp(-x * x / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return x > 0 ? 1 - p : p;
+};
+const sigmaSec = () => (cfg.vol / 100) / Math.sqrt(SECONDS_PER_YEAR);
+
+// Chance BTC finishes at or above the price to beat, given time left
+const probUp = (price, p0, tRem) => {
+  if (tRem <= 0) return price >= p0 ? 1 : 0;
+  const z = Math.log(price / p0) / (sigmaSec() * Math.sqrt(tRem));
+  return normCdf(z);
+};
+
+// ---------- Strategies ----------
+// Each one looks at the market and returns 'UP', 'DOWN' or null (do nothing).
+const strategies = {
+  edge: {
+    name: 'Fair-value edge',
+    about: 'Works out the real odds from the live BTC price and buys whichever side is cheaper than it should be by at least the min edge.',
+    pick: ({ fair, q }) => {
+      const upEdge = fair - q.upAsk;
+      const downEdge = (1 - fair) - q.downAsk;
+      if (upEdge >= cfg.minEdge && upEdge >= downEdge) return 'UP';
+      if (downEdge >= cfg.minEdge) return 'DOWN';
+      return null;
+    },
+  },
+  momentum: {
+    name: 'Momentum (60s)',
+    about: 'If BTC moved more than 0.05% in the last minute, buy that direction. Ignores price, so it often overpays.',
+    pick: ({ hist }) => {
+      if (hist.length < 61) return null;
+      const move = hist[hist.length - 1] / hist[hist.length - 61] - 1;
+      if (move > 0.0005) return 'UP';
+      if (move < -0.0005) return 'DOWN';
+      return null;
+    },
+  },
+  favorite: {
+    name: 'Late favorite',
+    about: 'In the last 90 seconds, buy the side priced 80–95¢. Wins often, but each loss wipes out several wins.',
+    pick: ({ q, tRem }) => {
+      if (tRem > 90) return null;
+      if (q.upAsk >= 0.8 && q.upAsk <= 0.95) return 'UP';
+      if (q.downAsk >= 0.8 && q.downAsk <= 0.95) return 'DOWN';
+      return null;
+    },
+  },
+  coin: {
+    name: 'Coin flip (baseline)',
+    about: 'Random side at random times. A strategy has to beat this one to be worth anything.',
+    pick: () => (Math.random() < 0.01 ? (Math.random() < 0.5 ? 'UP' : 'DOWN') : null),
+  },
+};
+
+// ---------- Simulation state ----------
+let S;
+
+const startRound = () => {
+  S.roundNo += 1;
+  const len = cfg.roundMin * 60;
+  S.round = { no: S.roundNo, len, start: S.t, end: S.t + len, p0: S.price, positions: [], tradeCount: 0, lastTradeT: -1e9 };
+};
+
+const resetState = () => {
+  const p = 80000;
+  S = {
+    t: 0, price: p, hist: [p], noise: 0,
+    balance: cfg.startBal, trades: [], rounds: [],
+    equity: [{ t: 0, v: cfg.startBal }], peak: cfg.startBal, maxDD: 0,
+    killed: false, killReason: '', roundNo: 0, round: null, quote: null, fair: 0.5,
+  };
+  startRound();
+  updateQuote();
+};
+
+// Fake market: odds come from a *lagged* BTC price plus persistent crowd mispricing
+const updateQuote = () => {
+  const R = S.round;
+  const tRem = R.end - S.t;
+  S.fair = probUp(S.price, R.p0, tRem);
+  const lagged = S.hist[Math.max(0, S.hist.length - 1 - cfg.lag)];
+  S.noise = S.noise * 0.97 + randn() * cfg.noise * 0.25;
+  let mid = probUp(lagged, R.p0, tRem);
+  mid = mid + S.noise * 2 * Math.sqrt(mid * (1 - mid));
+  // Other fast bots fix part of the mispricing straight away
+  const c = clamp(cfg.comp / 100, 0, 1);
+  mid = clamp(c * S.fair + (1 - c) * mid, 0.01, 0.99);
+  const h = cfg.spread / 2;
+  S.quote = {
+    upBid: cents(clamp(mid - h, 0.01, 0.99)),
+    upAsk: cents(clamp(mid + h, 0.01, 0.99)),
+    downBid: cents(clamp(1 - mid - h, 0.01, 0.99)),
+    downAsk: cents(clamp(1 - mid + h, 0.01, 0.99)),
+  };
+};
+
+const maybeTrade = (tRem) => {
+  const R = S.round;
+  if (S.killed || R.tradeCount >= cfg.maxTrades || S.t - R.lastTradeT < cfg.cooldown || tRem < 5) return;
+
+  const side = strategies[cfg.strategy].pick({ fair: S.fair, q: S.quote, tRem, hist: S.hist });
+  if (!side) return;
+
+  const ask = side === 'UP' ? S.quote.upAsk : S.quote.downAsk;
+  const fee = cfg.stake * cfg.feePct / 100;
+  const cost = cfg.stake + fee;
+  if (S.balance < cost || ask >= 0.99) return;
+
+  const fairSide = side === 'UP' ? S.fair : 1 - S.fair;
+  const trade = {
+    id: S.trades.length + 1, round: R.no, t: S.t, side, ask,
+    shares: cfg.stake / ask, cost, edge: fairSide - ask, result: 'open', pnl: 0,
+  };
+  S.balance -= cost;
+  R.positions.push(trade);
+  R.tradeCount += 1;
+  R.lastTradeT = S.t;
+  S.trades.push(trade);
+};
+
+const resolveRound = () => {
+  const R = S.round;
+  const winner = S.price >= R.p0 ? 'UP' : 'DOWN';
+  R.positions.forEach((tr) => {
+    const payout = tr.side === winner ? tr.shares : 0; // each winning share pays $1
+    S.balance += payout;
+    tr.pnl = payout - tr.cost;
+    tr.result = tr.side === winner ? 'win' : 'loss';
+  });
+  S.rounds.push({ no: R.no, winner, traded: R.positions.length > 0 });
+  S.equity.push({ t: S.t, v: S.balance });
+  S.peak = Math.max(S.peak, S.balance);
+  S.maxDD = Math.max(S.maxDD, S.peak - S.balance);
+  if (!S.killed && S.balance - cfg.startBal <= -cfg.lossLimit) {
+    S.killed = true;
+    S.killReason = `Max loss of $${cfg.lossLimit} hit, so the bot stopped itself.`;
+  }
+};
+
+// One simulated second
+const tick = () => {
+  S.t += 1;
+  const s = sigmaSec();
+  let r = -0.5 * s * s + s * randn();
+  if (Math.random() < 1 / 3600) r += randn() * s * 20; // rare sudden jump
+  S.price *= Math.exp(r);
+  S.hist.push(S.price);
+  if (S.hist.length > 8000) S.hist = S.hist.slice(-4000);
+
+  updateQuote();
+  const tRem = S.round.end - S.t;
+  if (tRem <= 0) {
+    resolveRound();
+    startRound();
+    updateQuote();
+    return;
+  }
+  maybeTrade(tRem);
+};
+
+// ---------- Settings UI ----------
+const fields = [
+  { section: 'Strategy' },
+  { key: 'strategy', label: 'Strategy', type: 'select', full: true,
+    options: Object.entries(strategies).map(([value, s]) => [value, s.name]) },
+  { key: 'roundMin', label: 'Round length', type: 'select', options: [[5, '5 min'], [15, '15 min']] },
+  { key: 'stake', label: 'Stake per trade ($)', step: 1, min: 1 },
+  { key: 'minEdge', label: 'Min edge (¢)', scale: 100, step: 1, min: 0 },
+  { key: 'maxTrades', label: 'Max trades / round', step: 1, min: 1 },
+  { key: 'cooldown', label: 'Cooldown (sec)', step: 5, min: 0 },
+  { section: 'Risk' },
+  { key: 'lossLimit', label: 'Max loss, auto-stop ($)', step: 5, min: 1 },
+  { key: 'feePct', label: 'Fee per trade (%)', step: 0.1, min: 0 },
+  { key: 'startBal', label: 'Starting balance ($)', step: 10, min: 10 },
+  { section: 'Fake market' },
+  { key: 'vol', label: 'BTC volatility (yearly %)', step: 5, min: 5 },
+  { key: 'lag', label: 'Market lag (sec)', step: 1, min: 0 },
+  { key: 'noise', label: 'Crowd mispricing (¢)', scale: 100, step: 1, min: 0 },
+  { key: 'spread', label: 'Spread (¢)', scale: 100, step: 1, min: 0 },
+  { key: 'comp', label: 'Other fast bots (%)', step: 5, min: 0, full: true,
+    hint: 'How much of the mispricing other bots grab before you. 100% = no edge left.' },
+];
+
+const buildSettings = () => {
+  const box = $('settings');
+  fields.forEach((f) => {
+    if (f.section) {
+      const lab = document.createElement('div');
+      lab.className = 'section-label';
+      lab.textContent = f.section;
+      box.appendChild(lab);
+      return;
+    }
+    const wrap = document.createElement('div');
+    wrap.className = f.full ? 'field full' : 'field';
+    const label = document.createElement('label');
+    label.textContent = f.label;
+    label.htmlFor = `f-${f.key}`;
+    let input;
+    if (f.type === 'select') {
+      input = document.createElement('select');
+      f.options.forEach(([value, text]) => {
+        const opt = document.createElement('option');
+        opt.value = value;
+        opt.textContent = text;
+        input.appendChild(opt);
+      });
+      input.value = cfg[f.key];
+    } else {
+      input = document.createElement('input');
+      input.type = 'number';
+      input.inputMode = 'decimal';
+      input.step = f.step;
+      input.min = f.min;
+      input.value = +(cfg[f.key] * (f.scale || 1)).toFixed(2);
+    }
+    input.id = `f-${f.key}`;
+    input.addEventListener('input', () => {
+      if (f.key === 'strategy') {
+        cfg.strategy = input.value;
+        $('stratAbout').textContent = strategies[cfg.strategy].about;
+      } else {
+        const n = Number(input.value);
+        if (Number.isFinite(n) && n >= (f.min ?? -Infinity)) cfg[f.key] = n / (f.scale || 1);
+      }
+      saveCfg();
+    });
+    wrap.append(label, input);
+    if (f.key === 'strategy') {
+      const about = document.createElement('p');
+      about.className = 'hint';
+      about.id = 'stratAbout';
+      about.textContent = strategies[cfg.strategy].about;
+      wrap.appendChild(about);
+    }
+    const hintText = f.key === 'startBal' ? 'Takes effect on Reset.' : f.hint;
+    if (hintText) {
+      const hint = document.createElement('p');
+      hint.className = 'hint';
+      hint.textContent = hintText;
+      wrap.appendChild(hint);
+    }
+    box.appendChild(wrap);
+  });
+};
+
+// ---------- Drawing ----------
+const setupCanvas = (c) => {
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+  }
+  const ctx = c.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+};
+
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+const drawPrice = () => {
+  const { ctx, w, h } = setupCanvas($('priceChart'));
+  const R = S.round;
+  const elapsed = S.t - R.start;
+  const pts = S.hist.slice(-(elapsed + 1));
+  const pad = { l: 6, r: 64, t: 10, b: 18 };
+  let lo = Math.min(R.p0, ...pts), hi = Math.max(R.p0, ...pts);
+  const minRange = R.p0 * 0.0008;
+  if (hi - lo < minRange) { const m = (hi + lo) / 2; lo = m - minRange / 2; hi = m + minRange / 2; }
+  const span = hi - lo; lo -= span * 0.12; hi += span * 0.12;
+  const x = (i) => pad.l + (i / R.len) * (w - pad.l - pad.r);
+  const y = (p) => pad.t + (1 - (p - lo) / (hi - lo)) * (h - pad.t - pad.b);
+
+  // grid
+  ctx.strokeStyle = css('--line'); ctx.lineWidth = 1;
+  ctx.fillStyle = css('--muted'); ctx.font = '10px JetBrains Mono, monospace';
+  for (let i = 0; i <= 3; i++) {
+    const p = lo + (hi - lo) * (i / 3);
+    ctx.beginPath(); ctx.moveTo(pad.l, y(p)); ctx.lineTo(w - pad.r, y(p)); ctx.stroke();
+    ctx.fillText(`$${Math.round(p).toLocaleString()}`, w - pad.r + 6, y(p) + 3);
+  }
+
+  // price to beat
+  ctx.setLineDash([5, 4]); ctx.strokeStyle = css('--btc');
+  ctx.beginPath(); ctx.moveTo(pad.l, y(R.p0)); ctx.lineTo(w - pad.r, y(R.p0)); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // price line
+  const above = S.price >= R.p0;
+  ctx.strokeStyle = above ? css('--up') : css('--down'); ctx.lineWidth = 2;
+  ctx.beginPath();
+  pts.forEach((p, i) => (i ? ctx.lineTo(x(i), y(p)) : ctx.moveTo(x(i), y(p))));
+  ctx.stroke();
+
+  // trade markers
+  R.positions.forEach((tr) => {
+    const i = tr.t - R.start;
+    const p = pts[i] ?? S.price;
+    ctx.fillStyle = tr.side === 'UP' ? css('--up') : css('--down');
+    ctx.beginPath(); ctx.arc(x(i), y(p), 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+  });
+
+  // current dot
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(x(pts.length - 1), y(S.price), 3, 0, Math.PI * 2); ctx.fill();
+};
+
+const drawEquity = () => {
+  const { ctx, w, h } = setupCanvas($('equityChart'));
+  const pts = [...S.equity];
+  const pad = { l: 6, r: 52, t: 8, b: 8 };
+  if (pts.length < 2) {
+    ctx.fillStyle = css('--muted'); ctx.font = '12px Inter, sans-serif';
+    ctx.fillText('Fills in as rounds finish.', pad.l + 4, h / 2);
+    return;
+  }
+  const vals = pts.map((p) => p.v).concat(cfg.startBal);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi - lo < 2) { lo -= 1; hi += 1; }
+  const x = (i) => pad.l + (i / (pts.length - 1)) * (w - pad.l - pad.r);
+  const y = (v) => pad.t + (1 - (v - lo) / (hi - lo)) * (h - pad.t - pad.b);
+
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = css('--line'); ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad.l, y(cfg.startBal)); ctx.lineTo(w - pad.r, y(cfg.startBal)); ctx.stroke();
+  ctx.setLineDash([]);
+
+  const last = pts[pts.length - 1].v;
+  ctx.strokeStyle = last >= cfg.startBal ? css('--up') : css('--down'); ctx.lineWidth = 2;
+  ctx.beginPath();
+  pts.forEach((p, i) => (i ? ctx.lineTo(x(i), y(p.v)) : ctx.moveTo(x(i), y(p.v))));
+  ctx.stroke();
+
+  ctx.fillStyle = css('--muted'); ctx.font = '10px JetBrains Mono, monospace';
+  ctx.fillText(`$${hi.toFixed(0)}`, w - pad.r + 6, pad.t + 8);
+  ctx.fillText(`$${lo.toFixed(0)}`, w - pad.r + 6, h - pad.b);
+};
+
+// ---------- Rendering ----------
+const money = (v) => `${v < 0 ? '-' : ''}$${Math.abs(v).toFixed(2)}`;
+const signed = (v) => `${v > 0 ? '+' : v < 0 ? '-' : ''}$${Math.abs(v).toFixed(2)}`;
+const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+const clock = (t) => {
+  const day = Math.floor(t / 86400) + 1, s = t % 86400;
+  const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return `Day ${day} · ${hh}:${mm}:${ss}`;
+};
+const setClass = (el, v) => { el.classList.toggle('pos', v > 0); el.classList.toggle('neg', v < 0); };
+
+let lastTableKey = '';
+
+const render = () => {
+  const R = S.round;
+  const tRem = R.end - S.t;
+  const done = S.trades.filter((t) => t.result !== 'open');
+  const wins = done.filter((t) => t.result === 'win').length;
+  const pnl = S.balance + R.positions.reduce((a, t) => a + t.cost, 0) - cfg.startBal;
+
+  $('kBal').textContent = money(S.balance);
+  $('kPnl').textContent = signed(pnl); setClass($('kPnl'), pnl);
+  $('kWin').textContent = done.length ? `${Math.round((wins / done.length) * 100)}%` : '–';
+  $('kTrades').textContent = S.trades.length;
+  const avgEdge = S.trades.length ? S.trades.reduce((a, t) => a + t.edge, 0) / S.trades.length : null;
+  $('kEdge').textContent = avgEdge === null ? '–' : `${(avgEdge * 100).toFixed(1)}¢`;
+  setClass($('kEdge'), avgEdge ?? 0);
+  $('kDD').textContent = money(S.maxDD);
+
+  $('roundTitle').textContent = `Round #${R.no} · ${R.len / 60} min`;
+  $('btcPrice').textContent = `$${S.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  $('ptb').textContent = `$${R.p0.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const diff = S.price - R.p0;
+  $('moveTxt').textContent = `${diff >= 0 ? '▲' : '▼'} $${Math.abs(diff).toFixed(2)}`;
+  $('moveTxt').style.color = diff >= 0 ? css('--up') : css('--down');
+  $('timer').textContent = mmss(Math.max(0, tRem));
+  $('clock').textContent = clock(S.t);
+
+  const q = S.quote;
+  $('upAsk').textContent = `${Math.round(q.upAsk * 100)}¢`;
+  $('upSub').textContent = `bid ${Math.round(q.upBid * 100)}¢`;
+  $('downAsk').textContent = `${Math.round(q.downAsk * 100)}¢`;
+  $('downSub').textContent = `bid ${Math.round(q.downBid * 100)}¢`;
+  $('fairTxt').textContent = `${(S.fair * 100).toFixed(1)}%`;
+  $('openTxt').textContent = R.positions.length
+    ? R.positions.map((t) => `${t.side} ${t.shares.toFixed(1)} sh @ ${Math.round(t.ask * 100)}¢`).join(', ')
+    : 'none';
+
+  const st = $('status');
+  st.classList.toggle('stopped', S.killed);
+  st.textContent = S.killed
+    ? `⛔ Bot stopped. ${S.killReason} Press the kill switch again to resume.`
+    : running
+      ? `Running "${strategies[cfg.strategy].name}". Stake ${money(cfg.stake)}, min edge ${Math.round(cfg.minEdge * 100)}¢.`
+      : 'Paused. Press Start, or Run 24h to test a whole day at once.';
+  $('killBtn').classList.toggle('on', S.killed);
+  $('killBtn').textContent = S.killed ? 'Resume bot' : 'Kill switch';
+
+  drawPrice();
+
+  const tableKey = `${S.trades.length}|${S.rounds.length}`;
+  if (tableKey !== lastTableKey) {
+    lastTableKey = tableKey;
+    drawEquity();
+    renderRounds();
+    renderTrades();
+  }
+};
+
+const renderRounds = () => {
+  const strip = $('roundsStrip');
+  strip.replaceChildren();
+  S.rounds.slice(-40).forEach((r) => {
+    const d = document.createElement('div');
+    d.className = `dot ${r.winner}${r.traded ? ' traded' : ''}`;
+    d.textContent = r.winner === 'UP' ? '▲' : '▼';
+    d.title = `Round ${r.no}: ${r.winner}${r.traded ? ' (bot traded)' : ''}`;
+    strip.appendChild(d);
+  });
+};
+
+const renderTrades = () => {
+  const body = $('tradeBody');
+  body.replaceChildren();
+  if (!S.trades.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 8; td.className = 'empty';
+    td.textContent = 'No trades yet.';
+    tr.appendChild(td); body.appendChild(tr);
+    return;
+  }
+  S.trades.slice(-60).reverse().forEach((t) => {
+    const tr = document.createElement('tr');
+    const cells = [
+      t.id, t.round, null, `${Math.round(t.ask * 100)}¢`, money(t.cost),
+      `${(t.edge * 100).toFixed(1)}¢`, t.result, t.result === 'open' ? '…' : signed(t.pnl),
+    ];
+    cells.forEach((c, i) => {
+      const td = document.createElement('td');
+      if (i === 2) {
+        const pill = document.createElement('span');
+        pill.className = `pill ${t.side}`;
+        pill.textContent = t.side;
+        td.appendChild(pill);
+      } else {
+        td.textContent = c;
+      }
+      if (i === 7 && t.result !== 'open') td.className = t.pnl >= 0 ? 'pos' : 'neg';
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+};
+
+// ---------- Main loop ----------
+let running = false, lastFrame = 0, carry = 0;
+
+const frame = (now) => {
+  if (!running) return;
+  const dt = Math.min((now - lastFrame) / 1000, 0.25);
+  lastFrame = now;
+  carry += dt * Number($('speedSel').value);
+  const n = Math.min(Math.floor(carry), 3000);
+  carry -= Math.floor(carry);
+  for (let i = 0; i < n; i++) tick();
+  render();
+  requestAnimationFrame(frame);
+};
+
+const setRunning = (on) => {
+  running = on;
+  $('runBtn').textContent = on ? '❚❚ Pause' : '▶ Start';
+  if (on) {
+    lastFrame = performance.now();
+    requestAnimationFrame(frame);
+  }
+  render();
+};
+
+$('runBtn').addEventListener('click', () => setRunning(!running));
+$('dayBtn').addEventListener('click', () => {
+  for (let i = 0; i < 86400; i++) tick();
+  render();
+});
+$('killBtn').addEventListener('click', () => {
+  S.killed = !S.killed;
+  S.killReason = S.killed ? 'You pressed the kill switch.' : '';
+  render();
+});
+$('resetBtn').addEventListener('click', () => {
+  resetState();
+  lastTableKey = '';
+  $('csvOut').style.display = 'none';
+  render();
+});
+$('copyBtn').addEventListener('click', () => {
+  const rows = S.trades.map((t) => [t.id, t.round, t.t, t.side, t.ask, t.shares.toFixed(4), t.cost.toFixed(2), t.edge.toFixed(4), t.result, t.pnl.toFixed(2)].join(','));
+  const csv = ['id,round,simSecond,side,price,shares,cost,edgeAtEntry,result,pnl', ...rows].join('\n');
+  const btn = $('copyBtn');
+  const showFallback = () => { const out = $('csvOut'); out.value = csv; out.style.display = 'block'; out.select(); btn.textContent = 'Select & copy below'; };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(csv).then(() => {
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.textContent = 'Copy CSV'; }, 1500);
+    }).catch(showFallback);
+  } else {
+    showFallback();
+  }
+});
+window.addEventListener('resize', () => { lastTableKey = ''; render(); });
+
+buildSettings();
+resetState();
+render();
+</script>
+</body>
+</html>

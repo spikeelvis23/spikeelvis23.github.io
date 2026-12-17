@@ -1,0 +1,719 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>DirectPlate Discover</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: phone-first app shell. Sticky header, filter row, then a grid of dish cards that grows to 3 columns. */
+:root {
+  --bg: #f7f8f4;
+  --surface: #ffffff;
+  --text: #1c211d;
+  --muted: #5d6860;
+  --line: #dfe4dc;
+  --primary: #1f6f4a;      /* salsa verde */
+  --primary-ink: #ffffff;
+  --highlight: #f2b705;    /* mustard */
+  --chip: #eaf1ea;
+  --open: #1f8a4c;
+  --closed: #b4432f;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121512; --surface: #1b201c; --text: #eef2ec; --muted: #a3ada5; --line: #2c342e;
+    --primary: #4fbf86; --primary-ink: #0d1a12; --highlight: #f5c842; --chip: #23302a;
+    --open: #5fd18f; --closed: #f08a74; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121512; --surface: #1b201c; --text: #eef2ec; --muted: #a3ada5; --line: #2c342e;
+  --primary: #4fbf86; --primary-ink: #0d1a12; --highlight: #f5c842; --chip: #23302a;
+  --open: #5fd18f; --closed: #f08a74; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--highlight); outline-offset: 2px; }
+
+.wrap { max-width: 1100px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ===== Header + hamburger ===== */
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; position: relative; }
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; color: var(--primary); text-decoration: none; letter-spacing: -0.02em; }
+.logo span { color: var(--text); font-weight: 600; font-size: 0.8rem; margin-left: 6px; letter-spacing: 0.08em; text-transform: uppercase; }
+.menu-toggle { display: inline-grid; place-items: center; width: 48px; height: 48px; border: none; border-radius: 10px; background: transparent; cursor: pointer; }
+.menu-icon { width: 26px; height: 26px; }
+.menu-icon line { stroke: currentColor; stroke-width: 2; stroke-linecap: round; transform-box: fill-box; transform-origin: center; transition: transform .3s ease, opacity .2s ease; }
+.menu-toggle.is-open .line-top { transform: translateY(6px) rotate(45deg); }
+.menu-toggle.is-open .line-middle { opacity: 0; }
+.menu-toggle.is-open .line-bottom { transform: translateY(-6px) rotate(-45deg); }
+.nav-links { display: none; position: absolute; top: 100%; left: -16px; right: -16px; flex-direction: column; margin: 0; padding: 8px 24px 16px; list-style: none; background: var(--surface); border-bottom: 1px solid var(--line); }
+.nav-links.is-open { display: flex; }
+.nav-links a { display: block; padding: 12px 0; color: var(--text); font-weight: 600; text-decoration: none; }
+.nav-links a[aria-current="page"] { color: var(--primary); }
+
+.demo-note { background: var(--highlight); color: #1c1a10; font-size: 0.8rem; font-weight: 600; text-align: center; padding: 6px 16px; }
+
+/* ===== Buttons + chips ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--primary); background: var(--primary); color: var(--primary-ink); font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--primary); }
+.btn.small { min-height: 36px; padding: 0 14px; font-size: 0.9rem; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-block: 4px 8px; scrollbar-width: none; }
+.chip { flex-shrink: 0; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 500; font-size: 0.9rem; }
+.chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+
+/* ===== Discover ===== */
+.hero { padding-block: 22px 8px; display: grid; gap: 10px; }
+.hero h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+.hero p { margin: 0; color: var(--muted); max-width: 60ch; }
+.toolbar { display: grid; gap: 10px; padding-block: 8px; }
+.search { width: 100%; min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.feed-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 0.9rem; padding-block: 4px 10px; flex-wrap: wrap; }
+.feed { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); padding-bottom: 40px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.shot { position: relative; aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; font-size: 4.2rem; background-size: cover; background-position: center; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.shot .play { position: absolute; left: 12px; bottom: 12px; background: rgba(0,0,0,.6); color: #fff; font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+.shot .label { position: absolute; right: 12px; top: 12px; background: rgba(0,0,0,.65); color: #fff; font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; letter-spacing: .02em; }
+.card-body { padding: 14px 16px 16px; display: grid; gap: 8px; flex: 1; }
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.dish { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+.price { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.spot-link { background: none; border: none; padding: 0; color: var(--muted); cursor: pointer; text-align: left; font-size: 0.9rem; }
+.spot-link strong { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.take { margin: 0; }
+.row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); }
+.again { color: var(--open); font-weight: 600; }
+.tag { background: var(--chip); color: var(--text); border-radius: 6px; padding: 2px 8px; font-size: 0.78rem; }
+.status { font-weight: 600; font-size: 0.82rem; }
+.status.open { color: var(--open); }
+.status.closed { color: var(--closed); }
+.card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }
+.creator { font-size: 0.85rem; font-weight: 600; color: var(--primary); }
+.empty { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
+
+.fab { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 15; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+
+/* ===== Sheets (spot page, post, offer) ===== */
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 40; display: grid; align-items: end; justify-items: center; }
+.sheet { background: var(--surface); width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 20px max(16px, env(safe-area-inset-left, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 14px; }
+.sheet-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 1.2rem; flex-shrink: 0; }
+.sheet h2 { font-size: 1.5rem; }
+.sheet dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 0.92rem; }
+.sheet dt { color: var(--muted); }
+.sheet dd { margin: 0; }
+.mini-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mini-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.offer-box { border: 2px dashed var(--primary); border-radius: var(--radius); padding: 14px; display: grid; gap: 10px; }
+.code { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; letter-spacing: .12em; text-align: center; color: var(--primary); }
+.note { color: var(--muted); font-size: 0.85rem; margin: 0; }
+
+/* ===== Forms ===== */
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 0.9rem; }
+input[type="text"], input[type="email"], input[type="number"], select, textarea { min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-weight: 400; }
+textarea { min-height: 80px; resize: vertical; }
+.check { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.check input { width: 20px; height: 20px; }
+.preview { border-radius: 10px; max-height: 180px; object-fit: cover; width: 100%; }
+
+/* ===== Restaurants + creators pages ===== */
+.page { padding-block: 22px 60px; display: grid; gap: 22px; }
+.page h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+.lead { color: var(--muted); margin: 0; max-width: 62ch; font-size: 1.05rem; }
+.tiers { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.tier { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 10px; align-content: start; }
+.tier.featured { border: 2px solid var(--primary); }
+.tier h3 { font-size: 1.2rem; }
+.tier .amount { font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; }
+.tier .amount small { font-family: var(--font-body); font-weight: 500; font-size: 0.85rem; color: var(--muted); }
+.tier ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.92rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 12px; }
+.success { background: var(--chip); border-radius: 10px; padding: 12px 14px; font-weight: 600; }
+.board { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.board li { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.rank { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--primary); }
+.board .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+.rules { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+@media (min-width: 800px) {
+  .menu-toggle { display: none; }
+  .nav-links { display: flex; position: static; flex-direction: row; gap: 24px; padding: 0; border: none; background: none; }
+  .nav-links a { padding: 0; }
+  .toolbar { grid-template-columns: 320px 1fr; align-items: center; }
+  .sheet-backdrop { align-items: center; }
+  .sheet { border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .menu-icon line { transition: none; } }
+</style>
+
+<div class="demo-note">Prototype with sample data. All spots, dishes and reviews are made up.</div>
+
+<header class="site-header">
+  <nav class="nav wrap">
+    <a href="#discover" class="logo">DirectPlate<span>Eugene</span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg class="menu-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <line class="line-top" x1="4" y1="6" x2="20" y2="6" />
+        <line class="line-middle" x1="4" y1="12" x2="20" y2="12" />
+        <line class="line-bottom" x1="4" y1="18" x2="20" y2="18" />
+      </svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#discover">Discover</a></li>
+      <li><a href="#restaurants">For restaurants</a></li>
+      <li><a href="#creators">Creators</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== DISCOVER ===== -->
+  <section id="view-discover" class="wrap">
+    <div class="hero">
+      <h1>What's good to eat right now</h1>
+      <p>Real bites from Eugene carts and kitchens. One dish, the price, an honest take.</p>
+    </div>
+    <div class="toolbar">
+      <input class="search" id="search" type="text" placeholder="Search a dish or spot, like birria" aria-label="Search dishes or spots">
+      <div class="chips" id="filters" role="group" aria-label="Filters"></div>
+    </div>
+    <div class="feed-meta">
+      <span id="result-count"></span>
+      <span>Sorted by most recent</span>
+    </div>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <!-- ===== FOR RESTAURANTS ===== -->
+  <section id="view-restaurants" class="wrap page" hidden>
+    <div>
+      <h1>Free to be found. Pay only for people at your window.</h1>
+    </div>
+    <p class="lead">List your cart or restaurant for free. When diners claim your offer in the app and show it at the counter, you tap Redeemed. That's the only thing we ever charge for, and your rating can never be bought.</p>
+    <div class="tiers">
+      <article class="tier">
+        <h3>Free</h3>
+        <div class="amount">$0 <small>forever</small></div>
+        <ul>
+          <li>Your page, menu and photos</li>
+          <li>Today's hours and "open now"</li>
+          <li>Reply to every post</li>
+          <li>Basic stats: views, taps</li>
+        </ul>
+      </article>
+      <article class="tier featured">
+        <h3>Boost</h3>
+        <div class="amount">$1.50 <small>per redeemed offer</small></div>
+        <ul>
+          <li>Run an offer, like $2 off</li>
+          <li>Pay only when a diner redeems it</li>
+          <li>Set a monthly cap</li>
+          <li>Redemption reports</li>
+        </ul>
+      </article>
+      <article class="tier">
+        <h3>Pro</h3>
+        <div class="amount">$39 <small>/ month</small></div>
+        <ul>
+          <li>Featured spot, labeled Sponsored</li>
+          <li>Video uploads</li>
+          <li>Order-ahead page</li>
+          <li>Creator collab requests</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note">Prices are early test numbers.</p>
+
+    <div class="panel">
+      <h2>Claim your spot</h2>
+      <form id="apply-form" novalidate>
+        <label for="biz-name">Business name
+          <input id="biz-name" name="bizName" type="text" required placeholder="e.g. Taco Window">
+        </label>
+        <label for="biz-type">Type
+          <select id="biz-type" name="bizType">
+            <option>Food cart / truck</option>
+            <option>Sit-down restaurant</option>
+            <option>Counter service</option>
+            <option>Pop-up</option>
+          </select>
+        </label>
+        <label for="biz-where">Where are you?
+          <input id="biz-where" name="bizWhere" type="text" placeholder="Pod name or street">
+        </label>
+        <label for="biz-email">Email
+          <input id="biz-email" name="bizEmail" type="email" required placeholder="you@example.com">
+        </label>
+        <button class="btn" type="submit">Claim my free page</button>
+        <p class="note" id="apply-error" hidden></p>
+      </form>
+      <div class="success" id="apply-success" hidden></div>
+    </div>
+  </section>
+
+  <!-- ===== CREATORS ===== -->
+  <section id="view-creators" class="wrap page" hidden>
+    <h1>Grow your food audience where people decide where to eat</h1>
+    <p class="lead">Every post shows up on the spot's page and the map, so it keeps getting seen long after it leaves a social feed. Share any post back to TikTok or Instagram with one link.</p>
+    <div>
+      <h2 style="margin-bottom:12px">Top local creators this month</h2>
+      <ol class="board" id="board"></ol>
+    </div>
+    <div class="panel">
+      <h2>Creator rules</h2>
+      <ul class="rules">
+        <li>Post only meals you actually ate.</li>
+        <li>Got the meal free? Tick "Comped meal" and the post is labeled.</li>
+        <li>Paid by the spot? Tick "Paid partner." Labels are automatic.</li>
+        <li>No bought followers or views. Stats come from real in-app activity.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<button class="btn fab" id="post-btn" type="button">+ Post your bite</button>
+
+<div id="sheet-root"></div>
+
+<script>
+// ===== SAMPLE DATA (all made up) =====
+const spots = [
+  { id: 'cielo', name: 'Cielo Birria', type: 'Cart', area: 'Whiteaker', open: '11:00', close: '20:00', offer: '$2 off any 3 tacos' },
+  { id: 'dumpling', name: 'Little Fold Dumplings', type: 'Cart', area: 'Downtown', open: '11:30', close: '15:00', offer: 'Free chili crisp side' },
+  { id: 'ember', name: 'Ember & Oak', type: 'Sit-down', area: 'Fifth Street', open: '17:00', close: '22:00', offer: 'Free dessert with 2 entrees' },
+  { id: 'greenbowl', name: 'Green Bowl Co.', type: 'Cart', area: 'College Hill', open: '10:00', close: '19:00', offer: '$1 off any bowl' },
+  { id: 'nightowl', name: 'Night Owl Noodles', type: 'Sit-down', area: 'Downtown', open: '18:00', close: '02:00', offer: 'Free egg on any ramen' },
+  { id: 'smokehouse', name: 'Riverbend Smokehouse', type: 'Cart', area: 'Springfield', open: '12:00', close: '18:00', offer: 'Free cornbread' }
+];
+
+const posts = [
+  { id: 1, spotId: 'cielo', dish: 'Birria tacos + consomé', price: 13, emoji: '🌮', bg: 'linear-gradient(135deg,#8c2f1b,#e0782f)', take: 'Crispy edges, rich dip. Order the extra consomé.', again: 94, tags: ['Big portion', 'Worth it'], creator: '@eugeneeats', video: true, label: '', vegan: false },
+  { id: 2, spotId: 'dumpling', dish: 'Pork & chive dumplings', price: 11, emoji: '🥟', bg: 'linear-gradient(135deg,#c79a4a,#f3dca1)', take: 'Thin wrappers, juicy inside. Sells out by 2.', again: 91, tags: ['Fast', 'Worth it'], creator: '@cartcrawler', video: false, label: 'Comped meal', vegan: false },
+  { id: 3, spotId: 'greenbowl', dish: 'Spicy peanut tofu bowl', price: 12, emoji: '🥗', bg: 'linear-gradient(135deg,#2f7a43,#a6d17a)', take: 'Real heat, crunchy veg. Best vegan lunch near campus.', again: 88, tags: ['Vegan', 'Fast'], creator: '@plantplateor', video: true, label: '', vegan: true },
+  { id: 4, spotId: 'ember', dish: 'Wood-fired half chicken', price: 26, emoji: '🍗', bg: 'linear-gradient(135deg,#4a2c1a,#b36b3b)', take: 'Smoky skin, a little salty. Great for a date night.', again: 82, tags: ['Sit-down', 'Pricey'], creator: '@duckfoodie', video: false, label: 'Sponsored', vegan: false },
+  { id: 5, spotId: 'nightowl', dish: 'Tonkotsu ramen', price: 16, emoji: '🍜', bg: 'linear-gradient(135deg,#3b2a1f,#d9a066)', take: 'The only good bowl after midnight. Broth is thick.', again: 90, tags: ['Late night', 'Big portion'], creator: '@eugeneeats', video: true, label: '', vegan: false },
+  { id: 6, spotId: 'smokehouse', dish: 'Brisket sandwich', price: 14, emoji: '🥪', bg: 'linear-gradient(135deg,#5b2a20,#c9663f)', take: 'Tender brisket, sauce on the side. Long wait at noon.', again: 86, tags: ['Long wait', 'Worth it'], creator: '@cartcrawler', video: false, label: '', vegan: false }
+];
+
+const creators = [
+  { handle: '@eugeneeats', posts: 42, followers: 3180 },
+  { handle: '@cartcrawler', posts: 35, followers: 2240 },
+  { handle: '@plantplateor', posts: 21, followers: 1530 },
+  { handle: '@duckfoodie', posts: 17, followers: 980 },
+  { handle: '@lateplatelane', posts: 9, followers: 410 }
+];
+
+const filters = [
+  { key: 'open', label: 'Open now' },
+  { key: 'cheap', label: 'Under $15' },
+  { key: 'cart', label: 'Carts' },
+  { key: 'sitdown', label: 'Sit-down' },
+  { key: 'vegan', label: 'Vegan' },
+  { key: 'video', label: 'Has video' }
+];
+
+const activeFilters = new Set();
+let redeemedCount = 0;
+
+// ===== HELPERS =====
+const findSpot = id => spots.find(spot => spot.id === id);
+
+// Turn "17:30" into minutes since midnight so times can be compared
+const toMinutes = time => {
+  const [h, m] = time.split(':').map(Number);
+  return h * 60 + m;
+};
+
+// Is the spot open right now? Handles places that close after midnight.
+function isOpenNow(spot) {
+  const now = new Date();
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const open = toMinutes(spot.open);
+  const close = toMinutes(spot.close);
+  return close > open ? mins >= open && mins < close : mins >= open || mins < close;
+}
+
+const formatTime = time => {
+  const [h, m] = time.split(':').map(Number);
+  const suffix = h >= 12 && h < 24 ? 'pm' : 'am';
+  const hour = h % 12 === 0 ? 12 : h % 12;
+  return m ? `${hour}:${String(m).padStart(2, '0')}${suffix}` : `${hour}${suffix}`;
+};
+
+// Small helper to build an element with a class and text
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// ===== FILTER CHIPS =====
+function renderFilters() {
+  const box = document.getElementById('filters');
+  filters.forEach(filter => {
+    const chip = el('button', 'chip', filter.label);
+    chip.type = 'button';
+    chip.setAttribute('aria-pressed', 'false');
+    chip.addEventListener('click', () => {
+      if (activeFilters.has(filter.key)) {
+        activeFilters.delete(filter.key);
+      } else {
+        activeFilters.add(filter.key);
+      }
+      chip.setAttribute('aria-pressed', String(activeFilters.has(filter.key)));
+      renderFeed();
+    });
+    box.appendChild(chip);
+  });
+}
+
+// ===== THE FEED =====
+function matchesFilters(post) {
+  const spot = findSpot(post.spotId);
+  const query = document.getElementById('search').value.trim().toLowerCase();
+
+  if (query && !`${post.dish} ${spot.name} ${spot.area}`.toLowerCase().includes(query)) return false;
+  if (activeFilters.has('open') && !isOpenNow(spot)) return false;
+  if (activeFilters.has('cheap') && post.price >= 15) return false;
+  if (activeFilters.has('cart') && spot.type !== 'Cart') return false;
+  if (activeFilters.has('sitdown') && spot.type !== 'Sit-down') return false;
+  if (activeFilters.has('vegan') && !post.vegan) return false;
+  if (activeFilters.has('video') && !post.video) return false;
+  return true;
+}
+
+function buildCard(post) {
+  const spot = findSpot(post.spotId);
+  const open = isOpenNow(spot);
+  const card = el('article', 'card');
+
+  const shot = el('div', 'shot');
+  if (post.photo) {
+    const img = el('img');
+    img.src = post.photo;
+    img.alt = post.dish;
+    shot.appendChild(img);
+  } else {
+    shot.style.background = post.bg;
+    shot.textContent = post.emoji;
+    shot.setAttribute('role', 'img');
+    shot.setAttribute('aria-label', `${post.dish} (sample image)`);
+  }
+  if (post.video) shot.appendChild(el('span', 'play', '▶ 0:24'));
+  if (post.label) shot.appendChild(el('span', 'label', post.label));
+  card.appendChild(shot);
+
+  const body = el('div', 'card-body');
+  const top = el('div', 'card-top');
+  top.append(el('h3', 'dish', post.dish), el('span', 'price', `$${post.price.toFixed(2)}`));
+  body.appendChild(top);
+
+  const spotBtn = el('button', 'spot-link');
+  spotBtn.type = 'button';
+  const spotName = el('strong', '', spot.name);
+  spotBtn.append(spotName, ` · ${spot.type} · ${spot.area}`);
+  spotBtn.addEventListener('click', () => openSpot(spot.id));
+  body.appendChild(spotBtn);
+
+  body.appendChild(el('p', 'take', post.take));
+
+  const meta = el('div', 'row');
+  meta.appendChild(el('span', 'again', `${post.again}% would order again`));
+  post.tags.forEach(tag => meta.appendChild(el('span', 'tag', tag)));
+  body.appendChild(meta);
+
+  const foot = el('div', 'card-foot');
+  const left = el('div', 'row');
+  left.append(el('span', 'creator', post.creator), el('span', `status ${open ? 'open' : 'closed'}`, open ? 'Open now' : 'Closed'));
+  const claim = el('button', 'btn small ghost', 'Claim offer');
+  claim.type = 'button';
+  claim.addEventListener('click', () => openOffer(spot.id));
+  foot.append(left, claim);
+  body.appendChild(foot);
+
+  card.appendChild(body);
+  return card;
+}
+
+function renderFeed() {
+  const feed = document.getElementById('feed');
+  const shown = posts.filter(matchesFilters);
+  feed.replaceChildren();
+
+  if (shown.length === 0) {
+    feed.appendChild(el('div', 'empty', 'No bites match. Try removing a filter, or be the first to post one.'));
+  } else {
+    shown.forEach(post => feed.appendChild(buildCard(post)));
+  }
+  document.getElementById('result-count').textContent = `${shown.length} bite${shown.length === 1 ? '' : 's'}`;
+}
+
+// ===== SHEETS (pop-up panels) =====
+const sheetRoot = document.getElementById('sheet-root');
+let lastFocus = null;
+
+function openSheet(build) {
+  lastFocus = document.activeElement;
+  const backdrop = el('div', 'sheet-backdrop');
+  const sheet = el('div', 'sheet');
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  build(sheet);
+  backdrop.appendChild(sheet);
+  backdrop.addEventListener('click', event => { if (event.target === backdrop) closeSheet(); });
+  sheetRoot.replaceChildren(backdrop);
+  sheet.querySelector('button, input, select')?.focus();
+}
+
+function closeSheet() {
+  sheetRoot.replaceChildren();
+  lastFocus?.focus();
+}
+
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSheet(); });
+
+function sheetHeader(sheet, title) {
+  const head = el('div', 'sheet-head');
+  const h = el('h2', '', title);
+  const close = el('button', 'close', '✕');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close');
+  close.addEventListener('click', closeSheet);
+  head.append(h, close);
+  sheet.appendChild(head);
+}
+
+// Spot page
+function openSpot(spotId) {
+  const spot = findSpot(spotId);
+  openSheet(sheet => {
+    sheetHeader(sheet, spot.name);
+    const open = isOpenNow(spot);
+    const dl = el('dl');
+    const rows = [
+      ['Type', spot.type],
+      ['Area', spot.area],
+      ['Hours today', `${formatTime(spot.open)} to ${formatTime(spot.close)}`],
+      ['Right now', open ? 'Open' : 'Closed']
+    ];
+    rows.forEach(([term, value]) => dl.append(el('dt', '', term), el('dd', '', value)));
+    sheet.appendChild(dl);
+
+    sheet.appendChild(el('h3', '', 'Dishes people posted'));
+    const list = el('ul', 'mini-list');
+    posts.filter(post => post.spotId === spot.id).forEach(post => {
+      const li = el('li');
+      li.append(el('span', '', post.dish), el('span', 'again', `${post.again}% again`));
+      list.appendChild(li);
+    });
+    sheet.appendChild(list);
+
+    const claim = el('button', 'btn', `Claim: ${spot.offer}`);
+    claim.type = 'button';
+    claim.addEventListener('click', () => openOffer(spot.id));
+    sheet.appendChild(claim);
+  });
+}
+
+// Offer claim: this is the "proof we sent a customer" moment
+function openOffer(spotId) {
+  const spot = findSpot(spotId);
+  const code = Math.random().toString(36).slice(2, 6).toUpperCase();
+  openSheet(sheet => {
+    sheetHeader(sheet, spot.offer);
+    const box = el('div', 'offer-box');
+    box.append(
+      el('p', 'note', `Show this screen at the ${spot.type === 'Cart' ? 'window' : 'counter'} at ${spot.name}.`),
+      el('div', 'code', code)
+    );
+    const redeem = el('button', 'btn', 'Staff: tap to redeem');
+    redeem.type = 'button';
+    redeem.addEventListener('click', () => {
+      redeemedCount += 1;
+      redeem.disabled = true;
+      redeem.textContent = 'Redeemed';
+      status.textContent = `Redeemed. In the real app, ${spot.name} would be billed $1.50 on the Boost plan. Redemptions this session: ${redeemedCount}.`;
+    });
+    const status = el('p', 'note', 'Offers reward the visit, never the review.');
+    status.setAttribute('aria-live', 'polite');
+    box.append(redeem, status);
+    sheet.appendChild(box);
+  });
+}
+
+// Post your bite
+function openPostForm() {
+  openSheet(sheet => {
+    sheetHeader(sheet, 'Post your bite');
+    const form = el('form');
+    form.noValidate = true;
+    form.innerHTML = `
+      <label for="post-photo">Photo of the dish
+        <input id="post-photo" type="file" accept="image/*">
+      </label>
+      <label for="post-dish">Dish
+        <input id="post-dish" type="text" required placeholder="e.g. Al pastor burrito">
+      </label>
+      <label for="post-spot">Where
+        <select id="post-spot"></select>
+      </label>
+      <label for="post-price">Price you paid ($)
+        <input id="post-price" type="number" min="0" step="0.25" required placeholder="12.50">
+      </label>
+      <label for="post-take">Your one-line take
+        <input id="post-take" type="text" required placeholder="What should people know?">
+      </label>
+      <label class="check" for="post-again"><input id="post-again" type="checkbox" checked> I'd order this again</label>
+      <label class="check" for="post-comped"><input id="post-comped" type="checkbox"> I got this meal free (adds a "Comped meal" label)</label>
+      <p class="note" id="post-error" hidden></p>
+      <button class="btn" type="submit">Post it</button>`;
+    sheet.appendChild(form);
+
+    const select = form.querySelector('#post-spot');
+    spots.forEach(spot => {
+      const option = el('option', '', spot.name);
+      option.value = spot.id;
+      select.appendChild(option);
+    });
+
+    // Show a preview of the chosen photo
+    let photoData = '';
+    const fileInput = form.querySelector('#post-photo');
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.addEventListener('load', () => {
+        photoData = reader.result;
+        let preview = form.querySelector('.preview');
+        if (!preview) {
+          preview = el('img', 'preview');
+          preview.alt = 'Your photo';
+          fileInput.closest('label').after(preview);
+        }
+        preview.src = photoData;
+      });
+      reader.readAsDataURL(file);
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const dish = form.querySelector('#post-dish').value.trim();
+      const price = Number(form.querySelector('#post-price').value);
+      const take = form.querySelector('#post-take').value.trim();
+      const error = form.querySelector('#post-error');
+
+      if (!dish || !take || !price || price <= 0) {
+        error.hidden = false;
+        error.textContent = 'Add the dish, a price above $0, and your take.';
+        return;
+      }
+
+      posts.unshift({
+        id: Date.now(),
+        spotId: select.value,
+        dish,
+        price,
+        emoji: '🍽️',
+        bg: 'linear-gradient(135deg,#1f6f4a,#f2b705)',
+        photo: photoData,
+        take,
+        again: form.querySelector('#post-again').checked ? 100 : 0,
+        tags: ['New'],
+        creator: '@you',
+        video: false,
+        label: form.querySelector('#post-comped').checked ? 'Comped meal' : '',
+        vegan: false
+      });
+      closeSheet();
+      showView('discover');
+      renderFeed();
+    });
+  });
+}
+
+document.getElementById('post-btn').addEventListener('click', openPostForm);
+document.getElementById('search').addEventListener('input', renderFeed);
+
+// ===== RESTAURANT APPLY FORM =====
+document.getElementById('apply-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.target;
+  const name = form.bizName.value.trim();
+  const email = form.bizEmail.value.trim();
+  const error = document.getElementById('apply-error');
+
+  if (!name || !email.includes('@')) {
+    error.hidden = false;
+    error.textContent = 'Add your business name and a valid email.';
+    return;
+  }
+  error.hidden = true;
+  form.hidden = true;
+  const success = document.getElementById('apply-success');
+  success.hidden = false;
+  success.textContent = `Thanks, ${name}. In the real app we'd email ${email} a link to set up your page. (Prototype: nothing was sent.)`;
+});
+
+// ===== CREATOR LEADERBOARD =====
+function renderBoard() {
+  const board = document.getElementById('board');
+  [...creators]
+    .sort((a, b) => b.followers - a.followers)
+    .forEach((creator, index) => {
+      const li = el('li');
+      const info = el('div');
+      info.append(el('strong', '', creator.handle), el('div', 'note', `${creator.posts} posts`));
+      li.append(el('span', 'rank', index + 1), info, el('span', 'num', `${creator.followers.toLocaleString()} followers`));
+      board.appendChild(li);
+    });
+}
+
+// ===== PAGES (hash routing) + HAMBURGER =====
+const views = ['discover', 'restaurants', 'creators'];
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+
+function setMenuOpen(isOpen) {
+  menuToggle.classList.toggle('is-open', isOpen);
+  navLinks.classList.toggle('is-open', isOpen);
+  menuToggle.setAttribute('aria-expanded', isOpen);
+  menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+}
+
+menuToggle.addEventListener('click', () => setMenuOpen(!menuToggle.classList.contains('is-open')));
+
+function showView(name) {
+  const view = views.includes(name) ? name : 'discover';
+  views.forEach(v => { document.getElementById(`view-${v}`).hidden = v !== view; });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.toggleAttribute('aria-current', link.getAttribute('href') === `#${view}`);
+    if (link.getAttribute('href') === `#${view}`) link.setAttribute('aria-current', 'page');
+  });
+  document.getElementById('post-btn').hidden = view !== 'discover';
+  setMenuOpen(false);
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
+
+// ===== START =====
+renderFilters();
+renderFeed();
+renderBoard();
+showView(location.hash.slice(1));
+</script>
+
+</body></html>

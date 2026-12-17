@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My AI Village</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="world" aria-label="My AI Village town map"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="title">My AI Village</span>
+      <span class="tag">Draft build · Empty town</span>
+    </div>
+    <div class="controls">
+      <select id="view-menu" aria-label="View" title="Jump to a view or a room"></select>
+      <select id="season" aria-label="Season"></select>
+      <button id="fireworks" class="icon-btn" aria-label="Fireworks" title="Fireworks">✦</button>
+      <button id="speaker-btn" class="icon-btn" aria-label="Town speaker" title="Town speaker">♪</button>
+      <span class="sep"></span>
+      <button id="orbit-btn" class="icon-btn" aria-label="Look-around mode" title="Look-around mode: drag to turn and tilt">◎</button>
+      <button id="spin-left" class="icon-btn" aria-label="Spin left" title="Spin left (Q)">⟲</button>
+      <button id="spin-right" class="icon-btn" aria-label="Spin right" title="Spin right (E)">⟳</button>
+      <span class="sep"></span>
+      <button id="zoom-out" class="icon-btn" aria-label="Zoom out">−</button>
+      <span id="zoom-level">1.0×</span>
+      <button id="zoom-in" class="icon-btn" aria-label="Zoom in">+</button>
+      <button id="zoom-reset" class="icon-btn" aria-label="Reset view" title="Whole town">⌂</button>
+      <a class="icon-btn help-link" href="city.html" aria-label="3D night city" title="Open the 3D night city">3D</a>
+      <a class="icon-btn help-link" href="../command-center/" aria-label="Crew dashboard" title="Crew dashboard">▦</a>
+      <a class="btn" href="../jarvis/" aria-label="Back to Jarvis" title="Back to Jarvis" style="text-decoration:none">← Jarvis</a>
+      <a id="help-link" class="icon-btn help-link" href="help.html" aria-label="How to use this" title="How to use this">?</a>
+    </div>
+  </header>
+
+  <div id="ticker" class="ticker hidden"><span id="ticker-text"></span></div>
+  <div id="bubble" class="bubble hidden"></div>
+
+  <aside id="panel" class="panel hidden" aria-live="polite"></aside>
+
+  <div id="interior-bar" class="interior-bar hidden">
+    <button id="room-prev" class="btn" aria-label="Previous room" title="Previous room (Left arrow)">◀</button>
+    <span id="interior-name"></span>
+    <button id="room-next" class="btn" aria-label="Next room" title="Next room (Right arrow)">▶</button>
+    <button id="exit-btn" class="btn">Exit</button>
+  </div>
+
+  <footer id="hint" class="hint"></footer>
+
+  <script src="js/buildings.js"></script>
+  <script src="js/signs.js"></script>
+  <script src="js/paths.js"></script>
+  <script src="js/iso.js"></script>
+  <script src="js/interiors.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/sims.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

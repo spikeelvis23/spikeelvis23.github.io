@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="demo-api.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>spike-os | Agentic Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Desktop app: the manifest tells the browser this site can be installed -->
+    
+    <meta name="theme-color" content="#0b1120">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <!-- Three.js for the 3D Brain Map -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+</head>
+<body>
+    <div id="brain-tooltip" class="brain-tooltip"></div>
+    <div id="toast" class="toast" hidden></div>
+
+    <!-- Ctrl+K quick launch -->
+    <div id="command-overlay" class="command-overlay" hidden>
+        <div class="command-box">
+            <div class="command-field">
+                <span data-icon="bolt"></span>
+                <input type="text" id="command-input" placeholder="Type a command or search…" autocomplete="off">
+            </div>
+            <div id="command-results" class="command-results"></div>
+            <p class="command-hint"><kbd>Enter</kbd> runs the top result · <kbd>Esc</kbd> closes</p>
+        </div>
+    </div>
+
+    <nav class="sidebar">
+        <div class="logo"><span class="logo-dot"></span>spike-os</div>
+
+        <div class="search-container">
+            <span class="search-icon" data-icon="search"></span>
+            <input type="text" id="global-search" placeholder="Search brain (#tags…)" autocomplete="off">
+            <div id="search-results" class="search-results" hidden></div>
+        </div>
+
+        <div class="nav-links">
+            <button class="nav-btn active" data-tab="sprints"><span data-icon="sprints"></span> Sprints</button>
+            <button class="nav-btn" data-tab="projects"><span data-icon="projects"></span> Projects</button>
+            <button class="nav-btn" data-tab="agents"><span data-icon="agents"></span> Agents</button>
+            <button class="nav-btn" data-tab="ideas"><span data-icon="ideas"></span> Ideas</button>
+            <button class="nav-btn" data-tab="docs"><span data-icon="docs"></span> Docs</button>
+            <button class="nav-btn" data-tab="links"><span data-icon="links"></span> Links</button>
+            <button class="nav-btn" data-tab="brain"><span data-icon="brain"></span> Brain</button>
+            <button class="nav-btn" data-tab="chat"><span data-icon="chat"></span> Chat</button>
+        </div>
+
+        <div class="theme-picker">
+            <div id="theme-menu" class="theme-menu" hidden></div>
+            <button id="theme-btn" class="theme-btn" type="button" aria-haspopup="true">
+                <span data-icon="theme"></span><span id="theme-label">Theme: Mission</span>
+            </button>
+        </div>
+        <button id="install-btn" class="theme-btn install-btn" type="button" hidden>
+            <span data-icon="bolt"></span><span>Install app</span>
+        </button>
+        <p class="sidebar-hint"><kbd>Ctrl</kbd> + <kbd>K</kbd> quick launch</p>
+    </nav>
+
+    <main class="content">
+        <section id="sprints" class="tab-content active">
+            <header class="page-head">
+                <h1>Sprint Board</h1>
+                <p id="sprint-name" class="page-sub"></p>
+            </header>
+            <p class="hint">Click a task to move it to the next column.</p>
+            <div id="sprint-board" class="sprint-board"></div>
+        </section>
+
+        <section id="projects" class="tab-content">
+            <header class="page-head">
+                <h1 id="projects-title">Projects</h1>
+                <button id="projects-back" class="ghost-btn" type="button" hidden>← All projects</button>
+            </header>
+            <p id="projects-hint" class="hint">Folders are made automatically from the project name on each task. Add one with Ctrl+K → <code>task build logo #BSC</code></p>
+            <div id="projects-view"></div>
+        </section>
+
+        <section id="agents" class="tab-content">
+            <header class="page-head"><h1>Agent Team</h1></header>
+            <div id="agent-list" class="grid"></div>
+        </section>
+
+        <section id="ideas" class="tab-content">
+            <header class="page-head"><h1>Ideas &amp; Brainstorming</h1></header>
+            <div id="ideas-list" class="grid"></div>
+        </section>
+
+        <section id="docs" class="tab-content">
+            <header class="page-head"><h1>Docs</h1></header>
+            <div class="docs-layout">
+                <div id="doc-list" class="doc-list"></div>
+                <article id="doc-view" class="doc-view"></article>
+            </div>
+        </section>
+
+        <section id="links" class="tab-content">
+            <header class="page-head"><h1>Knowledge Links</h1></header>
+            <div id="links-list" class="grid"></div>
+        </section>
+
+        <section id="brain" class="tab-content">
+            <div class="brain-full-container">
+                <div class="brain-sidebar">
+                    <h2>Vault</h2>
+                    <div id="vault-list" class="vault-list"></div>
+                    <form id="note-form" class="note-editor">
+                        <input type="text" id="note-title" placeholder="Note title…">
+                        <textarea id="note-text" placeholder="Start writing… use [[links]] and #tags"></textarea>
+                        <button type="submit">Save Note</button>
+                        <p id="note-status" class="note-status"></p>
+                    </form>
+                </div>
+                <div class="brain-visual">
+                    <div id="brain-3d-container" class="brain-3d-canvas"></div>
+                    <div id="note-overlay" class="note-overlay" hidden>
+                        <div class="overlay-content">
+                            <button id="close-note" class="close-btn" aria-label="Close">×</button>
+                            <div id="overlay-body"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="chat" class="tab-content">
+            <header class="page-head"><h1>System Chat</h1></header>
+            <p class="hint">Runs Claude Code on your laptop inside spike-os. Answers can take a minute.</p>
+            <div id="chat-window" class="chat-window"></div>
+            <form id="chat-form" class="chat-input">
+                <input type="text" id="chat-input" placeholder="Ask spike-os…" autocomplete="off">
+                <button type="submit">Send</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

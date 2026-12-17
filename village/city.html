@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My AI Village — Nyota Sprawl</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #city { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+    #view-menu { max-width: 170px; }
+    .room-view { position: fixed; inset: 0; background: #050507; display: flex; align-items: center; justify-content: center; z-index: 30; }
+    .room-view img { max-width: 100vw; max-height: 100vh; object-fit: contain; }
+    .room-view.hidden, .pad.hidden, .enter-tip.hidden { display: none; }
+    .room-view .interior-bar { z-index: 31; }
+    .pad { position: fixed; left: 14px; bottom: 60px; display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(2, 48px); gap: 6px; z-index: 20; }
+    .pad button { font-size: 18px; }
+    .pad .up { grid-column: 2; grid-row: 1; } .pad .left { grid-column: 1; grid-row: 2; } .pad .down { grid-column: 2; grid-row: 2; } .pad .right { grid-column: 3; grid-row: 2; }
+    .enter-tip { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 20; }
+    body[data-mode="orbit"] #city { cursor: grab; }
+  </style>
+</head>
+<body>
+  <canvas id="city" aria-label="My AI Village in 3D"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="title">My AI Village</span>
+      <span class="tag">Nyota Sprawl · Ghostline crew</span>
+    </div>
+    <div class="controls">
+      <select id="city-ver" aria-label="City version" title="Switch city version" onchange="location.href=this.value"><option value="/city.html" selected>City v2 · Nyota Sprawl</option><option value="/city-v1.html">City v1 · Original</option></select>
+      <select id="view-menu" aria-label="View" title="Jump to a view, a ride, a building or a room"></select>
+      <select id="walker-menu" aria-label="Character" title="Who you walk as (C to switch)"></select>
+      <button id="walk-btn" class="icon-btn" aria-label="Walk" title="Walk the streets (V)">🚶</button>
+      <button id="jet-btn" class="icon-btn" aria-label="Jet mode" title="Jet mode: fly anywhere (J). Space/E up, Q down, L to land" onclick="Village.city.state.mode==='jet'?Village.city.view('sprawl'):Village.city.jet()">✈</button>
+      <button id="rain-btn" class="icon-btn on" aria-label="Rain" title="Rain on or off">☂</button>
+      <select id="quality" aria-label="Quality" title="Quality"><option value="high">HD</option><option value="ultra">Ultra 4K</option><option value="low">Fast</option></select>
+      <span class="sep"></span>
+      <a class="btn" href="../jarvis/" aria-label="Back to Jarvis" title="Back to Jarvis" style="text-decoration:none">← Jarvis</a>
+      <a class="icon-btn help-link" href="../command-center/" aria-label="Crew dashboard" title="Crew dashboard">▦</a>
+      <a class="icon-btn help-link" href="index.html" aria-label="Classic town" title="Back to the classic town">⌂</a>
+      <a class="icon-btn help-link" href="help.html#lore" aria-label="Lore" title="The Legend of Nyota Sprawl">📜</a>
+      <a class="icon-btn help-link" href="help.html" aria-label="How to use this" title="How to use this">?</a>
+    </div>
+  </header>
+
+  <aside id="panel" class="panel hidden" aria-live="polite"></aside>
+  <button id="enter-tip" class="btn primary enter-tip hidden"></button>
+  <div id="pad" class="pad hidden">
+    <button class="btn up" data-f="1" aria-label="Forward">▲</button>
+    <button class="btn left" data-t="1" aria-label="Turn left">◀</button>
+    <button class="btn down" data-f="-1" aria-label="Back">▼</button>
+    <button class="btn right" data-t="-1" aria-label="Turn right">▶</button>
+  </div>
+
+  <div id="room-view" class="room-view hidden">
+    <img id="room-img" alt="">
+    <div class="interior-bar">
+      <button id="room-prev" class="btn" aria-label="Previous room">◀</button>
+      <span id="room-name"></span>
+      <button id="room-next" class="btn" aria-label="Next room">▶</button>
+      <button id="room-exit" class="btn">Exit</button>
+    </div>
+  </div>
+
+  <footer id="hint" class="hint"></footer>
+
+  <script src="js/buildings.js"></script>
+  <script src="js/signs.js"></script>
+  <script src="js/paths.js"></script>
+  <script src="lib/three.bundle.js"></script>
+  <script src="js/characters3d.js"></script>
+  
+  <script src="js/district-spire.js"></script>
+  <script src="js/district-airport.js"></script>
+  <script src="js/vehicles3d.js"></script>
+  <script src="js/city3d.js"></script>
+  <script src="js/city-ui.js"></script>
+</body>
+</html>

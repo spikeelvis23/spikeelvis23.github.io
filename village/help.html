@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to use My AI Village</title>
+  <style>
+    :root {
+      --obsidian: #111114;
+      --charcoal: #25252b;
+      --panel: #1b1b20;
+      --gold: #b89a63;
+      --gold-light: #e2c27f;
+      --bone: #e8e1d5;
+      --muted: #b3acbf;
+      --cyan: #00d9f5;
+      --magenta: #e83fa8;
+      --green: #7fd06a;
+      --font: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--obsidian);
+      color: var(--bone);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header {
+      padding: 14px 16px;
+      background: var(--charcoal);
+      border: 2px solid var(--obsidian);
+      box-shadow: inset 2px 2px 0 #3a3a42, inset -2px -2px 0 #18181c, 4px 4px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    header p { margin: 0; color: var(--muted); }
+
+    .back {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--obsidian);
+      background: var(--gold);
+      border: 2px solid var(--obsidian);
+      box-shadow: inset 2px 2px 0 var(--gold-light), inset -2px -2px 0 #7a6640;
+    }
+
+    .back:hover { background: var(--gold-light); }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 16px 0 6px;
+    }
+
+    nav a {
+      padding: 5px 9px;
+      font-size: 12px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      background: var(--panel);
+      border: 2px solid var(--charcoal);
+    }
+
+    nav a:hover { color: var(--obsidian); background: var(--cyan); }
+
+    section {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: var(--panel);
+      border-left: 4px solid var(--gold);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    p { margin: 0 0 10px; }
+
+    ul, ol { margin: 0 0 10px; padding-left: 22px; }
+
+    li { margin-bottom: 6px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px dashed #3a3a42;
+    }
+
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    kbd, .btn-pic {
+      display: inline-block;
+      min-width: 24px;
+      padding: 1px 6px;
+      text-align: center;
+      font-family: var(--font);
+      font-size: 13px;
+      color: var(--bone);
+      background: #2f2f37;
+      border: 2px solid var(--obsidian);
+      box-shadow: inset 2px 2px 0 #44444e, inset -2px -2px 0 #1b1b20;
+    }
+
+    code {
+      padding: 1px 5px;
+      color: var(--green);
+      background: #16161a;
+    }
+
+    pre {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      font-size: 13px;
+      color: var(--green);
+      background: #16161a;
+      border: 2px solid var(--charcoal);
+    }
+
+    .note {
+      padding: 8px 10px;
+      color: var(--bone);
+      background: #2a1f2c;
+      border-left: 4px solid var(--magenta);
+    }
+
+    .search {
+      width: 100%;
+      margin-top: 14px;
+      padding: 9px 10px;
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--bone);
+      background: var(--panel);
+      border: 2px solid var(--charcoal);
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>How to use My AI Village</h1>
+      <p>A short guide to getting around the town and changing it.</p>
+      <a class="back" href="index.html">← Back to the town</a>
+    </header>
+
+    <input id="search" class="search" type="search" placeholder="Search this guide, e.g. zoom, sign, music" aria-label="Search this guide">
+    <nav id="toc" aria-label="Sections"></nav>
+
+    <section id="city3d">
+      <h2 id="lore">The Legend of Nyota Sprawl</h2>
+      <p><em>Nyota</em> means "star". The old people say the city was named the night the sky fell in.</p>
+      <p><strong>The Starfall.</strong> Forty years ago a dead orbital data-station broke apart over the lake country. Its pieces came down as burning stars, and where each one landed, the ground hummed. The fragments still held memory: whole libraries, half-finished thoughts, voices of machines nobody remembered building. Scavengers built shacks around the craters. The shacks became a village. The village became the <strong>Old Village</strong>, which everyone now calls <strong>Lowtown</strong>: low roofs, string lights, ramen steam and signs in English, Japanese and Luganda.</p>
+      <p><strong>Spire Row.</strong> Money followed the memory. Across the river, the <strong>Hollow Grid Corporation</strong> raised <strong>Spire Row</strong>, a forest of glass towers built to mine the star-fragments and sell what they remembered. The towers never sleep. Their windows are the city's second sky. A single lit highway, the <strong>Bridge of Lanterns</strong>, joins the two halves, and everything that matters crosses it.</p>
+      <p><strong>The Static.</strong> The Grid's security drones were trained on fragment data, and some of that data was angry. Now the rogue ones, called <strong>the Static</strong>, patrol the alleys, jam signals and strip anything that thinks for parts.</p>
+      <p><strong>The Mayor in the machine.</strong> When the first fragment woke up in Lowtown, it didn't sell itself. It asked for a name. Spike called it <strong>Jarvis</strong>. Jarvis became the Mayor: it keeps the town's memory (the galaxy on the front page is that memory, every star a folder and every planet a file) and it hires help.</p>
+      <p><strong>The Ghostline Runners.</strong> Jarvis's crew are the <strong>Ghostline Runners</strong>, freelancers who carry work between the two halves of the city, along the "ghost lines" the old station left in the ground. Each runner has a house, a craft and a code:</p>
+      <ul>
+        <li><strong>SpikeDaDon</strong>, the Founder and Creative Director. He drew the first map of Lowtown on a ramen napkin.</li>
+        <li><strong>Sammie J</strong>, the Executive (Chief of Staff). Every runner reports to her, and she calls the meetings at Town Hall.</li>
+        <li><strong>Malik</strong>, the Maker. He runs the factory and the BLANDSHEEP drops, and can turn a sketch into a product by sunrise.</li>
+        <li><strong>Scouty To Hotty</strong>, the Scout. She runs the Intel Bureau, and nothing moves on the Bridge without her hearing it.</li>
+        <li><strong>Claudy B</strong>, the Signal. They run the Newsroom, building and broadcasting.</li>
+        <li><strong>Moneybagyo</strong>, the Vault. He runs the Finance Office, and every credit in Lowtown passes his ledger.</li>
+      </ul>
+      <p><strong>The Runner's Code.</strong> (1) Never claim a job you didn't run. (2) If you pass a runner in the street, ask if they need a hand. (3) Report to the Executive. (4) Every night, the crew eats together. That's the <strong>debrief</strong> at the ramen diner, or at Town Hall when the news is big.</p>
+      <p><strong>Citizens.</strong> The people in the streets are just living their lives. Any of them can be hired. Once a runner takes them on for a real job, they're a Ghostline recruit.</p>
+      <p class="note">This story is original to My AI Village. In the real app, the runners' tasks, check-ins and debriefs are always real agent work. The story is only the costume.</p>
+      <h2>The 3D city (Nyota Sprawl)</h2>
+      <p>Press the <strong>3D</strong> button in the top bar (or open <code>city.html</code>) to see the whole village as a live 3D night city, in the same style as the rooms. The classic town is still there: press <strong>⌂</strong> to go back.</p>
+      <ul>
+        <li><strong>Look around:</strong> drag to turn, right-drag or two fingers to slide, scroll or pinch to zoom.</li>
+        <li><strong>View menu:</strong> whole city, skyline, plaza, street level, top-down, any building, any room.</li>
+        <li><strong>Walk as SpikeDaDon:</strong> press <strong>V</strong> or the walking button. W / S walk, A / D turn, Shift runs, drag to look. On a phone use the arrow pad.</li>
+        <li><strong>Go inside:</strong> walk up to a front door and press <strong>E</strong>, or click a building and choose Go inside. Left / Right arrows change rooms.</li>
+        <li><strong>Ride along:</strong> pick a street car, a flying car or the blimp in the View menu to follow it.</li>
+        <li><strong>Find Sammie J:</strong> she stands outside the Town Hall. She is waiting, not working, because no agent is connected yet.</li>
+        <li><strong>Rain</strong> turns on and off with the umbrella button. If the city runs slowly, switch <strong>HD</strong> to <strong>Fast</strong>.</li>
+        <li><strong>Character sheet:</strong> open <code>character-sheet.html</code> to see both characters from every side.</li>
+      </ul>
+    </section>
+
+    <section id="views">
+      <h2>View menu and room switching</h2>
+      <p>The <strong>View</strong> menu in the top bar jumps you anywhere. Pick a town angle (whole town, front, right, back, left, top-down, street level) or pick any room by name.</p>
+      <ul>
+        <li><strong>1 2 3 4</strong> turn the town to its front, right, back and left side.</li>
+        <li><strong>T</strong> looks straight down. <strong>G</strong> drops to street level. <strong>Home</strong> shows the whole town.</li>
+        <li>Inside a room, the <strong>◀ ▶</strong> buttons or the <strong>Left / Right arrow keys</strong> step to the next room without going outside. On a phone, swipe left or right.</li>
+        <li><strong>Esc</strong> or <strong>Exit</strong> takes you back outside.</li>
+        <li>Rooms are 4K pictures. Each one loads the first time you walk in, so the first visit can take a moment.</li>
+      </ul>
+    </section>
+
+    <section id="open">
+      <h2>Open the town</h2>
+      <ol>
+        <li>Unzip the <code>ai-village</code> folder.</li>
+        <li>Open <code>index.html</code> in your browser. Chrome works best.</li>
+      </ol>
+      <p>Everything runs on your own computer. It needs no internet, no account and no API key.</p>
+    </section>
+
+    <section id="move">
+      <h2>Move around</h2>
+      <table>
+        <tr><th>To do this</th><th>Mouse or touch</th><th>Keys</th></tr>
+        <tr><td>Slide the town</td><td>Drag</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys</td></tr>
+        <tr><td>Zoom in and out</td><td>Scroll, or pinch with two fingers</td><td><kbd>+</kbd> and <kbd>−</kbd></td></tr>
+        <tr><td>See the whole town again</td><td>The <span class="btn-pic">⌂</span> button</td><td></td></tr>
+      </table>
+      <p>Zoom goes from 0.4× to 8×. The number next to the zoom buttons shows where you are.</p>
+    </section>
+
+    <section id="look">
+      <h2>Look around with the camera</h2>
+      <table>
+        <tr><th>To do this</th><th>Mouse or touch</th><th>Keys</th></tr>
+        <tr><td>Turn the town</td><td>Right-drag or Shift-drag, side to side</td><td><kbd>Q</kbd> and <kbd>E</kbd> glide a quarter turn</td></tr>
+        <tr><td>Tilt up and down</td><td>Right-drag or Shift-drag, up and down</td><td><kbd>R</kbd> and <kbd>F</kbd></td></tr>
+        <tr><td>Look around with a plain drag</td><td>Turn on the <span class="btn-pic">◎</span> button</td><td></td></tr>
+        <tr><td>Quarter turn</td><td>The <span class="btn-pic">⟲</span> and <span class="btn-pic">⟳</span> buttons</td><td></td></tr>
+      </table>
+      <p>On a trackpad or a touch screen, use the <span class="btn-pic">◎</span> button. Turn it off again to go back to sliding.</p>
+      <p class="note">Buildings made from pictures can't truly turn. They stand upright and swap to their nearest side. Buildings drawn by code turn perfectly.</p>
+    </section>
+
+    <section id="buildings">
+      <h2>Visit a building</h2>
+      <ul>
+        <li><strong>Click</strong> a building to open its panel. It shows who it belongs to and what it's for.</li>
+        <li>Press <strong>Top-down view</strong>, double-click the building, or press <kbd>Enter</kbd> to see inside.</li>
+        <li>Press <kbd>Esc</kbd> or <strong>Exit</strong> to come back out.</li>
+        <li>The <strong>Town Hall</strong> panel has a directory. Click a name to fly to that building.</li>
+      </ul>
+      <p>Every front door has a paved walkway with small gold markers. Nothing is allowed to block a door.</p>
+      <p class="note">The town is empty for now. Panels say "Not connected" until a real agent is hooked up. Nothing pretends to be working.</p>
+    </section>
+
+    <section id="places">
+      <h2>Who lives where</h2>
+      <table>
+        <tr><th>Building</th><th>Who</th><th>Job</th></tr>
+        <tr><td>Village Town Hall</td><td>SpikeDaDon and Sammie J</td><td>Morning meeting: day, week and month agenda</td></tr>
+        <tr><td>Creative Studio</td><td>SpikeDaDon</td><td>Creative Director, YouTube</td></tr>
+        <tr><td>Executive Administration</td><td>Sammie J</td><td>Chief of Staff, inbox</td></tr>
+        <tr><td>Finance Office</td><td>Moneybagyo</td><td>Financial Advisor</td></tr>
+        <tr><td>Intelligence Bureau</td><td>Scouty To Hotty</td><td>Research</td></tr>
+        <tr><td>Maker Factory</td><td>Malik</td><td>Products</td></tr>
+        <tr><td>Newsroom</td><td>Claudy B</td><td>AI news</td></tr>
+        <tr><td>BLANDSHEEP Store</td><td>BLANDSHEEP CREW</td><td>Virtual clothing store</td></tr>
+        <tr><td>Ramen Shop</td><td>Everyone</td><td>Night debrief</td></tr>
+        <tr><td>Arcade, Repair Workshop</td><td>Town spots</td><td>Hanging out, repairs</td></tr>
+        <tr><td>Trading Tower, The Home, Signal Station</td><td>Open positions</td><td>Trading, family, outreach: hired later</td></tr>
+      </table>
+    </section>
+
+    <section id="seasons">
+      <h2>Seasons and fireworks</h2>
+      <ul>
+        <li>The <strong>season menu</strong> at the top changes the trees, the ground and some sign colors. Winter adds snow and string lights.</li>
+        <li><strong>Auto</strong> follows today's date.</li>
+        <li>The <span class="btn-pic">✦</span> button launches fireworks.</li>
+        <li>Fireworks go off by themselves on New Year's Day, the Fourth of July and New Year's Eve.</li>
+      </ul>
+    </section>
+
+    <section id="speaker">
+      <h2>The town speaker</h2>
+      <ul>
+        <li>Press the <span class="btn-pic">♪</span> button, or click the speaker tower in the town square.</li>
+        <li><strong>Play music</strong> starts a built-in synthwave loop.</li>
+        <li><strong>Add songs</strong> lets you pick your own music files. They play until you close the page.</li>
+        <li>Music gets quieter as you move away from the speaker.</li>
+        <li><strong>Broadcast a message:</strong> type it and press Broadcast. It pops up over the speaker, scrolls across the top, and your browser reads it out loud.</li>
+      </ul>
+    </section>
+
+    <section id="ads">
+      <h2>Change the billboards and blimp ads</h2>
+      <p>The ads are a list in the file <code>js/signs.js</code>. Open it in a text editor and find <code>Village.ADS</code>.</p>
+<pre>Village.ADS = [
+  { lines: ['BLANDSHEEP', 'CREW'], color: PS.green },
+  { lines: ['TUKWANIRIZA'], color: PS.goldLight },
+  // add your own line here:
+  { lines: ['NEW DROP', 'FRIDAY'], color: PS.magenta },
+];</pre>
+      <ul>
+        <li><code>lines</code> is one or two short lines of words.</li>
+        <li><code>color</code> is the neon color: <code>PS.green</code>, <code>PS.cyan</code>, <code>PS.magenta</code>, <code>PS.goldLight</code> or <code>PS.purpleLight</code>.</li>
+        <li>The tall narrow signs on tower walls are in <code>Village.VERTICAL_SIGNS</code>, in the same file.</li>
+        <li>Save the file and refresh the page to see the change.</li>
+      </ul>
+    </section>
+
+    <section id="signs">
+      <h2>Change a building's sign</h2>
+      <p>Buildings drawn by code have an <strong>Edit sign</strong> button in their panel. You can change the symbol and the neon color, or upload your own picture. Choose whether it applies to every season or just the current one.</p>
+      <p>Buildings made from pictures and the original shaped buildings have their signs painted in, so they have no Edit sign button.</p>
+    </section>
+
+    <section id="art">
+      <h2>Add new building art</h2>
+      <ol>
+        <li>Make one building per picture, on a plain dark background, with the front door wall facing the lower left. The prompt to use is in <code>references/building-briefs.md</code>.</li>
+        <li>Send the picture to Claude and say which building it is.</li>
+        <li>Claude cuts out the background, saves it in <code>assets/buildings</code>, and places it on its lot.</li>
+      </ol>
+      <p>Pictures are named <code>building-view.png</code>, for example <code>townhall-front.png</code>. The views are front, right, back and left.</p>
+    </section>
+
+    <section id="files">
+      <h2>What's in the folder</h2>
+      <table>
+        <tr><th>File</th><th>What it does</th></tr>
+        <tr><td><code>index.html</code></td><td>The town. Open this one.</td></tr>
+        <tr><td><code>help.html</code></td><td>This guide.</td></tr>
+        <tr><td><code>NOTES.md</code></td><td>Every decision and the build log.</td></tr>
+        <tr><td><code>STYLE_GUIDE.md</code></td><td>The art style paragraph for image prompts.</td></tr>
+        <tr><td><code>js/buildings.js</code></td><td>Where every building, tree, car and blimp sits.</td></tr>
+        <tr><td><code>js/signs.js</code></td><td>Signs, seasons, holidays, ads and music.</td></tr>
+        <tr><td><code>js/paths.js</code></td><td>Keeps a clear walkway to every front door.</td></tr>
+        <tr><td><code>js/world.js</code>, <code>js/iso.js</code></td><td>Draw the town and run the camera.</td></tr>
+        <tr><td><code>assets/buildings</code></td><td>The building pictures.</td></tr>
+      </table>
+    </section>
+
+    <section id="trouble">
+      <h2>If something looks wrong</h2>
+      <ul>
+        <li><strong>The view is lost or tilted oddly:</strong> press <span class="btn-pic">⌂</span>.</li>
+        <li><strong>Dragging turns the town when you want to slide it:</strong> turn off the <span class="btn-pic">◎</span> button.</li>
+        <li><strong>No music:</strong> browsers only start sound after a click. Press Play music again.</li>
+        <li><strong>A change to a file doesn't show:</strong> refresh the page.</li>
+        <li><strong>It feels slow:</strong> zoom out a little, or close other tabs.</li>
+        <li><strong>Sign edits vanished:</strong> they're saved in your browser, so they don't follow you to another browser or computer.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // Build the section links from the headings, and filter sections as you type.
+    const toc = document.getElementById('toc');
+    const sections = [...document.querySelectorAll('section')];
+
+    sections.forEach((section) => {
+      const link = document.createElement('a');
+      link.href = `#${section.id}`;
+      link.textContent = section.querySelector('h2').textContent;
+      toc.appendChild(link);
+    });
+
+    const search = document.getElementById('search');
+    search.addEventListener('input', () => {
+      const words = search.value.trim().toLowerCase();
+      sections.forEach((section) => {
+        const match = section.textContent.toLowerCase().includes(words);
+        section.classList.toggle('hidden', !match);
+      });
+    });
+  </script>
+</body>
+</html>

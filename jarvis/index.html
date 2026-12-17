@@ -1,0 +1,530 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Jarvis Neural Core</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@500;600;700&display=swap">
+<style>
+/* Layout: glass cockpit over the galaxy. Crew rail | agent stage | routed telemetry feed. Single dark look by design. */
+:root {
+  --obsidian: #07080D;
+  --black: #111114;
+  --graphite: #25252B;
+  --gold: #B89A63;
+  --champagne: #E2C27F;
+  --rust: #A95032;
+  --cyan: #00D9F5;
+  --magenta: #E83FA8;
+  --purple: #542C75;
+  --green: #7FD06A;
+  --text: #EDEBE6;
+  --muted: #8C8A93;
+  --glass: rgba(17, 17, 20, 0.62);
+  --glass-strong: rgba(17, 17, 20, 0.82);
+  --edge: rgba(226, 194, 127, 0.18);
+  --f-display: "Orbitron", "Eurostile", "Arial Black", sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --agent: var(--champagne);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  background: var(--obsidian);
+  color: var(--text);
+  font-family: var(--f-body);
+  font-size: 14px;
+  overflow-x: hidden;
+}
+.sky {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7,8,13,0.6), rgba(7,8,13,0) 24%, rgba(7,8,13,0) 68%, rgba(7,8,13,0.72)),
+    radial-gradient(ellipse at 50% 46%, rgba(7,8,13,0.08), rgba(7,8,13,0.5) 55%, rgba(7,8,13,0.88) 92%),
+    url("assets/galaxy/galaxy-backdrop.webp") center / cover no-repeat,
+    var(--obsidian);
+}
+.app {
+  position: relative; z-index: 1;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 300px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "top top top" "rail stage feed";
+  gap: 14px;
+  padding-block: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: inset 0 1px 0 rgba(237,235,230,0.09), inset 0 0 0 1px rgba(7,8,13,0.35), 0 10px 28px rgba(0,0,0,0.32);
+}
+.label {
+  font-family: var(--f-display); font-weight: 500; font-size: 11px; line-height: 1;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne);
+}
+.mono { font-family: var(--f-mono); font-size: 10px; line-height: 1.3; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--c, var(--green)); box-shadow: 0 0 10px var(--c, var(--green)); }
+
+/* Top bar */
+.top { grid-area: top; display: flex; align-items: center; gap: 16px; padding: 10px 14px 10px 20px; border-radius: 999px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 15px; letter-spacing: 0.14em; }
+.bsc {
+  font-family: var(--f-display); font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: lowercase;
+  color: var(--obsidian); background: var(--champagne); border-radius: 6px; padding: 3px 7px;
+}
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--edge); background: rgba(7,8,13,0.5); }
+.chip b { font-family: var(--f-mono); font-weight: 500; font-size: 11px; color: var(--cyan); letter-spacing: 0.06em; }
+.tabs { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.tab {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  font: 500 10px/1 var(--f-display); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 9px 13px; cursor: pointer;
+}
+.tab:hover { color: var(--text); border-color: var(--edge); }
+.tab[aria-selected="true"] { color: var(--obsidian); background: var(--c); border-color: var(--c); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 55%, transparent); }
+.tab .badge {
+  min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px; display: inline-grid; place-items: center;
+  font: 500 10px/1 var(--f-mono); color: var(--obsidian); background: var(--c);
+}
+.tab[aria-selected="true"] .badge { background: var(--obsidian); color: var(--c); }
+.tab:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* Crew rail */
+.rail { grid-area: rail; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.rail-head { display: flex; justify-content: space-between; align-items: baseline; }
+.crew { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.crew button {
+  width: 100%; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px;
+  padding: 7px 8px; border-radius: 14px; border: 1px solid transparent; background: transparent; color: inherit; text-align: left; cursor: pointer;
+}
+.crew button:hover { background: rgba(255,255,255,0.03); border-color: var(--edge); }
+.crew button[aria-current="true"] { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 16%, transparent), color-mix(in srgb, var(--c) 4%, transparent)); border-color: color-mix(in srgb, var(--c) 40%, transparent); box-shadow: inset 2px 0 0 var(--c); }
+.crew button[aria-current="true"] .avatar { box-shadow: 0 0 14px color-mix(in srgb, var(--c) 50%, transparent); }
+.avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: var(--graphite); border: 1.5px solid var(--c); display: grid; place-items: center; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar .initials { font: 600 12px/1 var(--f-display); color: var(--c); }
+.crew .name { display: block; font-weight: 600; font-size: 13px; }
+.crew .role { display: block; font-size: 11px; color: var(--muted); }
+.crew .count { font: 500 10px/1 var(--f-mono); color: var(--c); }
+.crew li.pulse .avatar { animation: ping 1.2s ease-out 2; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 var(--c); } 100% { box-shadow: 0 0 0 12px transparent; } }
+.legend { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.legend span { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+
+/* Stage */
+.stage { grid-area: stage; display: grid; grid-template-rows: 1fr auto; gap: 14px; min-width: 0; }
+.persona {
+  display: grid; grid-template-columns: minmax(200px, 330px) minmax(0, 1fr); gap: 20px; padding: 18px 24px 0; border-radius: 20px;
+  background: rgba(17,17,20,0.3); border: 1px solid rgba(226,194,127,0.1); box-shadow: inset 0 1px 0 rgba(237,235,230,0.06);
+  position: relative; overflow: hidden;
+}
+/* Stage floor light in the agent color */
+.persona::before {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 42%; pointer-events: none;
+  background: linear-gradient(to top, color-mix(in srgb, var(--agent) 14%, transparent), transparent);
+}
+.figure { position: relative; align-self: end; display: grid; justify-items: center; padding-bottom: 18px; }
+/* Backlight halo behind the character */
+.figure::before {
+  content: ""; position: absolute; left: 50%; bottom: 6%; width: 118%; height: 92%; transform: translateX(-50%); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--agent) 30%, transparent), color-mix(in srgb, var(--agent) 9%, transparent) 58%, transparent);
+}
+.figure img {
+  position: relative; z-index: 1; height: min(500px, 56vh); width: auto; max-width: 100%; object-fit: contain;
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--agent) 32%, transparent)) drop-shadow(0 16px 22px rgba(7,8,13,0.7));
+}
+.figure .fallback { height: 300px; width: 200px; border-radius: 100px 100px 24px 24px; border: 1.5px dashed var(--agent); display: grid; place-items: center; font: 700 42px/1 var(--f-display); color: var(--agent); }
+.figure.swap img { animation: rise 0.45s ease-out; }
+@keyframes rise { from { opacity: 0.2; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* Holo-pad: glowing disc + two concentric rings under the feet */
+.pad {
+  position: relative; z-index: 0; width: min(96%, 300px); height: 56px; margin-top: -38px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--agent) 62%, transparent), color-mix(in srgb, var(--agent) 20%, transparent) 40%, transparent 70%);
+}
+.pad::before, .pad::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.pad::before {
+  inset: 9px 12%; border: 1px solid color-mix(in srgb, var(--agent) 80%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--agent) 50%, transparent), inset 0 0 12px color-mix(in srgb, var(--agent) 35%, transparent);
+}
+.pad::after { inset: -2px -2%; border: 1px solid color-mix(in srgb, var(--agent) 38%, transparent); animation: holo 4s ease-in-out infinite; }
+@keyframes holo { 0%, 100% { opacity: 0.35; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.03); } }
+.persona-body { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding-bottom: 18px; min-width: 0; position: relative; }
+.who { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 10px; }
+.who h2 {
+  margin: 0; font: 700 clamp(26px, 2.7vw, 40px)/1.05 var(--f-display); letter-spacing: 0.05em; text-transform: uppercase; text-wrap: balance;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--agent) 40%, transparent);
+}
+.who .mono { color: var(--agent); display: inline-flex; align-items: center; gap: 10px; letter-spacing: 0.14em; }
+.who .mono::before { content: ""; width: 22px; height: 1px; background: var(--agent); }
+.bubble {
+  position: relative; padding: 16px 18px; border-radius: 16px; background: var(--glass-strong);
+  border: 1px solid color-mix(in srgb, var(--agent) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgba(237,235,230,0.07), 0 0 28px color-mix(in srgb, var(--agent) 12%, transparent);
+}
+.bubble::before { content: ""; position: absolute; left: -7px; top: 26px; width: 12px; height: 12px; transform: rotate(45deg); background: var(--black); border-left: 1px solid color-mix(in srgb, var(--agent) 45%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--agent) 45%, transparent); }
+.bubble .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(226,194,127,0.1); }
+.bubble p { margin: 0; font-size: 15px; line-height: 1.55; max-width: 62ch; }
+.bubble .typing::after { content: "▍"; color: var(--agent); animation: blink 0.9s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.status-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--edge); background: rgba(7,8,13,0.55); font: 500 11px/1.2 var(--f-mono); }
+.pill.ok { --c: var(--green); }
+.pill.warn { --c: var(--champagne); }
+.pill.bad { --c: var(--rust); }
+.pill.ok, .pill.warn, .pill.bad { color: var(--c); border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.metric {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 12px 14px 13px; border-radius: 14px; min-width: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--agent) 70%, transparent), transparent 70%) top left / 100% 1px no-repeat, var(--glass);
+  border: 1px solid var(--edge);
+}
+.metric .mono { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.metric .v { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; font: 600 22px/1 var(--f-display); letter-spacing: 0.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+.metric .v small { font: 400 11px/1 var(--f-mono); letter-spacing: 0.02em; color: var(--muted); }
+.composer:focus-within { border-color: color-mix(in srgb, var(--agent) 55%, transparent); }
+.composer button:hover { filter: brightness(1.1); }
+
+.composer { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 999px; }
+.composer label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.composer input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--text); font: 400 14px var(--f-body); padding: 10px 6px 10px 14px; }
+.composer input::placeholder { color: var(--muted); }
+.composer button { flex: none; height: 40px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--agent); color: var(--obsidian); font: 600 11px/1 var(--f-display); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+
+/* Feed */
+.feed { grid-area: feed; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; max-height: calc(100vh - 110px); }
+.feed-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.feed-head { padding-bottom: 12px; border-bottom: 1px solid rgba(226,194,127,0.1); }
+.feed-head .label { margin-right: auto; }
+.feed ol { list-style: none; margin: 0; padding: 0 2px 0 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--graphite) transparent; }
+.note {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 10px 12px 11px 10px; border-radius: 14px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 45%), rgba(7,8,13,0.5);
+  border: 1px solid rgba(226,194,127,0.12); border-left: 2px solid var(--c);
+}
+.note .top-line { align-items: baseline; }
+.note .top-line .mono { white-space: nowrap; }
+.note.fresh { animation: slide 0.4s ease-out; }
+@keyframes slide { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.note .avatar { width: 30px; height: 30px; }
+.note p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.45; }
+.note .top-line { display: flex; justify-content: space-between; gap: 6px; }
+.note .agent-name { font: 600 10px/1.2 var(--f-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--c); }
+.sim { --c: var(--magenta); }
+.toggle { background: transparent; border: 1px solid var(--edge); color: var(--muted); border-radius: 999px; padding: 5px 10px; font: 500 10px var(--f-mono); cursor: pointer; }
+
+@media (max-width: 1100px) {
+  .app { grid-template-columns: 230px minmax(0, 1fr); grid-template-areas: "top top" "rail stage" "feed feed"; }
+  .feed { max-height: 420px; }
+}
+@media (max-width: 760px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "rail" "stage" "feed"; }
+  .top { border-radius: 20px; }
+  .tabs { margin-left: 0; }
+  .crew { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .crew button { grid-template-columns: 40px; justify-items: center; width: 64px; }
+  .crew .name { font-size: 10px; text-align: center; white-space: nowrap; }
+  .crew .role, .crew .count, .legend { display: none; }
+  .persona { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 0; }
+  .persona { gap: 12px; }
+  .figure img { height: min(300px, 44vh); }
+  .pad { width: min(80%, 240px); height: 46px; margin-top: -30px; }
+  .persona-body { justify-content: flex-start; }
+  .bubble::before { left: 28px; top: -7px; transform: rotate(135deg); }
+  .metrics { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="sky" aria-hidden="true"></div>
+<div class="app">
+  <header class="top glass">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="9.5" stroke="#E2C27F" stroke-width="1.5"/><circle cx="11" cy="11" r="3.5" fill="#00D9F5"/></svg>
+      <h1>JARVIS NEURAL CORE</h1>
+      <span class="bsc">bsc</span>
+    </div>
+    <span class="chip"><span class="dot" style="--c: var(--cyan)"></span><span class="mono">Active brain</span><b>CLAUDE</b></span>
+    <nav class="tabs" role="tablist" aria-label="Workspace modules" id="tabs"></nav>
+  </header>
+
+  <aside class="rail glass" aria-label="Village crew">
+    <div class="rail-head"><span class="label">Village Crew</span><span class="mono" id="crewCount"></span></div>
+    <ul class="crew" id="crew"></ul>
+    <div class="legend" aria-label="Status colors">
+      <span><span class="dot" style="--c: var(--green)"></span>Online</span>
+      <span><span class="dot" style="--c: var(--cyan)"></span>Working</span>
+      <span><span class="dot" style="--c: var(--magenta)"></span>Meeting</span>
+      <span><span class="dot" style="--c: var(--champagne)"></span>Idle</span>
+      <span><span class="dot" style="--c: var(--rust)"></span>Blocked</span>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <section class="persona" aria-live="polite">
+      <div class="figure" id="figure"></div>
+      <div class="persona-body">
+        <div class="who">
+          <h2 id="agentName"></h2>
+          <span class="mono" id="agentRole"></span>
+        </div>
+        <div class="bubble">
+          <div class="meta"><span class="mono" id="bubbleSource"></span><span class="mono" id="bubbleTime"></span></div>
+          <p id="bubbleText"></p>
+        </div>
+        <div class="status-row" id="statusRow"></div>
+        <div class="metrics" id="metrics"></div>
+      </div>
+    </section>
+    <form class="composer glass" id="composer">
+      <label for="ask">Message the active agent</label>
+      <input id="ask" autocomplete="off" placeholder="Ask the agent on duty…">
+      <button type="submit" id="sendBtn">Send</button>
+    </form>
+  </main>
+
+  <aside class="feed glass" aria-label="Agent notifications">
+    <div class="feed-head">
+      <span class="label">Telemetry</span>
+      <span class="pill sim" style="color: var(--magenta)">Demo data</span>
+      <button class="toggle" id="pauseBtn" type="button">Pause</button>
+    </div>
+    <ol id="feed"></ol>
+  </aside>
+</div>
+
+<script>
+// ---------- Agent roster (maps to assets/agents/<id>.webp, <id>@1x.webp, <id>-avatar.webp) ----------
+const AGENTS = [
+  { id: 'sammie-j',        name: 'Sammie J',        role: 'Chief of Staff',        module: 'exec',     color: '--magenta',   status: 'working' },
+  { id: 'spikedadon',      name: 'SpikeDaDon',      role: 'Creative Director',     module: 'creative', color: '--champagne', status: 'online' },
+  { id: 'claudy-b',        name: 'Claudy B',        role: 'Software Developer',    module: 'dev',      color: '--cyan',      status: 'working' },
+  { id: 'moneybagyo',      name: 'Moneybagyo',      role: 'Finance Lead',          module: 'finance',  color: '--gold',      status: 'idle' },
+  { id: 'scouty-to-hotty', name: 'Scouty To Hotty', role: 'Research & Intel',      module: 'research', color: '--purple',    status: 'meeting' },
+  { id: 'malik',           name: 'Malik',           role: 'Outreach & Inbox',      module: 'outreach', color: '--cyan',      status: 'blocked' },
+];
+const MODULES = [
+  { id: 'exec', label: 'Exec' }, { id: 'creative', label: 'Creative' }, { id: 'dev', label: 'Dev' },
+  { id: 'finance', label: 'Finance' }, { id: 'research', label: 'Research' }, { id: 'outreach', label: 'Outreach' },
+];
+const STATUS_COLOR = { online: '--green', working: '--cyan', meeting: '--magenta', idle: '--champagne', blocked: '--rust' };
+// Telemetry type -> agent that owns it
+const ROUTES = { schedule: 'sammie-j', brand: 'spikedadon', build: 'claudy-b', credits: 'moneybagyo', research: 'scouty-to-hotty', inbox: 'malik' };
+
+// ---------- Tiny store: state + subscribers ----------
+const createStore = (initial) => {
+  let state = initial;
+  const listeners = new Set();
+  return {
+    get: () => state,
+    set: (patch) => { state = { ...state, ...(typeof patch === 'function' ? patch(state) : patch) }; listeners.forEach((fn) => fn(state)); },
+    subscribe: (fn) => { listeners.add(fn); return () => listeners.delete(fn); },
+  };
+};
+
+const store = createStore({
+  activeModule: 'exec',
+  paused: false,
+  unread: {},          // agentId -> count
+  notes: [],           // newest first
+  lastByAgent: {
+    'sammie-j':        { text: 'Morning. Town Hall standup is at 09:00 and the ramen debrief is at 21:00. Two of five tasks are done.', level: 'ok', source: 'schedule' },
+    'spikedadon':      { text: 'Winter drop lookbook is in review. One image has the wrong logo lockup, so I flagged it.', level: 'warn', source: 'brand' },
+    'claudy-b':        { text: 'viewer/index.html is ready for the galaxy sprites. Waiting on the star, planet and ship PNGs.', level: 'warn', source: 'build' },
+    'moneybagyo':      { text: 'Figma AI credits are used up until Dec 1 and Higgsfield is at 0. Today\'s sprite batch moved to ChatGPT, so nothing was spent.', level: 'warn', source: 'credits' },
+    'scouty-to-hotty': { text: 'Found 12 notes across BLANDSHEEP and Media about the winter drop. Three pop-up spots shortlisted.', level: 'ok', source: 'research' },
+    'malik':           { text: 'Blocked: I need your OK before sending the pop-up outreach emails.', level: 'bad', source: 'inbox' },
+  },
+  metrics: {
+    exec:     [['Tasks done', '2', '/ 5'], ['Next meeting', '09:00', ''], ['Crew active', '5', '/ 6']],
+    creative: [['Lookbook', '2', '/ 3 pass'], ['Drop checklist', '7', '/ 10'], ['Flags', '1', '']],
+    dev:      [['Last build', 'OK', ''], ['Sprites in', '0', '/ 13'], ['Galaxy bg', '1', 'ready']],
+    finance:  [['Figma AI', '0', 'until Dec 1'], ['Higgsfield', '0', 'credits'], ['Spent today', '$0', '']],
+    research: [['Notes found', '12', ''], ['Pop-up spots', '3', ''], ['Sources', '4', '']],
+    outreach: [['Drafts', '3', ''], ['Awaiting OK', '3', ''], ['Sent', '0', '']],
+  },
+});
+
+// ---------- Simulated telemetry (demo only) ----------
+const DEMO = [
+  { type: 'build',    level: 'ok',   text: 'Build passed: HUD layout compiles with the new crew rail.', metric: ['dev', 0, 'OK'] },
+  { type: 'research', level: 'ok',   text: 'Sync done: 2 new references added to the BLANDSHEEP star.', metric: ['research', 2, '6'] },
+  { type: 'schedule', level: 'warn', text: 'Drop review with SpikeDaDon moved to 14:30.', metric: ['exec', 1, '14:30'] },
+  { type: 'credits',  level: 'warn', text: 'Reminder: Figma AI credits reset Dec 1. Plan big image batches after that.' },
+  { type: 'brand',    level: 'ok',   text: 'Lookbook image 3 re-exported with the correct bsc lockup. All three pass.', metric: ['creative', 0, '3'] },
+  { type: 'inbox',    level: 'bad',  text: 'Still waiting on your OK for 3 outreach emails.' },
+  { type: 'build',    level: 'bad',  text: 'Build failed: assets/galaxy/star-gold.png not found. Drop the sprite in and rebuild.', metric: ['dev', 0, 'FAIL'] },
+  { type: 'research', level: 'ok',   text: 'Trend scan: cyber-utility jackets up in search this week.' },
+];
+let demoIndex = 0;
+
+const route = (event) => {
+  const agentId = ROUTES[event.type];
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  store.set((s) => {
+    const agent = AGENTS.find((a) => a.id === agentId);
+    const onDuty = agent.module === s.activeModule;
+    const metrics = { ...s.metrics };
+    if (event.metric) {
+      const [mod, i, val] = event.metric;
+      metrics[mod] = metrics[mod].map((m, idx) => (idx === i ? [m[0], val, m[2]] : m));
+    }
+    return {
+      notes: [{ id: Date.now(), agentId, ...event, time }, ...s.notes].slice(0, 30),
+      lastByAgent: { ...s.lastByAgent, [agentId]: { text: event.text, level: event.level, source: event.type, time } },
+      unread: onDuty ? s.unread : { ...s.unread, [agentId]: (s.unread[agentId] || 0) + 1 },
+      metrics,
+    };
+  });
+  pulse(agentId);
+};
+
+setInterval(() => {
+  if (store.get().paused) return;
+  route(DEMO[demoIndex % DEMO.length]);
+  demoIndex += 1;
+}, 6000);
+
+// ---------- Helpers ----------
+const el = (tag, props = {}, ...kids) => {
+  const node = document.createElement(tag);
+  Object.entries(props).forEach(([k, v]) => {
+    if (k === 'style') Object.entries(v).forEach(([p, val]) => node.style.setProperty(p, val));
+    else if (k.startsWith('data-') || k.startsWith('aria-') || k === 'role') node.setAttribute(k, v);
+    else node[k] = v;
+  });
+  kids.flat().forEach((kid) => kid != null && node.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid));
+  return node;
+};
+const agentById = (id) => AGENTS.find((a) => a.id === id);
+const agentForModule = (mod) => AGENTS.find((a) => a.module === mod);
+const initials = (name) => name.split(' ').map((w) => w[0]).join('').slice(0, 2);
+
+// Image with 1x/2x density fallback, then initials if the file is missing
+const avatar = (agent) => {
+  const box = el('span', { className: 'avatar', style: { '--c': `var(${agent.color})` } });
+  const img = el('img', { src: `assets/agents/${agent.id}-avatar.webp`, alt: '', loading: 'lazy' });
+  img.addEventListener('error', () => { box.replaceChildren(el('span', { className: 'initials' }, initials(agent.name))); });
+  box.appendChild(img);
+  return box;
+};
+
+// ---------- Renderers ----------
+const renderTabs = (s) => {
+  const tabs = document.getElementById('tabs');
+  tabs.replaceChildren(...MODULES.map((m) => {
+    const agent = agentForModule(m.id);
+    const count = s.unread[agent.id] || 0;
+    const btn = el('button', { type: 'button', className: 'tab', role: 'tab', 'aria-selected': String(s.activeModule === m.id), style: { '--c': `var(${agent.color})` } },
+      m.label, count ? el('span', { className: 'badge' }, String(count)) : null);
+    btn.addEventListener('click', () => setModule(m.id));
+    return btn;
+  }));
+};
+
+const renderCrew = (s) => {
+  const list = document.getElementById('crew');
+  list.replaceChildren(...AGENTS.map((agent) => {
+    const count = s.unread[agent.id] || 0;
+    const btn = el('button', { type: 'button', 'aria-current': String(agent.module === s.activeModule), style: { '--c': `var(${agent.color})` } },
+      avatar(agent),
+      el('span', {}, el('span', { className: 'name' }, agent.name), el('span', { className: 'role' }, `${agent.role} · ${agent.status}`)),
+      count ? el('span', { className: 'count' }, `+${count}`) : el('span', { className: 'dot', style: { '--c': `var(${STATUS_COLOR[agent.status]})` } }));
+    btn.addEventListener('click', () => setModule(agent.module));
+    return el('li', { 'data-agent': agent.id }, btn);
+  }));
+  const active = AGENTS.filter((a) => a.status !== 'blocked').length;
+  document.getElementById('crewCount').textContent = `${active} / ${AGENTS.length} active`;
+};
+
+let shownAgent = null;
+const renderPersona = (s) => {
+  const agent = agentForModule(s.activeModule);
+  const last = s.lastByAgent[agent.id];
+  document.documentElement.style.setProperty('--agent', `var(${agent.color})`);
+  document.getElementById('agentName').textContent = agent.name;
+  document.getElementById('agentRole').textContent = `${agent.role} · ${s.activeModule} module`;
+  document.getElementById('bubbleSource').textContent = `${last.source} feed`;
+  document.getElementById('bubbleTime').textContent = last.time || 'today';
+  document.getElementById('bubbleText').textContent = last.text;
+
+  if (shownAgent !== agent.id) {
+    const fig = document.getElementById('figure');
+    const img = el('img', {
+      src: `assets/agents/${agent.id}.webp`,
+      srcset: `assets/agents/${agent.id}@1x.webp 1x, assets/agents/${agent.id}.webp 2x`,
+      alt: `${agent.name}, ${agent.role}`,
+    });
+    img.addEventListener('error', () => { fig.replaceChildren(el('div', { className: 'fallback' }, initials(agent.name)), el('div', { className: 'pad' })); });
+    fig.replaceChildren(img, el('div', { className: 'pad' }));
+    fig.classList.remove('swap'); void fig.offsetWidth; fig.classList.add('swap');
+    shownAgent = agent.id;
+  }
+
+  const levelText = { ok: 'All clear', warn: 'Needs a look', bad: 'Needs you' }[last.level];
+  document.getElementById('statusRow').replaceChildren(
+    el('span', { className: `pill ${last.level}` }, el('span', { className: 'dot' }), levelText),
+    el('span', { className: 'pill' }, el('span', { className: 'dot', style: { '--c': `var(${STATUS_COLOR[agent.status]})` } }), agent.status),
+    el('span', { className: 'pill' }, `${s.notes.filter((n) => n.agentId === agent.id).length} updates this session`),
+  );
+  document.getElementById('metrics').replaceChildren(...s.metrics[s.activeModule].map(([k, v, unit]) =>
+    el('div', { className: 'metric' }, el('span', { className: 'mono' }, k), el('span', { className: 'v' }, v, ' ', el('small', {}, unit)))));
+};
+
+let lastTopNote = null;
+const renderFeed = (s) => {
+  const feed = document.getElementById('feed');
+  feed.replaceChildren(...s.notes.map((n) => {
+    const agent = agentById(n.agentId);
+    const levelColor = { ok: '--green', warn: '--champagne', bad: '--rust' }[n.level];
+    return el('li', { className: `note${n.id === s.notes[0].id && n.id !== lastTopNote ? ' fresh' : ''}`, style: { '--c': `var(${levelColor})` } },
+      avatar(agent),
+      el('div', {},
+        el('div', { className: 'top-line' }, el('span', { className: 'agent-name', style: { '--c': `var(${agent.color})` } }, agent.name), el('span', { className: 'mono' }, n.time)),
+        el('p', {}, n.text)));
+  }));
+  if (!s.notes.length) feed.appendChild(el('li', { className: 'mono' }, 'Agent updates land here as telemetry arrives.'));
+  lastTopNote = s.notes[0]?.id ?? null;
+  document.getElementById('pauseBtn').textContent = s.paused ? 'Resume' : 'Pause';
+};
+
+const pulse = (agentId) => {
+  const li = document.querySelector(`[data-agent="${agentId}"]`);
+  if (!li) return;
+  li.classList.remove('pulse'); void li.offsetWidth; li.classList.add('pulse');
+};
+
+const setModule = (mod) => {
+  const agent = agentForModule(mod);
+  store.set((s) => ({ activeModule: mod, unread: { ...s.unread, [agent.id]: 0 } }));
+};
+
+// ---------- Wire up ----------
+store.subscribe((s) => { renderTabs(s); renderCrew(s); renderPersona(s); renderFeed(s); });
+
+document.getElementById('pauseBtn').addEventListener('click', () => store.set((s) => ({ paused: !s.paused })));
+
+document.getElementById('composer').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = document.getElementById('ask');
+  const text = input.value.trim();
+  if (!text) return;
+  const agent = agentForModule(store.get().activeModule);
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  store.set((s) => ({
+    lastByAgent: { ...s.lastByAgent, [agent.id]: { text: `Got it: "${text}". Added to my queue.`, level: 'ok', source: 'you', time } },
+  }));
+  input.value = '';
+});
+
+store.set({}); // first render
+</script>
+
+</body></html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- spike-os app icon. Everything important sits in the middle 60%,
+       so it still looks right when the computer crops it into a circle. -->
+  <rect width="512" height="512" fill="#0b1120"/>
+  <circle cx="256" cy="256" r="118" fill="none" stroke="#26324a" stroke-width="22"/>
+  <path d="M256 138 A118 118 0 0 1 374 256" fill="none" stroke="#38bdf8" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="46" fill="#38bdf8"/>
+  <circle cx="374" cy="256" r="20" fill="#e8edf5"/>
+</svg>
