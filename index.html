@@ -87,7 +87,7 @@ a{color:inherit}
 .door{text-decoration:none;width:clamp(56px,13vw,96px);aspect-ratio:3/5;border-radius:999px 999px 10px 10px;display:grid;place-items:end center;padding-bottom:10px;font-size:11px;font-weight:700;color:#fff;background:#8a93c4;opacity:.45}
 .door.on{opacity:1;background:linear-gradient(#ffd3a8,var(--tan) 55%,#ff2f7d);box-shadow:0 0 0 3px #fff,0 0 18px 4px #ff6a3d55;animation:glow 2.6s ease-in-out infinite}
 @keyframes glow{0%,100%{box-shadow:0 0 0 3px #fff,0 0 18px 4px #ff6a3d55;filter:brightness(.95)}50%{box-shadow:0 0 0 3px #fff,0 0 90px 30px #ff6a3dcc;filter:brightness(1.15)}}
-.hint{margin-top:26px;font-weight:700;color:var(--cob);animation:bob 1.6s ease-in-out infinite}
+.door.canvas-door{opacity:1;background:linear-gradient(160deg,#eaffce,#a7d977 52%,#506e41);color:#172a10;box-shadow:0 0 0 3px #fff,0 0 28px #a7d97788}.door.canvas-door:hover,.door.canvas-door:focus-visible{box-shadow:0 0 0 3px #fff,0 0 44px #a7d977cc}.hint{margin-top:26px;font-weight:700;color:var(--cob);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{translate:0 6px}}
 </style>
 <header class="hero" id="top">
@@ -95,7 +95,7 @@ a{color:inherit}
     <h1>Kirumira</h1>
     <p>Web developer. I build custom websites for small businesses that pull people in and turn them into customers.</p>
     <nav class="doors" aria-label="Worlds">
-      <a class="door on" href="#world-web">Websites</a><a class="door on" href="#games">Games</a><a class="door on" href="#tools">Tools</a><a class="door on" href="#apps">Apps</a><a class="door on" href="#finance">Finance</a>
+      <a class="door on" href="#world-web">Websites</a><a class="door on" href="#games">Games</a><a class="door on" href="#tools">Tools</a><a class="door on" href="#apps">Apps</a><a class="door on" href="#finance">Finance</a><a class="door canvas-door" href="/canvas/" aria-label="Enter Canvas Landing Studio">Canvas</a>
     </nav>
     <p class="hint">Scroll to step through the door ↓</p>
   </div>
@@ -236,7 +236,7 @@ a{color:inherit}
 <section class="gw" id="games" aria-labelledby="gwT">
   <div class="gw-sun" aria-hidden="true"></div>
   <div class="gw-cloud" style="left:6%;top:18vh" aria-hidden="true"></div><div class="gw-cloud" style="left:72%;top:55vh" aria-hidden="true"></div><div class="gw-cloud" style="left:12%;top:140vh" aria-hidden="true"></div><div class="gw-cloud" style="left:78%;top:200vh" aria-hidden="true"></div>
-  <header class="gw-intro"><small>Door 2 of 5</small><h2 id="gwT">Games</h2><p>Every island is a game I built from scratch. Keep scrolling to pick a level.</p></header>
+  <header class="gw-intro"><small>Door 2 of 6</small><h2 id="gwT">Games</h2><p>Every island is a game I built from scratch. Keep scrolling to pick a level.</p></header>
   <p class="gw-note">More screenshots coming as each game gets its own.</p>
   <div class="gw-levels" id="gwLevels"></div>
 </section>
@@ -293,20 +293,31 @@ a{color:inherit}
 .fine2{text-align:center;font-size:12px;color:#0b3a49;margin:18px auto 0;max-width:46ch;padding:0 20px}
 </style>
 <section class="wx" id="tools" data-w="tools" aria-labelledby="toolsT">
-  <header class="wx-in"><small>Door 3 of 5</small><h2 id="toolsT">Tools</h2><p>The workshop. Things I built to run my own businesses faster. Swipe along the bench.</p></header>
+  <header class="wx-in"><small>Door 3 of 6</small><h2 id="toolsT">Tools</h2><p>The workshop. Things I built to run my own businesses faster. Swipe along the bench.</p></header>
   <div class="bench" id="bench"></div><div class="benchline" aria-hidden="true"></div>
   <div class="navb"><button type="button" id="bPrev" aria-label="Previous tool">←</button><button type="button" id="bNext" aria-label="Next tool">→</button></div>
 </section>
 <section class="wx" id="apps" data-w="apps" aria-labelledby="appsT">
-  <header class="wx-in"><small>Door 4 of 5</small><h2 id="appsT">Apps</h2><p>Every app starts the same way: read the one-star reviews, find the real problem, build the fix.</p></header>
+  <header class="wx-in"><small>Door 4 of 6</small><h2 id="appsT">Apps</h2><p>Every app starts the same way: read the one-star reviews, find the real problem, build the fix.</p></header>
   <div class="phone"><div class="scr"><div class="clock" id="pclock">9:41</div><div class="grid4" id="appgrid"></div><div class="sheet" id="sheet" aria-live="polite"></div></div></div>
 </section>
 <section class="wx" id="finance" data-w="finance" aria-labelledby="finT">
   <div class="beam" aria-hidden="true"></div>
-  <header class="wx-in" style="position:relative"><small>Door 5 of 5</small><h2 id="finT">Finance</h2><p>The lighthouse. Tools that help a business see its money clearly.</p></header>
+  <header class="wx-in" style="position:relative"><small>Door 5 of 6</small><h2 id="finT">Finance</h2><p>The lighthouse. Tools that help a business see its money clearly.</p></header>
   <div class="ledger" id="ledger"></div>
   <p class="fine2">These are software tools, not financial advice.</p>
 </section>
+<style>
+.canvas-room{padding:clamp(45px,8vw,110px) max(5vw,18px);background:#101519;color:#eef4e9}
+.canvas-room-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px)}
+.canvas-room small{color:#d0f99c;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.canvas-room h2{font:clamp(32px,6vw,64px) 'Archivo Black',sans-serif;line-height:1.03;margin:15px 0;color:#eef4e9}
+.canvas-room p{color:#c5cec0;font-size:18px;max-width:42ch}
+.canvas-room .canvas-enter{display:inline-flex;min-height:48px;align-items:center;padding:12px 22px;background:#d0f99c;color:#142012;border-radius:999px;text-decoration:none;font-weight:800;margin-top:15px}
+.canvas-room img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px;box-shadow:0 16px 55px #0005}
+@media(max-width:700px){.canvas-room-inner{grid-template-columns:1fr}}
+</style>
+<section class="canvas-room" id="canvas-room" aria-labelledby="canvas-title"><div class="canvas-room-inner"><div><small>Door 6 of 6 · Canvas</small><h2 id="canvas-title">Create your landing page.</h2><p>Bring one photograph and a business idea. Explore your own responsive website concept before we build it together.</p><a href="/canvas/" class="canvas-enter">Enter Canvas Studio</a></div><a href="/canvas/" aria-label="Enter Canvas Studio"><img src="/canvas/sample.jpg" alt="Sunlight through a sculptural architectural arch, a sample image for Canvas Studio" loading="lazy"></a></div></section>
 <section class="band" id="work">
   <div class="wrap">
     <h2>The work</h2>

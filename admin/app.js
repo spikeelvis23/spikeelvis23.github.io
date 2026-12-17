@@ -81,6 +81,10 @@ function confirmBox(text, onYes) {
 
 /* ---------- pages (all built from data) ---------- */
 const pages = {
+  canvas() {
+    return `${header('Kirumira', 'Canvas Studio')}<div class="card panel"><h3>Landing page generator</h3><p class="muted">Open the same photo-to-landing-page room that visitors see on Kirumira.com. Build concepts, export HTML, and review customer design requests. Confirm permission before saving contact details in the sales pipeline.</p><div class="actions"><a class="btn" href="/canvas/" target="_blank" rel="noopener">Open Canvas Studio</a><button class="ghost" data-go="buyers">Sales pipeline</button></div></div><iframe src="/canvas/" title="Kirumira Canvas Studio" referrerpolicy="no-referrer" style="display:block;width:100%;height:760px;border:1px solid var(--line);border-radius:14px;margin-top:16px;background:#0b0d10" loading="lazy"></iframe>`;
+  },
+
   dashboard() {
     const leads = S.leads, openTasks = S.tasks.filter((t) => t.status !== 'done');
     const pending = S.drafts.filter((d) => d.status === 'pending');
@@ -362,7 +366,7 @@ document.addEventListener('change', async (e) => {
 document.addEventListener('input', (e) => {
   if (e.target.id !== 'command') return;
   const q = e.target.value.trim().toLowerCase(), box = $('#cmdResults');
-  const pagesList = [['tasks', 'Tasks'], ['approvals', 'Approval Center'], ['buyers', 'Find the Buyers'], ['projects', 'All projects'], ['connectors', 'Connectors'], ['revenue', 'Revenue'], ['settings', 'Settings']];
+  const pagesList = [['canvas', 'Canvas Studio'], ['tasks', 'Tasks'], ['approvals', 'Approval Center'], ['buyers', 'Find the Buyers'], ['projects', 'All projects'], ['connectors', 'Connectors'], ['revenue', 'Revenue'], ['settings', 'Settings']];
   const hits = [...pagesList.filter(([, l]) => l.toLowerCase().includes(q)).map(([p, l]) => [p, null, `Open ${l}`]), ...S.projects.filter((p) => p.name.toLowerCase().includes(q)).map((p) => ['project', p.id, `Project · ${p.name}`]), ...S.leads.filter((l) => l.name.toLowerCase().includes(q)).map((l) => ['lead', l.id, `Lead · ${l.name}`])].slice(0, 8);
   box.innerHTML = hits.length ? hits.map(([p, id, label]) => `<button data-go="${p}"${id ? ` data-id="${esc(id)}"` : ''}>${esc(label)}</button>`).join('') : '<div class="empty">No matches</div>';
   box.classList.toggle('show', !!q);
