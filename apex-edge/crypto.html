@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head>
+<script src="demo-api.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex Edge · Crypto hub</title>
+<meta name="description" content="Live crypto movers, a read only wallet check, a DCA simulator and crypto referral deals from Apex Edge.">
+<meta property="og:title" content="Apex Edge · Crypto hub"><meta property="og:description" content="Live crypto movers, a read only wallet check and a DCA simulator."><meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000'/%3E%3Cpath d='M12 3L4 19h4.4l3.6-7.6 3.6 7.6H20L12 3z' fill='%2300c853'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="apex.css">
+<style>.coin{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px}.coin .r{text-align:right}.wrap.c{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}@media(max-width:940px){.wrap.c{grid-template-columns:minmax(0,1fr)}}</style>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3 20h5l4-8.5L16 20h5L12 2z" fill="var(--dk)"/></svg><span>Apex Edge</span>
+    <nav class="nav-links" aria-label="Main"><a class="nlink" href="index.html">Markets</a><a class="nlink" aria-current="page" href="crypto.html">Crypto hub</a><a class="nlink" href="research.html">Research</a></nav></div>
+  <div class="nav-right"><span id="u-lbl" class="mut"></span></div>
+</header>
+<main class="wrap c" id="main">
+  <div>
+    <section class="panel" aria-labelledby="mv-h"><div class="panel-h"><h1 class="panel-t up" id="mv-h">Live crypto movers</h1><button type="button" class="btn sm" id="reload">Refresh</button></div>
+      <div id="coins" aria-live="polite"><div class="skel"><i></i><i></i></div><div class="skel"><i></i><i></i></div><div class="skel"><i></i><i></i></div></div></section>
+    <section class="panel" aria-labelledby="dca-h"><h2 class="panel-t gd" id="dca-h">DCA simulator</h2>
+      <div class="row3" style="margin-top:8px;"><div><label for="dw">Weekly $</label><input id="dw" type="number" value="50"></div><div><label for="dm">Months</label><input id="dm" type="number" value="12"></div><div><label for="dg">Est. yearly %</label><input id="dg" type="number" value="25"></div></div>
+      <div id="do" class="num" style="font-weight:600;"></div><p class="mut" style="margin-top:4px;">A simple simulation, not a forecast.</p></section>
+  </div>
+  <div>
+    <section class="panel" aria-labelledby="w-h"><h2 class="panel-t up" id="w-h">Read only wallet check</h2>
+      <p class="mut" style="margin:4px 0 12px;">Public address or CSV/JSON export only. <b>Never enter a seed phrase or private key.</b></p>
+      <div class="stack" style="margin-bottom:8px;"><button type="button" class="btn dk" id="mm">Connect MetaMask</button><label class="btn gold" style="margin:0;color:#000;">Upload CSV or JSON<input type="file" accept=".csv,.json" class="hidden" id="wf"></label></div>
+      <label for="wa">Public address</label>
+      <div class="stack" style="flex-wrap:nowrap;"><input id="wa" placeholder="ETH (0x…) or Solana address" style="margin:0;"><button type="button" class="btn" id="chk">Check</button></div>
+      <div id="wo" class="out" style="margin-top:8px;" aria-live="polite">No wallet checked yet.</div></section>
+    <section class="panel" aria-labelledby="ai-h"><h2 class="panel-t gd" id="ai-h">AI crypto quant <span class="mut">Pro</span></h2>
+      <label for="cp">Question</label><input id="cp" placeholder="Which setup or staking plan fits me?"><button type="button" class="btn gold block" style="margin-bottom:8px;" id="ask">Analyze this</button><div id="ca" class="out" aria-live="polite">Ask a question to get an analysis.</div></section>
+    <section class="panel" aria-labelledby="ref-h"><h2 class="panel-t up" id="ref-h">Crypto referral deals</h2><div id="refs" style="margin-top:8px;"><p class="mut">Loading deals…</p></div></section>
+  </div>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<footer class="foot"><span>Apex Edge · Educational analytics only. Not financial advice.</span><nav aria-label="Footer"><a href="index.html">Markets</a><a href="privacy.html">Privacy</a><a href="mailto:apexedgeapp@gmail.com">Support</a></nav></footer>
+<script>
+const tok=localStorage.getItem('apex_tok')||'', $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=(u,b)=>fetch(u,{method:b?'POST':'GET',headers:{'Content-Type':'application/json','X-Token':tok},body:b?JSON.stringify(b):undefined}).then(r=>r.json()).catch(()=>({ok:false,error:"Couldn't reach Apex Edge. Check your connection and try again."}));
+function toast(msg,kind=''){const t=document.createElement('div');t.className='toast '+kind;t.textContent=msg;$('toasts').appendChild(t);setTimeout(()=>t.remove(),5000);}
+let wt='',coins=[],refs=[];
+const dca=()=>{const inv=(+$('dw').value||0)*(+$('dm').value||0)*4.33;$('do').textContent=`Invested: $${inv.toFixed(0)} → Est. value: $${(inv*(1+(+$('dg').value||0)/180)).toFixed(0)}`;};
+async function loadCoins(){const d=await api('/api/crypto/coins');coins=d.coins||[];$('coins').innerHTML=coins.map((c,i)=>{const ch=Number(c.chg24||0);return `<div class="coin"><div><b>${esc(c.name)} (${esc(c.symbol)})</b><div class="mut gd">${esc(c.signal)}</div></div><div class="r num"><b>$${Number(c.price).toLocaleString()}</b><div class="${ch>=0?'up':'dn'}" style="font-size:12px;">${ch>=0?'+':''}${esc(c.chg24)}%</div></div><button type="button" class="btn sm" data-coin="${i}">Analyze</button></div>`;}).join('')||`<div class="empty"><b>No prices right now</b>${esc(d.error||'The price feed may be slow.')}<div style="margin-top:12px;"><button type="button" class="btn sm" id="reload2">Try again</button></div></div>`;}
+async function mm(){if(!window.ethereum)return toast('No browser wallet found. Paste a public address or upload a CSV instead.','err');try{const a=await window.ethereum.request({method:'eth_requestAccounts'});if(a[0]){$('wa').value=a[0];chkW();}}catch(e){toast('MetaMask connection was cancelled.','err');}}
+async function chkW(){if(!$('wa').value.trim()){$('wo').textContent='Paste a public address first.';return;}const r=await api('/api/crypto/wallet-check',{address:$('wa').value.trim()});if(!r.ok){$('wo').textContent=r.error;return;}wt=`${r.chain} ${r.address}: `+r.holdings.map(h=>`${h.amount} ${h.asset} ($${h.usd})`).join(', ');$('wo').textContent=wt;if(tok)api('/api/crypto/wallet-save',{wallets:[r]});}
+function upF(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const t=String(r.result||'');if(/seed|mnemonic|private.?key/i.test(t)){i.value='';return toast('That file looks like it has a seed phrase or private key, so it was not loaded. Never upload those.','err');}wt=`File ${f.name}:\n`+t.slice(0,500);$('wo').textContent=wt;};r.readAsText(f);}
+async function ask(){if(!tok){$('ca').textContent='Sign in on the Markets page first, then come back.';return;}$('ca').textContent='Analyzing…';const r=await api('/api/crypto/analyze',{prompt:$('cp').value||'Best crypto play now',wallet:wt});$('ca').textContent=r.analysis||r.error;}
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;const d=el.dataset;
+  if(d.coin!==undefined){const c=coins[+d.coin];if(c){$('cp').value=`Analyze ${c.name} (${c.symbol}) at $${c.price}`;ask();}return;}
+  if(d.ref!==undefined){const a=refs[+d.ref];if(a){api('/api/affiliates/click',{id:a.id});window.open(a._url,'_blank','noopener');}return;}
+  if(el.id==='reload'||el.id==='reload2')return loadCoins();if(el.id==='mm')return mm();if(el.id==='chk')return chkW();if(el.id==='ask')return ask();});
+$('wf').addEventListener('change',e=>upF(e.target));['dw','dm','dg'].forEach(id=>$(id).addEventListener('input',dca));
+(async()=>{dca();loadCoins();const pc=await api('/api/public-config');refs=(pc.affiliates||[]).filter(a=>/coin|kraken|ledger|poly/i.test(a.name+a.id)).map(a=>{try{const u=new URL(a.base_url);if(!u.protocol.startsWith('http'))return null;if(a.ref_code)u.searchParams.set(a.ref_param||'ref',a.ref_code);return {...a,_url:u.toString()};}catch(e){return null;}}).filter(Boolean);$('refs').innerHTML=refs.map((a,i)=>`<div class="coin" style="grid-template-columns:minmax(0,1fr) auto;"><div><b>${esc(a.name)}</b><div class="mut">${esc(a.promo||'')}</div></div><button type="button" class="btn gold sm" data-ref="${i}">Claim deal ↗</button></div>`).join('')||'<p class="mut">No crypto deals right now.</p>';const me=await api('/api/me');$('u-lbl').textContent=me.user?`${me.user.email} (${String(me.user.plan).toUpperCase()})`:'Guest';})();
+</script></body></html>

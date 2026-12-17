@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head>
+<script src="demo-api.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex Edge · Daily research</title>
+<meta name="description" content="Daily multi-agent research on crypto and stocks: analysts, a bull and bear debate, a risk team and a final rating, from Apex Edge.">
+<meta property="og:title" content="Apex Edge · Daily research"><meta property="og:description" content="Daily multi-agent research on crypto and stocks with a final Buy to Sell rating."><meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000'/%3E%3Cpath d='M12 3L4 19h4.4l3.6-7.6 3.6 7.6H20L12 3z' fill='%2300c853'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="apex.css">
+<style>
+.wrap.r{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}@media(max-width:940px){.wrap.r{grid-template-columns:minmax(0,1fr)}}
+.rcard{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:8px;color:var(--txt);cursor:pointer;font:inherit;display:block}
+.rcard:hover{border-color:var(--mut)}.rcard[aria-current=true]{border-color:var(--dk)}
+.rcard .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.rcard p{margin:0;font-size:13px;line-height:20px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rate{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:16px;font-weight:600;padding:4px 8px;border-radius:6px;border:1px solid currentColor}
+.rate.buy{color:var(--dk)}.rate.hold{color:var(--gold)}.rate.sell{color:var(--red)}
+details.sec{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:var(--card)}
+details.sec summary{cursor:pointer;padding:12px;font-weight:600;font-size:14px;line-height:20px}
+details.sec .out{max-height:none;margin:0 12px 12px;font-size:13px;line-height:22px}
+.lede{font-size:15px;line-height:24px;margin:8px 0 12px}
+</style>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3 20h5l4-8.5L16 20h5L12 2z" fill="var(--dk)"/></svg><span>Apex Edge</span>
+    <nav class="nav-links" aria-label="Main"><a class="nlink" href="index.html">Markets</a><a class="nlink" href="crypto.html">Crypto hub</a><a class="nlink" aria-current="page" href="research.html">Research</a></nav></div>
+  <div class="nav-right"><span id="u-lbl" class="mut"></span></div>
+</header>
+<main class="wrap r" id="main">
+  <div>
+    <section class="panel" aria-labelledby="l-h"><div class="panel-h"><h1 class="panel-t up" id="l-h">Daily research</h1><span class="mut" id="upd"></span></div>
+      <p class="mut" style="margin:0 0 12px;">Each report is written by a desk of AI agents: market, sentiment, news and fundamentals analysts, a bull and a bear researcher, a trader, a three-way risk team and a portfolio manager who makes the final call.</p>
+      <div id="list" aria-live="polite"><div class="skel"><i></i><i></i></div><div class="skel"><i></i><i></i></div></div></section>
+  </div>
+  <div>
+    <section class="panel" aria-labelledby="d-h" id="detail"><h2 class="panel-t gd" id="d-h">Pick a report</h2>
+      <p class="mut" style="margin-top:8px;">Ratings and summaries are free. The full desk report, with every analyst, the debate and the risk team, is part of Pro.</p></section>
+  </div>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<footer class="foot"><span>Apex Edge · AI-generated research for education only. Not financial advice; not a recommendation to buy or sell any security.</span><nav aria-label="Footer"><a href="index.html">Markets</a><a href="privacy.html">Privacy</a><a href="mailto:apexedgeapp@gmail.com">Support</a></nav></footer>
+<script>
+const tok=localStorage.getItem('apex_tok')||'', $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=u=>fetch(u,{headers:{'X-Token':tok}}).then(r=>r.json()).catch(()=>({ok:false,error:"Couldn't reach Apex Edge. Check your connection and try again."}));
+const tone=r=>/BUY|OVERWEIGHT/.test(r)?'buy':/SELL|UNDERWEIGHT/.test(r)?'sell':'hold';
+let reps=[];
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+async function load(){const d=await api('/api/research');reps=d.reports||[];$('upd').textContent=d.updated?`Updated ${d.updated}`:'';
+  $('list').innerHTML=reps.map((r,i)=>`<button type="button" class="rcard" data-i="${i}"><div class="top"><b class="num">${esc(r.ticker)}</b><span class="rate ${tone(r.rating)}">${esc(r.rating)}</span></div><div class="mut" style="margin-bottom:4px;">${esc(r.date)}</div><p>${esc(r.summary)}</p></button>`).join('')||'<div class="empty"><b>No reports yet</b>The first daily reports are on their way.</div>';
+  const want=(location.hash.slice(1)||'').toUpperCase(),i=reps.findIndex(r=>r.ticker===want);if(i>=0)show(i);}
+async function show(i){const r=reps[i];if(!r)return;document.querySelectorAll('.rcard').forEach((c,j)=>c.setAttribute('aria-current',String(j===i)));history.replaceState(null,'','#'+r.ticker);
+  const box=$('detail');box.replaceChildren();const h=el('div','panel-h');const t=el('h2','panel-t gd',`${r.ticker} · ${r.date}`);t.id='d-h';h.append(t,el('span','rate '+tone(r.rating),r.rating));box.append(h,el('p','lede',r.summary));
+  const wait=el('p','mut','Loading the full report…');box.append(wait);const d=await api('/api/research/'+encodeURIComponent(r.ticker));wait.remove();
+  if(!d.ok){const p=el('div','empty');p.append(el('b',null,d.upgrade?'The full desk report is a Pro feature':'Report unavailable'),el('div',null,d.upgrade?(tok?'Upgrade to Pro on the Markets page to read every analyst, the bull and bear debate and the risk team.':'Sign in and go Pro on the Markets page to read the full report.'):(d.error||'Try again later.')));
+    if(d.upgrade){const a=el('a','btn gold',tok?'Go Pro':'Sign in on Markets');a.href='/';a.style.marginTop='12px';p.append(a);}box.append(p);return;}
+  for(const s of d.report.sections){const det=el('details','sec');det.append(el('summary',null,s.title),el('div','out',s.body));if(s.title==='Portfolio Manager')det.open=true;box.append(det);}
+  const m=d.report.models||{};if(m.deep_think_llm)box.append(el('p','mut',`Generated with ${m.llm_provider||''} ${m.quick_think_llm||''} / ${m.deep_think_llm}. AI output can be wrong; check facts before acting.`));}
+document.addEventListener('click',e=>{const c=e.target.closest('.rcard');if(c)show(+c.dataset.i);});
+(async()=>{load();const me=await api('/api/me');$('u-lbl').textContent=me.user?`${me.user.email} (${String(me.user.plan).toUpperCase()})`:'Guest';})();
+</script></body></html>
