@@ -589,7 +589,7 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  tools.forEach(t=>{const a=mk('article','tool');const g=mk('div','gad',t.ic);g.style.background=t.c;const st=mk('span','pill '+t.s,t.s==='ok'?'Built':'In progress');const b=mk('button','ask','Ask for a demo');b.type='button';b.style.background='#2348d1';b.addEventListener('click',hire);a.append(g,st,mk('h3','',t.n),mk('p','',t.d),b);bench.append(a)});
  const by=d=>bench.scrollBy({left:d*(bench.querySelector('.tool').offsetWidth+18),behavior:'smooth'});
  document.getElementById('bPrev').addEventListener('click',()=>by(-1));document.getElementById('bNext').addEventListener('click',()=>by(1));
- const apps=[{n:'ApexEdge',d:'My first app, in development. Built with the Make App 444 method.',ic:'AE',c:'#14182b',s:'wip'},
+ const apps=[{n:'ApexEdge',d:'An AI analyzer for betting markets and crypto. It reads the odds and price moves and shows you where the numbers look off.',ic:'AE',c:'#14182b',s:'wip'},
   {n:'Next app',d:'Coming from the one-star reviews of an app you already use. Want yours to be next?',ic:'444',c:'#ff6a3d',s:'wip'},
   {n:'Waitlist',d:'Get first access when a new app drops.',ic:'+',c:'#2348d1',s:'ok',wait:true}];
  const grid=document.getElementById('appgrid'),sheet=document.getElementById('sheet');
