@@ -293,7 +293,7 @@ a{color:inherit}
 <section class="band hire" id="hire">
   <h2>Let's build yours</h2>
   <p>Tell me about your business. You talk to the person building your site: me.</p>
-  <div class="mail"><a href="mailto:spikebusinessdev@gmail.com">spikebusinessdev@gmail.com</a><button class="copy" type="button">Copy email</button><button type="button" id="shareOpen" class="shareb">Share this site</button></div>
+  <div class="mail"><a href="mailto:blandsheepentertainment@gmail.com">blandsheepentertainment@gmail.com</a><button class="copy" type="button">Copy email</button><button type="button" id="shareOpen" class="shareb">Share this site</button></div>
 </section>
 <style>
 .shareb{background:var(--tan)!important;color:#fff}
@@ -364,8 +364,8 @@ a{color:inherit}
   <button class="x" data-close aria-label="Close">×</button>
   <h3>Hey, welcome in.</h3>
   <p>Got a business that needs a site people remember? Tell me about it and I'll send a free mockup.</p>
-  <a href="mailto:spikebusinessdev@gmail.com">Email me</a>
-  <p style="margin:10px 0 0;font-size:13px;text-align:center">spikebusinessdev@gmail.com</p>
+  <a href="mailto:blandsheepentertainment@gmail.com">Email me</a>
+  <p style="margin:10px 0 0;font-size:13px;text-align:center">blandsheepentertainment@gmail.com</p>
 </div>
 <style>
 .case{position:fixed;inset:0;z-index:39;display:grid;place-items:end center;padding:16px;background:#14182b55;opacity:0;visibility:hidden;transition:.35s}
@@ -418,7 +418,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){$('#case').classList.remove(
 /* hire me + peeking sheep */
 const fab=$('#fab');fab.addEventListener('click',()=>{$('#panel').classList.toggle('on');sfx()});
 setInterval(()=>{fab.classList.add('peek');setTimeout(()=>fab.classList.remove('peek'),1800)},7000);
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('spikebusinessdev@gmail.com');b.textContent='Copied'}catch{b.textContent='spikebusinessdev@gmail.com'}}));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('blandsheepentertainment@gmail.com');b.textContent='Copied'}catch{b.textContent='blandsheepentertainment@gmail.com'}}));
 
 /* flowing background that bends with scroll */
 const bg=$('#bg'),g=bg.getContext('2d');let vel=0,lastY=scrollY,bend=0;
@@ -527,7 +527,7 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  document.getElementById('shareOpen').addEventListener('click',()=>sh.classList.add('on'));
  sh.addEventListener('click',ev=>{if(ev.target===sh||ev.target.closest('[data-shclose]'))sh.classList.remove('on')});
  addEventListener('keydown',ev=>{if(ev.key==='Escape')sh.classList.remove('on')});}
-{const socials=[{l:'IG',n:'Instagram (23 Ventures Media)',c:'#e1306c',u:'https://www.instagram.com/23venturesmedia/'},{l:'f',n:'Facebook (23 Ventures Media)',c:'#1877f2',u:'https://www.facebook.com/23venturesmedia'},{l:'GH',n:'GitHub',c:'#24292f',u:'https://github.com/spikeelvis23'},{l:'</>',n:'Developer portfolio',c:'#ffffff',ink:'#2348d1',u:'https://spikeelvis23.github.io'},{l:'BS',n:'BlandSheep store',c:'#111114',ink:'#e8e1d5',u:'https://blandsheepapparel.myshopify.com'},{l:'TT',n:'TikTok',c:'#14182b',u:''},{l:'YT',n:'YouTube',c:'#ff0000',u:''},{l:'in',n:'LinkedIn',c:'#0a66c2',u:''},{l:'@',n:'Email Kirumira',c:'#ff6a3d',u:'mailto:spikebusinessdev@gmail.com'},{l:'↗',n:'Share this site',c:'#2348d1',share:true}];
+{const socials=[{l:'IG',n:'Instagram (23 Ventures Media)',c:'#e1306c',u:'https://www.instagram.com/23venturesmedia/'},{l:'f',n:'Facebook (23 Ventures Media)',c:'#1877f2',u:'https://www.facebook.com/23venturesmedia'},{l:'GH',n:'GitHub',c:'#24292f',u:'https://github.com/spikeelvis23'},{l:'</>',n:'Developer portfolio',c:'#ffffff',ink:'#2348d1',u:'https://spikeelvis23.github.io'},{l:'BS',n:'BlandSheep store',c:'#111114',ink:'#e8e1d5',u:'https://blandsheepapparel.myshopify.com'},{l:'TT',n:'TikTok',c:'#14182b',u:''},{l:'YT',n:'YouTube',c:'#ff0000',u:''},{l:'in',n:'LinkedIn',c:'#0a66c2',u:''},{l:'@',n:'Email Kirumira',c:'#ff6a3d',u:'mailto:blandsheepentertainment@gmail.com'},{l:'↗',n:'Share this site',c:'#2348d1',share:true}];
  const pit=document.getElementById('pit'),cv=document.getElementById('pitc'),x=cv.getContext('2d'),card=document.getElementById('pcard'),cT=document.getElementById('pcardT'),cL=document.getElementById('pcardL');
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,R=40,balls=[],run=false;const P={x:-999,y:-999,vx:0,vy:0,down:false,held:null,sx:0,sy:0,t:0,m:0};
  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=pit.clientWidth;H=pit.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);R=W<520?30:42;balls.forEach(b=>{b.r=R;b.x=Math.min(Math.max(b.x,R),W-R);b.y=Math.min(b.y,H-R)})};
@@ -536,7 +536,7 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  const open=b=>{if(b.share){card.hidden=true;document.getElementById('sh').classList.add('on');return}
   const ic=document.getElementById('pcardI'),sub=document.getElementById('pcardS');ic.textContent=b.l;ic.style.background=b.c==='#ffffff'?'#2348d1':b.c;
   const mail=b.u&&b.u.startsWith('mailto');cT.textContent=b.n;
-  sub.textContent=!b.u?'Coming soon. Catch Kirumira on Instagram for now.':mail?'spikebusinessdev@gmail.com':'Follow Kirumira for new builds and drops.';
+  sub.textContent=!b.u?'Coming soon. Catch Kirumira on Instagram for now.':mail?'blandsheepentertainment@gmail.com':'Follow Kirumira for new builds and drops.';
   cL.hidden=false;const alt=!b.u;cL.href=b.u||'https://www.instagram.com/23venturesmedia/';cL.textContent=alt?'Follow on Instagram instead':mail?'Send an email':'Follow';if(true){cL.style.background=b.c==='#ffffff'||b.c==='#111114'||b.c==='#24292f'||b.c==='#14182b'?'#2348d1':b.c}
   card.hidden=false;card.style.animation='none';card.offsetHeight;card.style.animation=''};
  document.getElementById('pcardX').addEventListener('click',()=>card.hidden=true);
