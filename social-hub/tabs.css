@@ -1,0 +1,9 @@
+/* 23VM top tabs: shared by Shorts Editor and Social Hub */
+.vmtabs{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px max(3vw,12px);background:#0a0a0a;border-bottom:1px solid #2a251e;font:600 15px Inter,system-ui,sans-serif}
+.vmtabs .mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#d4a72c;color:#0a0a0a;font:italic 800 16px "Playfair Display",Georgia,serif;margin-right:6px;text-decoration:none}
+.vmtabs a.tab{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:#b3a894;text-decoration:none;border:1.5px solid transparent}
+.vmtabs a.tab:hover{color:#f4ecdc;border-color:#2a251e}
+.vmtabs a.tab[aria-current=page]{background:#d4a72c;color:#0a0a0a}
+.vmtabs a.tab:focus-visible,.vmtabs .mark:focus-visible{outline:3px solid #f0c75e;outline-offset:2px}
+.vmtabs .home{margin-left:auto}
+@media(max-width:520px){.vmtabs a.tab{padding:0 12px;font-size:14px}.vmtabs .home{margin-left:0}}

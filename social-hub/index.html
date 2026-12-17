@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23 Social Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tabs.css">
+</head>
+<body>
+
+<nav class="vmtabs" aria-label="23VM tools"><a class="mark" href="../" aria-label="Command Center home">23</a><a class="tab" href="../media-mixer/">Shorts Editor</a><a class="tab" href="./" aria-current="page">Social Hub</a><a class="tab home" href="../command-center/">← Command Center</a></nav>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>23 Social Hub: <em>every account, one place.</em></h1>
+      <p class="muted" style="margin:10px 0 0;max-width:60ch">Tap <b>Create account</b>, sign up in the new tab, then come back and save your handle and link here. Work through the checklist on each card until it says Live.</p>
+      <div class="save" id="save" role="status"></div>
+    </div>
+    <div class="meter" aria-label="Overall progress">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="50" cy="50" r="42" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/></svg>
+      <div><b id="pct">0%</b><span class="muted" id="live">0 of 0 live</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Your handle</h2>
+    <p class="muted" style="margin:6px 0 0">Use the same name everywhere so people can find you. If one is taken on a platform, pick the next idea and type what you got on that card.</p>
+    <div class="ideas" id="ideas"></div>
+    <div class="fields" style="margin-top:14px">
+      <label class="full">Bio to paste on every profile <textarea id="bio" maxlength="150"></textarea></label>
+    </div>
+    <div class="btns" style="margin-top:10px"><button class="btn" type="button" id="copyBio">Copy bio</button><button class="btn" type="button" id="copyHandle">Copy handle</button></div>
+    <div class="tip"><b>Passwords don't go here.</b> Keep passwords in a password manager (Google Password Manager or Bitwarden, both free) and turn on two-factor login for every account.</div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid" id="cards"></div>
+    <details>
+      <summary>Add another platform (YouTube, Threads, LinkedIn…)</summary>
+      <div class="add">
+        <label>Name <input id="newName" placeholder="YouTube"></label>
+        <label>Sign-up link <input id="newUrl" placeholder="https://www.youtube.com/create_channel"></label>
+        <button class="btn solid" type="button" id="addBtn">Add</button>
+      </div>
+    </details>
+    <details>
+      <summary>Backup and restore</summary>
+      <p class="muted" style="margin:0 0 10px">Copy a backup of everything you saved, or paste one back in.</p>
+      <div class="btns"><button class="btn" type="button" id="exp">Copy backup</button></div>
+      <label style="margin-top:10px">Paste backup <textarea id="imp"></textarea></label>
+      <div class="btns" style="margin-top:10px"><button class="btn" type="button" id="impBtn">Restore</button></div>
+    </details>
+  </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* VOICE: a working control room for one founder launching his socials
+   IDEA: a record label's release board: each platform is a pressing in progress
+   PICTURE: the platform cards themselves, with live progress rings
+   COLOUR and TYPE: 23 Ventures black + gold + ivory; Playfair Display, Space Mono, Inter
+   LAYOUT: header with overall progress, handle ideas, 2-col card grid, backup */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f1e7,#0a0a0a);--bg2:light-dark(#ede4d3,#141210);--card:light-dark(#fffaf0,#16130f);
+  --ink:light-dark(#141210,#f4ecdc);--mute:light-dark(#5d544a,#b3a894);
+  --gold:light-dark(#9a7417,#d4a72c);--line:light-dark(#d9ccb3,#2a251e);--ok:light-dark(#2f7a3a,#6fcf7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h1 em{color:var(--gold)}
+h2{font-size:28px}h3{font-size:24px}
+.mono{font-family:"Space Mono",ui-monospace,monospace}
+.muted{color:var(--mute)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.meter{display:flex;align-items:center;gap:16px}
+.meter svg{width:96px;height:96px}
+.meter b{font:700 28px "Space Mono",monospace;display:block}
+.save{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.5em}
+.tip{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:18px;font-size:15px}
+.ideas{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font:700 14px "Space Mono",monospace;padding:10px 14px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.chip.on{background:var(--gold);color:#0a0a0a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;gap:14px;align-items:center}
+.logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:700 22px "Space Mono",monospace;color:#fff;flex:none}
+.top .grow{flex:1}
+.status{font:700 13px "Space Mono",monospace;padding:6px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.status.done{border-color:var(--ok);color:var(--ok)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--gold);cursor:pointer;background:transparent;color:var(--ink)}
+.btn.solid{background:var(--gold);color:#0a0a0a}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+input,textarea,select{font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{resize:vertical;min-height:64px}
+.full{grid-column:1/-1}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.checks label{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:36px;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.bar{height:6px;background:var(--bg2);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.del{margin-left:auto;font-size:14px;background:none;border:0;color:var(--mute);cursor:pointer;text-decoration:underline;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;align-items:end;margin-top:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;transition:transform .25s;z-index:9}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){header .wrap{grid-template-columns:minmax(0,1fr)}.fields,.add{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:12px max(5vw,16px) 0;color:var(--gold);text-decoration:none;font-weight:600}
+:root{color-scheme:dark}
