@@ -1,10 +1,11 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Only the owner's verified Google account can read or write anything.
     match /{document=**} {
       allow read, write: if request.auth != null
-        && request.auth.token.email == '23venturesmedia@gmail.com'
+        && request.auth.uid == "4Oy3KxOucLZXXTAmu7cZkzM6Tzl1"
+        && request.auth.token.email == "23venturesmedia@gmail.com"
         && request.auth.token.email_verified == true;
     }
   }
