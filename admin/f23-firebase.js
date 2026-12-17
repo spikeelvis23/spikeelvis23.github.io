@@ -40,7 +40,7 @@
   gbtn.onclick = async () => {
     gerr.textContent = '';
     try { keepToken(await popupThenRedirect((how) => (how === 'popup' ? auth.signInWithPopup(provider) : auth.signInWithRedirect(provider)))); }
-    catch (e) { if (e?.code !== 'auth/popup-closed-by-user') gerr.textContent = 'Sign-in did not finish. Try again.'; }
+    catch (e) { if (e?.code !== 'auth/popup-closed-by-user') gerr.textContent = 'Sign-in did not finish. Try again. (' + (e?.code || 'error') + ')'; }
   };
   auth.getRedirectResult().then(keepToken).catch(() => {});
 
