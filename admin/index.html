@@ -34,28 +34,32 @@
 .tr select{max-width:130px}
 @media(max-width:720px){.tr{grid-template-columns:1fr auto;gap:8px}.tr .hide-sm{display:none}.kv{grid-template-columns:1fr}}
 #gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg);padding:24px}#gate[hidden]{display:none}.gatebox{width:min(360px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px 26px;text-align:center;box-shadow:var(--glow)}.gatebox .brand{font-size:22px;margin-bottom:10px}.gatebox .btn{width:100%;margin-top:18px}.gatebox #gerr{margin-top:12px;font-size:13px}
+
+/* Navigation labels remain discoverable in the compact sidebar. */
+@media (min-width:721px){.nav button[data-tooltip]{position:relative}.nav button[data-tooltip]::after{content:attr(data-tooltip);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none;z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:7px;box-shadow:0 5px 18px #0003;padding:7px 10px;font-size:12px;font-weight:600;opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s}.nav button[data-tooltip]:hover::after,.nav button[data-tooltip]:focus-visible::after{opacity:1;visibility:visible}.nav button[data-tooltip]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}}
+@media (max-width:720px){.app.collapsed .nav .label{display:inline;white-space:nowrap}.app.collapsed .nav button{justify-content:flex-start}}
 </style></head><body>
 <div class="app" id="app"><aside class="side"><div class="brandrow"><div class="brand">FOUNDRY <b>23</b></div><button class="collapse" id="collapse" title="Collapse sidebar" aria-label="Collapse sidebar">‹</button></div>
 <div class="group">Company</div><nav class="nav" aria-label="Company">
-<button data-go="dashboard"><span class="ico">⌂</span><span class="label">Overview</span></button>
-<button data-go="projects"><span class="ico">◫</span><span class="label">Websites / Projects</span><span class="badge" data-badge="projects"></span></button>
-<button data-go="clients"><span class="ico">◎</span><span class="label">Clients</span><span class="badge" data-badge="clients"></span></button>
-<button data-go="canvas" aria-label="Canvas Studio"><span class="ico">◇</span><span class="label">Canvas Studio</span></button>
-<button data-go="hustle"><span class="ico">⚡</span><span class="label">Hustle Services</span></button>
-<button data-go="buyers"><span class="ico">↗</span><span class="label">Sales Pipeline</span><span class="badge" data-badge="sales"></span></button>
+<button data-go="dashboard" aria-label="Overview" data-tooltip="Overview"><span class="ico" aria-hidden="true">⌂</span><span class="label">Overview</span></button>
+<button data-go="projects" aria-label="Websites / Projects" data-tooltip="Websites / Projects"><span class="ico" aria-hidden="true">◫</span><span class="label">Websites / Projects</span><span class="badge" data-badge="projects"></span></button>
+<button data-go="clients" aria-label="Clients" data-tooltip="Clients"><span class="ico" aria-hidden="true">◎</span><span class="label">Clients</span><span class="badge" data-badge="clients"></span></button>
+<button data-go="canvas" aria-label="Canvas Studio" data-tooltip="Canvas Studio"><span class="ico" aria-hidden="true">◇</span><span class="label">Canvas Studio</span></button>
+<button data-go="hustle" aria-label="Hustle Services" data-tooltip="Hustle Services"><span class="ico" aria-hidden="true">⚡</span><span class="label">Hustle Services</span></button>
+<button data-go="buyers" aria-label="Sales Pipeline" data-tooltip="Sales Pipeline"><span class="ico" aria-hidden="true">↗</span><span class="label">Sales Pipeline</span><span class="badge" data-badge="sales"></span></button>
 </nav><div class="group">Operations</div><nav class="nav" aria-label="Operations">
-<button data-go="tasks"><span class="ico">✓</span><span class="label">Tasks</span><span class="badge" data-badge="tasks"></span></button>
-<button data-go="approvals"><span class="ico">◇</span><span class="label">Approval Center</span><span class="badge" data-badge="approvals"></span></button>
-<button data-go="workforce"><span class="ico">♟</span><span class="label">Workforce</span></button>
-<button data-go="connectors"><span class="ico">⌁</span><span class="label">Connectors</span></button>
-<button data-go="automations"><span class="ico">↻</span><span class="label">Automations</span></button>
+<button data-go="tasks" aria-label="Tasks" data-tooltip="Tasks"><span class="ico" aria-hidden="true">✓</span><span class="label">Tasks</span><span class="badge" data-badge="tasks"></span></button>
+<button data-go="approvals" aria-label="Approval Center" data-tooltip="Approval Center"><span class="ico" aria-hidden="true">◇</span><span class="label">Approval Center</span><span class="badge" data-badge="approvals"></span></button>
+<button data-go="workforce" aria-label="Workforce" data-tooltip="Workforce"><span class="ico" aria-hidden="true">♟</span><span class="label">Workforce</span></button>
+<button data-go="connectors" aria-label="Connectors" data-tooltip="Connectors"><span class="ico" aria-hidden="true">⌁</span><span class="label">Connectors</span></button>
+<button data-go="automations" aria-label="Automations" data-tooltip="Automations"><span class="ico" aria-hidden="true">↻</span><span class="label">Automations</span></button>
 </nav><div class="group">Control</div><nav class="nav" aria-label="Control">
-<button data-go="messages"><span class="ico">✉</span><span class="label">Messages</span></button>
-<button data-go="files"><span class="ico">▤</span><span class="label">Files / Deliverables</span></button>
-<button data-go="revenue"><span class="ico">$</span><span class="label">Revenue</span></button>
-<button data-go="proof"><span class="ico">▥</span><span class="label">Proof / Case Studies</span></button>
-<button data-go="audit"><span class="ico">◷</span><span class="label">Audit History</span></button>
-<button data-go="settings"><span class="ico">⚙</span><span class="label">Settings</span></button>
+<button data-go="messages" aria-label="Messages" data-tooltip="Messages"><span class="ico" aria-hidden="true">✉</span><span class="label">Messages</span></button>
+<button data-go="files" aria-label="Files / Deliverables" data-tooltip="Files / Deliverables"><span class="ico" aria-hidden="true">▤</span><span class="label">Files / Deliverables</span></button>
+<button data-go="revenue" aria-label="Revenue" data-tooltip="Revenue"><span class="ico" aria-hidden="true">$</span><span class="label">Revenue</span></button>
+<button data-go="proof" aria-label="Proof / Case Studies" data-tooltip="Proof / Case Studies"><span class="ico" aria-hidden="true">▥</span><span class="label">Proof / Case Studies</span></button>
+<button data-go="audit" aria-label="Audit History" data-tooltip="Audit History"><span class="ico" aria-hidden="true">◷</span><span class="label">Audit History</span></button>
+<button data-go="settings" aria-label="Settings" data-tooltip="Settings"><span class="ico" aria-hidden="true">⚙</span><span class="label">Settings</span></button>
 </nav><div class="sidefoot">Voodoo · Owner/Admin</div></aside>
 <main class="main"><div class="commandResults" id="cmdResults"></div><div class="view" id="view"></div></main></div>
 <div class="overlay" id="overlay"><div class="modal" role="dialog" aria-modal="true" id="modal"></div></div>
@@ -66,3 +70,4 @@
 <script src="f23-firebase.js"></script>
 <script src="app.js"></script>
 </body></html>
+
