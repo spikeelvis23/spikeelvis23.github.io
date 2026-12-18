@@ -338,7 +338,7 @@ a{color:inherit}
 <style>
 #about{scroll-margin-top:76px;background:color-mix(in srgb,var(--card) 80%,transparent)}
 .founder-layout{display:grid;grid-template-columns:minmax(210px,.85fr) minmax(0,1.15fr);gap:clamp(24px,6vw,76px);align-items:center;max-width:1040px}
-.founder-photo{display:block;width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;object-position:50% 36%;border-radius:24px;box-shadow:0 16px 45px #17203024}
+.founder-photo{display:block;width:100%;height:auto;max-width:420px;aspect-ratio:4/5;object-fit:cover;object-position:50% 36%;border-radius:24px;box-shadow:0 16px 45px #17203024}
 .founder-copy h2{font-size:clamp(34px,5vw,64px);margin:0 0 16px;line-height:1.05}
 .founder-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cob);font-weight:700;margin:0 0 12px}
 .founder-copy .founder-bio{color:var(--soft);font-size:clamp(16px,2vw,20px);line-height:1.65;max-width:50ch;margin:0 0 14px}
@@ -353,7 +353,7 @@ a{color:inherit}
       <h2 id="founder-title">Spike Kirumira</h2>
       <p class="founder-bio">I’m a web developer, designer and founder based in Eugene, Oregon. Under 23 Ventures, I build digital experiences for independent businesses, develop practical AI tools, and run BLANDSHEEP — my streetwear house.</p>
       <p class="founder-bio">My approach is simple: build something useful, make it look exceptional, and keep improving it. You work directly with the person building your site.</p>
-      <div class="founder-links"><a href="#hire">Work with me</a></div>
+      <div class="founder-links"><a href="#hire">Work with me</a><a href="https://www.linkedin.com/in/spike-kirumira/" target="_blank" rel="noopener">LinkedIn</a></div>
     </div>
   </div>
 </section>
@@ -599,7 +599,7 @@ snd.addEventListener('click',()=>{const on=snd.getAttribute('aria-pressed')!=='t
  document.getElementById('shareOpen').addEventListener('click',()=>sh.classList.add('on'));
  sh.addEventListener('click',ev=>{if(ev.target===sh||ev.target.closest('[data-shclose]'))sh.classList.remove('on')});
  addEventListener('keydown',ev=>{if(ev.key==='Escape')sh.classList.remove('on')});}
-{const socials=[{l:'IG',n:'Instagram (23 Ventures Media)',c:'#e1306c',u:'https://www.instagram.com/23venturesmedia/'},{l:'f',n:'Facebook (23 Ventures Media)',c:'#1877f2',u:'https://www.facebook.com/23venturesmedia'},{l:'GH',n:'GitHub',c:'#24292f',u:'https://github.com/spikeelvis23'},{l:'</>',n:'Developer portfolio',c:'#ffffff',ink:'#2348d1',u:'https://kirumira.com/'},{l:'BS',n:'BlandSheep store',c:'#111114',ink:'#e8e1d5',u:'https://blandsheepapparel.myshopify.com'},{l:'TT',n:'TikTok',c:'#14182b',u:''},{l:'YT',n:'YouTube',c:'#ff0000',u:''},{l:'in',n:'LinkedIn',c:'#0a66c2',u:''},{l:'@',n:'Email Kirumira',c:'#ff6a3d',u:'mailto:23venturesmedia@gmail.com'},{l:'↗',n:'Share this site',c:'#2348d1',share:true}];
+{const socials=[{l:'IG',n:'Instagram (23 Ventures Media)',c:'#e1306c',u:'https://www.instagram.com/23venturesmedia/'},{l:'f',n:'Facebook (23 Ventures Media)',c:'#1877f2',u:'https://www.facebook.com/23venturesmedia'},{l:'GH',n:'GitHub',c:'#24292f',u:'https://github.com/spikeelvis23'},{l:'</>',n:'Developer portfolio',c:'#ffffff',ink:'#2348d1',u:'https://kirumira.com/'},{l:'BS',n:'BlandSheep store',c:'#111114',ink:'#e8e1d5',u:'https://blandsheepapparel.myshopify.com'},{l:'TT',n:'TikTok',c:'#14182b',u:''},{l:'YT',n:'YouTube',c:'#ff0000',u:''},{l:'in',n:'LinkedIn',c:'#0a66c2',u:'https://www.linkedin.com/in/spike-kirumira/'},{l:'@',n:'Email Kirumira',c:'#ff6a3d',u:'mailto:23venturesmedia@gmail.com'},{l:'↗',n:'Share this site',c:'#2348d1',share:true}];
  const pit=document.getElementById('pit'),cv=document.getElementById('pitc'),x=cv.getContext('2d'),card=document.getElementById('pcard'),cT=document.getElementById('pcardT'),cL=document.getElementById('pcardL');
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,R=40,balls=[],run=false;const P={x:-999,y:-999,vx:0,vy:0,down:false,held:null,sx:0,sy:0,t:0,m:0};
  const size=()=>{const d=Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.5);W=pit.clientWidth;H=pit.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);R=W<520?30:42;balls.forEach(b=>{b.r=R;b.x=Math.min(Math.max(b.x,R),W-R);b.y=Math.min(b.y,H-R)})};
