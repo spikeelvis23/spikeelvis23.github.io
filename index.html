@@ -74,7 +74,8 @@ a{color:inherit}
 <nav class="top" aria-label="Main">
   <span class="logo">KIRUMIRA<b>.</b></span>
   <button id="snd" aria-pressed="false" aria-label="Turn sound on">🔈 Sound</button>
-  <a class="skip" href="#work">Skip the journey</a>
+  <a class="skip" href="#work" aria-label="Skip the journey to the work">Work</a>
+  <a class="founder-nav" href="#about">About</a>
 </nav>
 
 <style>
@@ -334,6 +335,28 @@ a{color:inherit}
 .mail a,.mail button{padding:14px 20px;border-radius:999px;border:0;font-weight:700;text-decoration:none;min-height:44px}
 .mail a{background:var(--cob);color:#fff}.mail button{background:var(--card)}
 </style>
+<style>
+#about{scroll-margin-top:76px;background:color-mix(in srgb,var(--card) 80%,transparent)}
+.founder-layout{display:grid;grid-template-columns:minmax(210px,.85fr) minmax(0,1.15fr);gap:clamp(24px,6vw,76px);align-items:center;max-width:1040px}
+.founder-photo{display:block;width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;object-position:50% 36%;border-radius:24px;box-shadow:0 16px 45px #17203024}
+.founder-copy h2{font-size:clamp(34px,5vw,64px);margin:0 0 16px;line-height:1.05}
+.founder-kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cob);font-weight:700;margin:0 0 12px}
+.founder-copy .founder-bio{color:var(--soft);font-size:clamp(16px,2vw,20px);line-height:1.65;max-width:50ch;margin:0 0 14px}
+.founder-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.founder-links a{border-radius:999px;background:var(--cob);color:white;padding:12px 20px;text-decoration:none;font-weight:700;min-height:44px}
+@media(max-width:680px){.founder-layout{grid-template-columns:1fr}.founder-photo{max-width:340px}.top .founder-nav{padding-inline:8px}.top .skip{padding-inline:8px}}
+</style>
+<section class="band" id="about" aria-labelledby="founder-title">
+  <div class="wrap founder-layout">
+    <img class="founder-photo" src="founder-spike-kirumira.webp" alt="Spike Kirumira, founder of Kirumira, in a charcoal suit" width="1122" height="1402" loading="lazy" decoding="async">
+    <div class="founder-copy">
+      <p class="founder-kicker">Meet the founder</p>
+      <h2 id="founder-title">Spike Kirumira</h2>
+      <p class="founder-bio">I’m a web developer, designer and founder based in Eugene, Oregon. Under 23 Ventures, I build digital experiences for independent businesses, develop practical AI tools, and run BLANDSHEEP — my streetwear house.</p>
+      <p class="founder-bio">My approach is simple: build something useful, make it look exceptional, and keep improving it. You work directly with the person building your site.</p>
+      <div class="founder-links"><a href="#hire">Work with me</a></div>
+    </div>
+  </div>
+</section>
 <section class="band" id="services"><div class="wrap"><h2>Website &amp; SEO services</h2><p>Custom websites for restaurants, barbers, shops and independent businesses.</p><ul class="grid"><li><article class="card"><div class="cb"><h3>Website design</h3><p>Mobile-friendly websites built around menus, booking and customer inquiries.</p><a href="mailto:23venturesmedia@gmail.com?subject=Website%20quote">Request a quote</a></div></article></li><li><article class="card"><div class="cb"><h3>SEO improvements</h3><p>Review page titles, descriptions, structure and search visibility.</p><a href="mailto:23venturesmedia@gmail.com?subject=SEO%20review">Request an SEO review</a></div></article></li></ul></div></section>
 <section class="band hire" id="hire">
   <h2>Let's build yours</h2>
@@ -689,5 +712,6 @@ addFlock(document.querySelector('#hire'),document.querySelector('#hire>h2'));
 <style>.world-offscreen *,.world-offscreen *::before,.world-offscreen *::after{animation-play-state:paused!important}@media(max-width:700px){.rays{animation-duration:150s}}</style>
 </body>
 </html>
+
 
 
