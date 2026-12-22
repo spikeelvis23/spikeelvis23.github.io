@@ -38,6 +38,45 @@
 /* Navigation labels remain discoverable in the compact sidebar. */
 @media (min-width:721px){.nav button[data-tooltip]{position:relative}.nav button[data-tooltip]::after{content:attr(data-tooltip);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none;z-index:30;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:7px;box-shadow:0 5px 18px #0003;padding:7px 10px;font-size:12px;font-weight:600;opacity:0;visibility:hidden;transition:opacity .12s,visibility .12s}.nav button[data-tooltip]:hover::after,.nav button[data-tooltip]:focus-visible::after{opacity:1;visibility:visible}.nav button[data-tooltip]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}}
 @media (max-width:720px){.app.collapsed .nav .label{display:inline;white-space:nowrap}.app.collapsed .nav button{justify-content:flex-start}}
+
+.chat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px;height:calc(100vh - 160px);min-height:520px}
+.chlist{display:flex;flex-direction:column;gap:4px;overflow:auto}
+.ch{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);cursor:pointer;text-align:left;min-height:54px;font:inherit}
+.ch:hover{background:var(--panel);border-color:var(--line)}.ch.active{background:var(--panel);border-color:#2d9cff55;box-shadow:var(--glow)}
+.ch .grow{flex:1;min-width:0}.ch small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c);position:relative;font-size:14px}
+.av.sm{width:22px;height:22px;font-size:11px}.av.lg{width:46px;height:46px;font-size:19px}
+.av .on{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid var(--panel)}
+.av .on.busy{background:var(--amber)}
+.conv{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.convhead{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.convhead .grow{flex:1;min-width:0}.convhead p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.log{flex:1;overflow:auto;padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;gap:10px;align-items:flex-start;max-width:min(760px,92%)}
+.msg.me{flex-direction:row-reverse;margin-left:auto}
+.bub{background:var(--panel2);border:1px solid var(--line);border-radius:14px;border-top-left-radius:4px;padding:9px 13px;min-width:0}
+.me .bub{background:#2d9cff1c;border-color:#2d9cff44;border-radius:14px;border-top-right-radius:4px}
+.who{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12px;margin-bottom:3px}
+.txt{white-space:pre-wrap;line-height:1.55;overflow-wrap:anywhere;font-size:14.5px}
+.typing .txt:empty::before{content:'typing';color:var(--muted)}
+.typing .who::after{content:'';width:22px;height:8px;background:radial-gradient(circle,var(--muted) 2px,transparent 2.5px) 0 50%/8px 8px repeat-x;animation:dots 1s steps(3) infinite}
+@keyframes dots{from{width:6px}to{width:24px}}
+@media(prefers-reduced-motion:reduce){.typing .who::after{animation:none}}
+.evt{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;align-self:center;background:var(--panel2);border:1px dashed var(--line);border-radius:99px;padding:4px 12px 4px 4px;max-width:100%}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.sm{padding:6px 10px;font-size:12px}
+.ghost[disabled].done{cursor:default;color:var(--green)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.chips button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:7px 11px;cursor:pointer;font:inherit;font-size:12px;min-height:34px}
+.chips button:hover{color:var(--text);border-color:#2d9cff55}
+.composer{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);align-items:flex-end}
+.composer textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;min-height:44px;max-height:160px;outline:0;line-height:1.4}
+.composer textarea:focus{border-color:var(--blue);box-shadow:var(--glow)}
+.composer .btn{min-height:44px}
+.teamfeed .item .txt{font-size:13px;color:var(--text)}
+.worker .row{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+@media(max-width:720px){.chat{grid-template-columns:1fr;height:auto}.chlist{flex-direction:row;overflow-x:auto;padding-bottom:4px}.ch{flex:none;width:170px}.conv{height:calc(100vh - 230px);min-height:440px}.composer textarea{font-size:16px}}
+
 </style></head><body>
 <div class="app" id="app"><aside class="side"><div class="brandrow"><div class="brand">FOUNDRY <b>23</b></div><button class="collapse" id="collapse" title="Collapse sidebar" aria-label="Collapse sidebar">‹</button></div>
 <div class="group">Company</div><nav class="nav" aria-label="Company">
@@ -48,6 +87,7 @@
 <button data-go="hustle" aria-label="Hustle Services" data-tooltip="Hustle Services"><span class="ico" aria-hidden="true">⚡</span><span class="label">Hustle Services</span></button>
 <button data-go="buyers" aria-label="Sales Pipeline" data-tooltip="Sales Pipeline"><span class="ico" aria-hidden="true">↗</span><span class="label">Sales Pipeline</span><span class="badge" data-badge="sales"></span></button>
 </nav><div class="group">Operations</div><nav class="nav" aria-label="Operations">
+<button data-go="chat" aria-label="Team Room" data-tooltip="Team Room"><span class="ico" aria-hidden="true">❖</span><span class="label">Team Room</span><span class="badge" data-badge="chat"></span></button>
 <button data-go="tasks" aria-label="Tasks" data-tooltip="Tasks"><span class="ico" aria-hidden="true">✓</span><span class="label">Tasks</span><span class="badge" data-badge="tasks"></span></button>
 <button data-go="approvals" aria-label="Approval Center" data-tooltip="Approval Center"><span class="ico" aria-hidden="true">◇</span><span class="label">Approval Center</span><span class="badge" data-badge="approvals"></span></button>
 <button data-go="workforce" aria-label="Workforce" data-tooltip="Workforce"><span class="ico" aria-hidden="true">♟</span><span class="label">Workforce</span></button>
