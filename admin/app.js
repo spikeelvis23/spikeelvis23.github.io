@@ -209,6 +209,7 @@ const pages = {
     <div class="grid3">
       <div class="card connector"><div><strong>Private database</strong><small>Projects, leads, drafts, tasks</small></div>${status(dbState === 'ok' ? 'green' : dbState === 'loading' ? 'amber' : 'red', dbState === 'ok' ? 'CONNECTED' : dbState === 'loading' ? 'LOADING' : 'OFFLINE')}</div>
       <div class="card connector"><div><strong>Gmail · 23venturesmedia</strong><small>Sends approved outreach, checks replies</small></div><span id="gmailStatus">${status(mcp ? 'amber' : 'red', mcp ? 'CHECKING' : 'UNAVAILABLE')}</span></div>
+      <div class="card connector"><div><strong>Claude (agents)</strong><small>Your API key, kept on this device</small></div>${status(sample ? 'green' : 'amber', sample ? 'READY' : 'ADD KEY')}</div>
       <div class="card connector"><div><strong>Firebase sign-in</strong><small>Google · 23venturesmedia only</small></div>${status('green', 'LOCKED')}</div>
       <div class="card connector"><div><strong>Gmail · BlandSheep</strong><small>Brand + store inbox</small></div>${status('blue', 'NEXT')}</div>
       <div class="card connector"><div><strong>GitHub</strong><small>kirumira.com and project repos</small></div>${status('blue', 'NEXT')}</div>
@@ -254,6 +255,10 @@ const pages = {
       <div class="card panel"><h3 style="margin-bottom:14px">Email sign-off</h3>${f('sender', 'Your name')}${f('business', 'Business name')}${f('site', 'Website link', 'https://kirumira.com')}${f('address', 'Mailing address (recommended for cold email)', 'Business or PO box address')}
         <p class="muted" style="font-size:12px">Added under every outreach email, with a line saying they can reply “stop”.</p></div>
       <div class="card panel"><h3>Roles &amp; permissions</h3><p class="muted">Only you can open Foundry 23 and read or change its data. Agents prepare work; client-facing emails always stop at the Approval Center.</p><h3 style="margin-top:18px">Theme</h3><button class="ghost theme" style="margin-top:8px">☀ Light</button></div>
+      <div class="card panel"><h3>AI agents (Claude)</h3><p class="muted">Paste your Anthropic API key so Leo, Remy, Coco and Wes can reply and write drafts here. It stays only in this browser on this device, never in GitHub or your database. Anthropic bills API use separately from your Claude plan.</p>
+        <div class="field"><label for="aiKey">API key</label><input id="aiKey" type="password" autocomplete="off" spellcheck="false" placeholder="${sample ? 'Key saved on this device' : 'sk-ant-…'}"></div>
+        <div class="actions" style="justify-content:flex-start;margin-top:0"><button class="btn" data-act="ai-save">Save key</button><button class="ghost" data-act="ai-test"${sample ? '' : ' disabled'}>Test</button><button class="ghost" data-act="ai-clear"${sample ? '' : ' disabled'}>Remove</button></div>
+        <p class="muted" style="font-size:12px;margin-bottom:0">${sample ? 'Status: connected on this device.' : 'Status: no key yet. Get one at console.anthropic.com → API keys.'}</p></div>
       <div class="card panel"><h3>Backup</h3><p class="muted">Save everything to a file on your device, or bring in a backup file.</p><div class="actions" style="justify-content:flex-start"><button class="btn" data-act="export-backup">Download backup</button><button class="ghost" data-act="import-backup">Import backup</button></div><input type="file" id="backupFile" accept=".json,application/json" hidden></div>
       <div class="card panel"><h3>Account</h3><p class="muted">Signed in as 23venturesmedia@gmail.com.</p><button class="ghost" data-act="sign-out">Sign out</button></div></div>`;
   },
@@ -357,6 +362,14 @@ document.addEventListener('click', async (e) => {
   if (act === 'reject') { const d = S.drafts.find((x) => x.id === id); await put('drafts', id, { status: 'rejected' }); log(`Draft rejected: ${d?.leadName}`, d?.projectId); return; }
   if (act === 'send') return sendDraft(id, el);
   if (act === 'sign-out') return F23.signOut();
+  if (act === 'ai-save') {
+    const k = ($('#aiKey')?.value || '').trim();
+    if (!/^sk-ant-[\w-]{20,}$/.test(k)) return toast('That doesn’t look like an Anthropic key. It starts with sk-ant-', 'err');
+    F23AI.save(k); sample = F23AI.make(); render(true); toast('Key saved on this device. Testing it…', 'ok');
+    return aiTest();
+  }
+  if (act === 'ai-test') return aiTest();
+  if (act === 'ai-clear') { F23AI.clear(); sample = null; render(true); return toast('Key removed from this device.', 'ok'); }
   if (act === 'export-backup') return exportBackup();
   if (act === 'import-backup') return $('#backupFile').click();
   if (act === 'agent-draft') return agentDraft(id, el);
@@ -442,7 +455,7 @@ Return only JSON: {"email": "public email or empty string", "website": "https UR
     toast('Draft ready in the Approval Center', 'ok');
     return true;
   } catch (e) {
-    toast(e?.code === 'not_granted' ? 'AI access was not allowed for this page.' : e?.code === 'rate_limited' ? 'AI is busy. Try again in a minute.' : 'The Lead Agent could not finish. Try again.', 'err');
+    toast(['bad_key', 'no_credit', 'not_granted', 'rate_limited'].includes(e?.code) ? aiError(e) : 'The Lead Agent could not finish. Try again.', 'err');
   } finally { btn.disabled = false; btn.textContent = label; }
 }
 
@@ -544,8 +557,8 @@ function paintChat(force = false) {
   log.innerHTML = intro + items.map((i) => i.html).join('') + t;
   if (near) log.scrollTop = log.scrollHeight;
   $('#convHead').innerHTML = a
-    ? `${avatar(ch.agent, 'lg', true)}<div class="grow"><b style="font-size:16px">${esc(a.nick)}</b> <span class="muted">· ${esc(ch.agent)}</span><p>${esc(a.vibe)}${sample ? '' : ' · replies only when Foundry 23 is open in claude.ai'}</p></div><button class="ghost sm" data-act="chat-edit" data-id="${esc(ch.agent)}">Edit</button>`
-    : `<span class="av lg" style="--c:#2a3442">#</span><div class="grow"><b style="font-size:16px">#team</b><p>${esc(AGENT_NAMES.map((n) => agent(n).nick).join(', '))} and you${sample ? '' : ' · agents reply only when Foundry 23 is open in claude.ai'}</p></div>`;
+    ? `${avatar(ch.agent, 'lg', true)}<div class="grow"><b style="font-size:16px">${esc(a.nick)}</b> <span class="muted">· ${esc(ch.agent)}</span><p>${esc(a.vibe)}${sample ? '' : ' · add your AI key in Settings to get replies'}</p></div><button class="ghost sm" data-act="chat-edit" data-id="${esc(ch.agent)}">Edit</button>`
+    : `<span class="av lg" style="--c:#2a3442">#</span><div class="grow"><b style="font-size:16px">#team</b><p>${esc(AGENT_NAMES.map((n) => agent(n).nick).join(', '))} and you${sample ? '' : ' · add your AI key in Settings so agents can reply'}</p></div>`;
   $('#chList').innerHTML = CHANNELS().map((c) => {
     const last = chMsgs(c.id).slice(-1)[0], u = unread(c.id), ag = c.agent ? agent(c.agent) : null;
     const sub = typing?.ch === c.id ? `${nickOf(typing.who)} is typing…` : last ? `${last.who === 'Voodoo' ? 'You' : nickOf(last.who)}: ${last.text}` : ag ? c.agent : 'Everyone';
@@ -627,7 +640,7 @@ async function agentReply(name, chId) {
     return true;
   } catch (e) {
     stopTyping();
-    toast(e?.code === 'not_granted' ? 'AI access was not allowed for this page.' : e?.code === 'rate_limited' ? `${nickOf(name)} is swamped. Try again in a minute.` : `${nickOf(name)} lost their train of thought. Try again.`, 'err');
+    toast(['bad_key', 'no_credit', 'not_granted'].includes(e?.code) ? aiError(e) : e?.code === 'rate_limited' ? `${nickOf(name)} is swamped. Try again in a minute.` : `${nickOf(name)} lost their train of thought. Try again.`, 'err');
     return false;
   }
 }
@@ -655,7 +668,7 @@ async function sendChat(raw) {
   chatDrafts[chId] = ''; const box = $('#chatIn'); if (box && route.page === 'chat') { box.value = ''; box.style.height = ''; }
   const ok = await add('chat', { channel: chId, who: 'Voodoo', text, ts: Date.now() });
   if (!ok) return;
-  if (!sample) return toast('Agents can reply only when Foundry 23 is open in claude.ai.', 'err');
+  if (!sample) return toast('Add your AI key in Settings so the agents can reply.', 'err');
   chatBusy = true;
   try {
     const ch = channel(chId);
@@ -699,6 +712,12 @@ document.addEventListener('submit', (e) => { if (e.target.id === 'composer') { e
 document.addEventListener('keydown', (e) => { if (e.target.id === 'chatIn' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendChat(e.target.value); } });
 document.addEventListener('input', (e) => { if (e.target.id !== 'chatIn') return; chatDrafts[chatCh] = e.target.value; e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 160) + 'px'; });
 
+async function aiTest() {
+  if (!sample) return;
+  try { const r = await sample('Say hi to Spike in five words or fewer.', { modelTier: 'quick', maxTokens: 40 }); toast(`AI connected: “${String(r.text).trim().slice(0, 60)}”`, 'ok'); }
+  catch (e) { toast(aiError(e), 'err'); }
+}
+const aiError = (e) => ({ bad_key: 'Anthropic refused that key. Check it in Settings.', no_credit: 'Your Anthropic account is out of credit. Add some at console.anthropic.com.', rate_limited: 'The AI is busy. Try again in a minute.', not_granted: 'Add your AI key in Settings first.' }[e?.code] || 'Couldn’t reach the AI. Try again.');
 /* ---------- backup ---------- */
 const ALL = [...COLLECTIONS, 'activity', 'chat'];
 function exportBackup() {
@@ -742,7 +761,7 @@ render();
   const slow = setTimeout(() => {}, 0);
   const ctx = await F23.ready();
   clearTimeout(slow); dbState = 'loading'; render();
-  db = ctx.db; mcp = ctx.mcp;
+  db = ctx.db; mcp = ctx.mcp; sample = window.F23AI?.make() || null;
   if (!db) { dbState = 'off'; render(); }
   else {
     const slow2 = setTimeout(() => { if (dbState === 'loading') { dbState = 'slow'; render(); } }, 10000);
