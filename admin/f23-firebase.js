@@ -16,7 +16,7 @@
   gate.innerHTML = `<div class="gatebox"><div class="brand">FOUNDRY <b>23</b></div><p class="muted" id="gmsg">Checking who you are…</p><button class="btn" id="gbtn" hidden>Sign in with Google</button><p class="red" id="gerr" role="alert"></p></div>`;
   document.body.appendChild(gate);
   const gmsg = gate.querySelector('#gmsg'), gbtn = gate.querySelector('#gbtn'), gerr = gate.querySelector('#gerr');
-  const showDoor = (msg, err = '') => { gate.hidden = false; gmsg.textContent = msg; gerr.textContent = err; gbtn.hidden = !configured; };
+  const showDoor = (msg, err = '') => { gate.hidden = false; gmsg.textContent = msg; if (err || !gerr.textContent.startsWith('Sign-in did not finish')) gerr.textContent = err; gbtn.hidden = !configured; };
 
   if (!configured) { showDoor('This page is not hooked up to Firebase yet.'); window.F23 = { ready: () => new Promise(() => {}) }; return; }
 
@@ -37,12 +37,34 @@
     catch (e) { if (e?.code === 'auth/popup-blocked' || e?.code === 'auth/operation-not-supported-in-this-environment') return fn('redirect'); throw e; }
   };
 
+  /* Plain-language reasons for the sign-in errors we can expect */
+  const standalone = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+  const why = (code) => ({
+    'auth/web-storage-unsupported': 'This browser is blocking the storage Google sign-in needs.',
+    'auth/network-request-failed': 'The connection dropped. Check your internet and try again.',
+    'auth/unauthorized-domain': 'This web address is not on Firebase\u2019s allowed list.',
+    'auth/popup-blocked': 'The browser blocked the Google window.',
+    'auth/missing-initial-state': 'The browser lost track of the sign-in on the way back from Google.',
+    'auth/internal-error': 'Google sign-in hit an error on the way back.',
+  }[code] || '');
+  const fail = (e) => {
+    const code = e?.code || 'error';
+    const tip = standalone
+      ? ' Open kirumira.com/admin in Chrome or Safari (not the home-screen app) and sign in there.'
+      : ' Try Chrome on a computer, not a private window.';
+    gerr.textContent = 'Sign-in did not finish. ' + (why(code) || '') + tip + ' (' + code + ')';
+    gbtn.hidden = false;
+  };
+
   gbtn.onclick = async () => {
     gerr.textContent = '';
+    gmsg.textContent = 'Opening Google\u2026';
     try { keepToken(await popupThenRedirect((how) => (how === 'popup' ? auth.signInWithPopup(provider) : auth.signInWithRedirect(provider)))); }
-    catch (e) { if (e?.code !== 'auth/popup-closed-by-user') gerr.textContent = 'Sign-in did not finish. Try again. (' + (e?.code || 'error') + ')'; }
+    catch (e) { gmsg.textContent = 'Owner sign-in only.'; if (e?.code !== 'auth/popup-closed-by-user' && e?.code !== 'auth/cancelled-popup-request') fail(e); }
   };
-  auth.getRedirectResult().then(keepToken).catch(() => {});
+  auth.getRedirectResult().then(keepToken).catch(fail);
+  /* Never leave the door stuck on "Checking who you are" */
+  setTimeout(() => { if (!gate.hidden && gmsg.textContent.startsWith('Checking')) showDoor('Owner sign-in only.', 'Sign-in is taking too long. Tap the button to try again.'); }, 12000);
 
   let resolveReady;
   const ready = new Promise((r) => (resolveReady = r));
