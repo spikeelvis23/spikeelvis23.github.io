@@ -1,12 +1,10 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
+    // No browser may read or write anything here, signed in or not.
+    // Foundry's own server is the only way in.
     match /{document=**} {
-      allow read, write: if request.auth != null
-        && request.auth.uid == "4Oy3KxOucLZXXTAmu7cZkzM6Tzl1"
-        && request.auth.token.email == "23venturesmedia@gmail.com"
-        && request.auth.token.email_verified == true;
+      allow read, write: if false;
     }
   }
 }
