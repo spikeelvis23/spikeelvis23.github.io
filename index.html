@@ -120,8 +120,7 @@ a{color:inherit}
 .floor{position:absolute;left:-2000px;width:4000px;height:9000px;top:0;transform-origin:50% 0;background:repeating-linear-gradient(90deg,#2348d10d 0 2px,transparent 2px 160px),linear-gradient(#ffffff00,#ffd0e6 40%,#b9cbff);opacity:.9}
 .fr{position:absolute;width:var(--fw);left:calc(var(--fw)/-2);top:calc(var(--fw)*-.72);border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d}
 .pic{display:block;height:calc(var(--fw)*1.25);overflow:hidden;background:#fff;border:clamp(9px,1.5vw,18px) solid #fbf8f3;border-radius:3px;box-shadow:inset 0 0 0 2px #e2d6c6,0 0 0 2px #e2d6c6,0 0 0 6px #fffdf9,0 0 0 8px #d8cab6,0 40px 90px -20px #ff5c8a66;transition:box-shadow .4s}
-.pic img{width:100%;display:block;animation:pan var(--pt,20s) ease-in-out infinite alternate}
-@keyframes pan{to{transform:translateY(calc(-100% + var(--fw)*1.25 - 24px))}}
+.pic img{width:100%;display:block}
 .fr:hover .pic,.fr:focus-visible .pic,.fr.near .pic{box-shadow:inset 0 0 0 2px #e2d6c6,0 0 0 2px #e2d6c6,0 0 0 6px #fffdf9,0 0 0 8px #d8cab6,0 0 70px 18px #fff6,0 0 140px 40px #ff8ab866}
 .tag{display:block;margin-top:14px;text-align:center;font-weight:700;color:#14182b;text-shadow:0 1px 12px #fff,0 0 4px #fff;font-size:clamp(13px,1.6vw,17px);opacity:0;translate:0 6px;transition:.4s}
 .tag small{display:block;font-weight:500;color:#4a4f66;font-size:.85em}
@@ -518,14 +517,17 @@ const drawWorld=(t,dt)=>{const cx=W/2,cy=H*.46,f=Math.min(W,H)*.9,P=(x,y,z)=>[cx
 /* scroll-driven portal */
 const portal=$('.portal'),door=$('#bigdoor'),spots=$('#spots'),vid=$('#worldVid');
 const progress=()=>{const r=portal.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-portal.firstElementChild.offsetHeight)))};
-let worldVisible=false;new IntersectionObserver(([e])=>{worldVisible=e.isIntersecting;if(worldVisible)queuePortal(true)}).observe(portal);
+let worldVisible=false;new IntersectionObserver(([e])=>{worldVisible=e.isIntersecting;pans.forEach(a=>worldVisible?a.play():a.pause());if(worldVisible)queuePortal(true)}).observe(portal);
 const portalOut=$('#portalOut'),sky=$('#sky'),hall=$('#hall'),cam=$('#cam'),floor=$('#floor'),GAP=760;
 const order=[0,1,2,0,1,2];const frames=order.map((k,i)=>{const x=sites[k],b=document.createElement('button');b.className='fr';b.dataset.i=k;b.setAttribute('aria-label',`Open ${x.n}`);
- b.innerHTML=`<span class="pic"><img data-src="work/${x.s}-${i%2?'phone':'desktop'}-half.webp" alt=""></span><span class="tag">${x.n}<small>${x.b}</small></span>`;b.style.setProperty('--pt',(16+i*3)+'s');cam.append(b);return {b,z:-500-i*GAP,side:i%2?1:-1,y:(i%3-1)*30}});
+ b.innerHTML=`<span class="pic"><img data-src="work/${x.s}-${i%2?'phone':'desktop'}-half.webp" alt=""></span><span class="tag">${x.n}<small>${x.b}</small></span>`;cam.append(b);return {b,z:-500-i*GAP,side:i%2?1:-1,y:(i%3-1)*30}});
 const end=document.createElement('div');end.className='endwall';end.textContent='Door 2 · Games';const endBeam=document.createElement('div');endBeam.className='fxbeam';endBeam.style.setProperty('--beam','#ff4fa3');cam.append(endBeam);cam.append(end);const endZ=-500-order.length*GAP;
-const layout=()=>{const fw=Math.min(innerWidth<600?innerWidth*.52:innerWidth*.26,380);hall.style.setProperty('--fw',fw+'px');frames.forEach(f=>f.x=f.side*(innerWidth<600?innerWidth*.2:Math.min(innerWidth*.22,340)));floor.style.transform=`translate3d(0,${fw*.95}px,600px) rotateX(-90deg)`};layout();addEventListener('resize',layout);
+/* slow scroll inside each frame: measured in plain pixels AFTER the picture loads (iPhone Safari flickers if it starts before) */
+const pans=new Map();let panW=0;
+const startPan=(im)=>{const i=frames.findIndex(f=>f.b.contains(im));pans.get(im)?.cancel();pans.delete(im);const d=im.offsetHeight-im.parentElement.clientHeight;if(reduce||d<=0)return;const a=im.animate([{transform:'translateY(0px)'},{transform:`translateY(${-Math.round(d)}px)`}],{duration:(16+i*3)*1000,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});if(!worldVisible)a.pause();pans.set(im,a)};
+const layout=()=>{const fw=Math.min(innerWidth<600?innerWidth*.52:innerWidth*.26,380);hall.style.setProperty('--fw',fw+'px');frames.forEach(f=>f.x=f.side*(innerWidth<600?innerWidth*.2:Math.min(innerWidth*.22,340)));floor.style.transform=`translate3d(0,${fw*.95}px,600px) rotateX(-90deg)`};layout();panW=innerWidth;addEventListener('resize',()=>{layout();if(innerWidth!==panW){panW=innerWidth;[...pans.keys()].forEach(startPan)}});
 const hallStep=(P0)=>{const p=Math.min(1,P0/.82),xt=Math.min(1,Math.max(0,(P0-.82)/.18)),xe=xt*xt*(3-2*xt);hall.style.opacity=Math.min(1,Math.max(0,(p-.14)/.1));const q=Math.min(1,Math.max(0,(p-.22)/.78)),camZ=q*(-endZ-700)+xe*1560;cam.style.transform=`translateZ(${camZ}px)`;sky.style.transform=`scale(${1+q*.7})`;
- frames.forEach(f=>{const d=f.z+camZ;f.b.style.transform=`translate3d(${f.x}px,${f.y}px,${f.z}px) rotateY(${-f.side*12}deg)`;f.b.style.opacity=d>650?0:d>300?1-(d-300)/350:Math.min(1,Math.max(0,(d+5200)/2400));f.b.style.pointerEvents=d>300?'none':'';f.b.classList.toggle('near',d>-900&&d<150);if(d>-3200){const im=f.b.querySelector('img[data-src]');if(im){im.src=im.dataset.src;im.removeAttribute('data-src')}}});
+ frames.forEach(f=>{const d=f.z+camZ;f.b.style.transform=`translate3d(${f.x}px,${f.y}px,${f.z}px) rotateY(${-f.side*12}deg)`;f.b.style.opacity=d>650?0:d>300?1-(d-300)/350:Math.min(1,Math.max(0,(d+5200)/2400));f.b.style.pointerEvents=d>300?'none':'';f.b.classList.toggle('near',d>-900&&d<150);if(d>-3200){const im=f.b.querySelector('img[data-src]');if(im){im.onload=()=>startPan(im);im.src=im.dataset.src;im.removeAttribute('data-src')}}});
  end.style.transform=`translateZ(${endZ}px)`;endBeam.style.transform=end.style.transform;end.style.color=xt>.05?'transparent':'';if(xt>.02)document.querySelector('.cap')?.classList.remove('on');gateOut(portalOut,xt,1)};
 let lastBg=-Infinity,bgFrame=0,portalFrame=0,lastPortal=-1;
 function bgLoop(t){bgFrame=0;if(document.hidden)return;const interval=innerWidth<700?50:42;if(t-lastBg>=interval){drawBg(t);lastBg=t}if(!reduce)bgFrame=requestAnimationFrame(bgLoop)}
